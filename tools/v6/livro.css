@@ -1,6 +1,6 @@
 
 /* ================================================================
-   Guia Ourofino Pet v6 · diagramação de livro
+   Guia Ourofino v6 · diagramação de livro
    Cada slide é uma página com composição própria (classe L-<layout>).
    Grade: 1600 x 900, margens de 96 px, cabeço no alto, fólio no canto externo.
    ================================================================ */
@@ -1456,3 +1456,164 @@
 .retrato .lv .cv-p{padding:22px 22px 34px!important;box-sizing:border-box}
 .retrato .lv.capa .cv-f{margin:0!important}
 }
+
+/* =================== v10 · ajustes da reunião de 04/12 =================== */
+/* pré-capa: só o nome do guia */
+.pre-capa{background:var(--fundo);color:#fff}
+.pre-capa .pc0-geo{right:56px;top:-200px;width:150px}
+.pc0-t{left:120px;top:0;bottom:0;width:1100px;display:flex;flex-direction:column;justify-content:center}
+.pc0-logo{width:260px;height:auto;margin-bottom:64px}
+.pre-capa h1{font:400 112px/.98 var(--f-tit);letter-spacing:-.03em;margin:0;max-width:11ch}
+/* capa: sem o pré-título */
+.capa-guia .cg-logo{margin-bottom:84px}
+.capa-guia h1{margin-bottom:22px}
+
+/* Pílula de Trade no lugar da dica da Serafina */
+.pt-nota{box-shadow:inset 0 0 0 2px var(--verde),0 14px 24px -20px rgba(7,32,71,.5)}
+.pt-av{background-color:#0B2A5C!important;background-size:116% auto!important;background-position:50% 48%!important}
+.pt-nota b{font:700 14px/1.1 var(--f-txt)!important;letter-spacing:.1em;text-transform:uppercase;color:#0A7F23!important;margin-bottom:6px!important}
+
+/* capas de capítulo: painel largo, título maior, nada de vazio no meio */
+.cv .cv-f{width:600px}
+.cv .cv-p{width:1000px;padding:78px 84px 74px 92px;display:grid;grid-template-columns:1fr 372px;grid-template-rows:auto 1fr;column-gap:56px}
+.cv-top{grid-column:1/-1;display:flex;align-items:flex-end;gap:22px;margin:0}
+.cv-num{font-size:176px}
+.cv-rot{font:600 15px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;padding:0 0 22px;opacity:.8}
+.cv-intro{grid-column:1;align-self:end}
+.cv-tit{font-size:76px;line-height:1.0;margin:0 0 22px}
+.cv-abre{font-size:24px;line-height:1.42;margin:0;max-width:none}
+.cv-toc{grid-column:2;align-self:end;margin:0;border-top:2px solid currentColor;padding-top:14px}
+.cv-toc-cab{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.cv-toc-cab b{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.cv-toc .cv-tempo{margin:0;padding:0;font-size:13px;opacity:.65}
+.cv-toc a{font-size:21px;line-height:1.3;padding:8px 0}
+.cv-toc .sm-p{font-size:22px}
+.cv-longo .cv-num{font-size:150px}.cv-longo .cv-tit{font-size:66px}.cv-longo .cv-abre{font-size:21px}.cv-longo .cv-toc a{font-size:17px;padding:5px 0}
+@media screen{
+.retrato .cv .cv-p{display:block!important}
+.retrato .cv-num{font-size:72px}.retrato .cv-rot{padding-bottom:10px;font-size:12px}
+.retrato .cv-tit{font-size:34px!important}.retrato .cv-abre{font-size:17px!important;margin-bottom:18px}
+.retrato .cv-toc a{font-size:16px!important;padding:6px 0!important}
+}
+
+/* sumário com 13 itens seguidos */
+.L-sumario .sm-13 a{padding:6px 0}
+.L-sumario .sm-13 .sm-t{font-size:23px}
+
+/* como acessar: o selo das Pílulas de Trade no lugar da Serafina */
+.lg-pt{position:absolute;left:96px;bottom:84px;width:300px;height:auto;border-radius:0 18px 18px 18px}
+
+/* erro comum: sinal no lugar da personagem */
+.er-sinal{left:90px;top:0;bottom:0;width:400px;display:flex;align-items:center;justify-content:center;height:auto!important}
+.er-sinal span{display:grid;place-items:center;width:300px;height:300px;border-radius:50%;background:#FBE9E7;box-shadow:inset 0 0 0 14px #C2392D}
+.er-sinal .ic{width:150px;height:150px;--tr:#C2392D;--ac:#C2392D}
+
+/* considerações finais: foto no lugar da personagem */
+.L-epilogo .ep-f{right:0;top:0;bottom:0;width:560px}
+.L-epilogo .ep-q{width:760px}
+
+/* teste final sem a personagem */
+.s-quiz .ts-sera{display:none!important}
+
+/* para que serve este guia */
+.L-objetivo{background:#fff}
+.ob-l{left:0;top:0;bottom:0;width:640px;background:var(--navy);color:#fff;padding:96px 120px 80px 96px;box-sizing:border-box;display:flex;flex-direction:column}
+.ob-logo{width:200px;height:auto;margin-bottom:auto}
+.L-objetivo .h2{font-size:58px;color:#fff;margin:0 0 22px}
+.ob-lead{font-size:22px;line-height:1.5;color:rgba(255,255,255,.86);margin:0}
+.ob-geo{position:absolute;right:0;top:-200px;width:58px;height:auto}
+.ob-r{left:720px;right:96px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.ob-k{font:600 14px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:#0A7F23;margin:0 0 18px}
+.ob-lista{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--navy)}
+.ob-lista li{display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid #D5DAE1}
+.ob-ic{width:56px;height:56px;border-radius:50%;background:#E6F5E9;display:grid;place-items:center}.ob-ic .ic{width:32px;height:32px}
+.ob-lista b{display:block;font:400 28px/1.15 var(--f-tit);margin-bottom:4px}
+.ob-lista p{margin:0;font-size:17.5px;line-height:1.45;color:#3A4A63}
+
+/* dois tipos de visita */
+.L-dois-dias{background:#F5F4EF}
+.dd2-cab{left:96px;top:96px;width:1200px}
+.L-dois-dias .h2{font-size:58px;margin:0}
+.dd2-g{left:96px;right:96px;top:210px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.dd2-c{position:relative;background:#fff;border-radius:0 32px 32px 32px;padding:40px 44px 36px;box-shadow:inset 0 10px 0 var(--verde),0 24px 40px -30px rgba(7,32,71,.5)}
+.dd2-c.c1{box-shadow:inset 0 10px 0 var(--azul),0 24px 40px -30px rgba(7,32,71,.5)}
+.dd2-tag{position:absolute;right:40px;top:40px;font:600 13px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:#6B7585}
+.dd2-ic{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:#E6F5E9;margin-bottom:22px}.dd2-ic .ic{width:42px;height:42px}
+.c1 .dd2-ic{background:#E1F0F9}.c1 .dd2-ic .ic{--ac:var(--azul)}
+.dd2-c h3{font:400 42px/1.08 var(--f-tit);margin:0 0 14px}
+.dd2-c p{margin:0;font-size:20px;line-height:1.5;color:#3A4A63}
+.dd2-v{display:flex;align-items:center;gap:18px;margin-top:28px;padding-top:20px;border-top:1.5px dashed #D5DAE1}
+.dd2-lojas{display:flex;align-items:center;gap:8px}.dd2-lojas .ic{width:44px;height:44px}
+.dd2-lojas em{font:600 22px/1 var(--f-txt);font-style:normal;color:#6B7585}
+.dd2-v small{font-size:16px;font-weight:600;color:var(--navy)}
+.dd2-post{left:96px;top:700px;width:860px}
+
+/* depois da visita: relatório */
+.L-relatorio{background:#EAF7FA}
+.L-relatorio .rl-f{left:0;top:0;bottom:0;width:420px}
+.rl-q{left:480px;top:92px;width:520px}
+.L-relatorio .h2{font-size:44px;margin-bottom:22px}
+.rl-passos{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rl-passos li{display:grid;grid-template-columns:40px 1fr;gap:14px}
+.rl-n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:400 18px/1 var(--f-tit)}
+.rl-passos b{display:block;font-size:19px;font-weight:600;line-height:1.25;margin-bottom:3px}
+.rl-passos p{margin:0;font-size:16px;line-height:1.45;color:#3A4A63}
+.rl-bt{margin-top:24px;display:inline-flex;align-items:center;gap:10px}
+.rl-seta{display:inline-grid;transform:rotate(90deg);width:22px;height:22px}.rl-seta .ic{width:100%;height:100%;--tr:currentColor;--ac:currentColor}
+.rl-post{margin-top:30px;font-size:16px}
+.rl-tel{left:1060px;top:48px;width:440px;height:810px;box-sizing:border-box;background:#0B1F45;border-radius:64px;padding:14px;box-shadow:0 40px 60px -30px rgba(7,32,71,.6)}
+.rl-tela{position:relative;height:100%;box-sizing:border-box;border-radius:52px;overflow:hidden;background:#fff;padding:58px 22px 20px}
+.rl-tela::before{content:"";position:absolute;left:50%;top:14px;width:112px;height:30px;margin-left:-56px;border-radius:20px;background:#0B1F45}
+.rl-tt{border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:6px}
+.rl-tt b{display:block;font:400 26px/1.1 var(--f-tit)}
+.rl-tt span{font-size:13px;color:#6B7585}
+.rl-l{list-style:none;margin:0;padding:0}
+.rl-l li{display:grid;grid-template-columns:44px 1fr 22px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #E1E6EC}
+.rl-ic{width:42px;height:42px;border-radius:12px;background:#E6F5E9;display:grid;place-items:center}.rl-ic .ic{width:26px;height:26px}
+.rl-l b{display:block;font-size:16px;font-weight:600;line-height:1.2}
+.rl-l small{display:block;font-size:13px;line-height:1.3;color:#6B7585}
+.rl-ck{width:20px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 2px #9AA4B2}
+
+/* chegada: balcão de vidro */
+.rt-vidro{position:absolute;left:372px;top:432px;width:320px;height:360px;z-index:2;filter:drop-shadow(0 18px 22px rgba(7,32,71,.25))}
+
+@media screen{
+.ativo .rl-l li{animation:blEntra .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * .12s + .3s)}
+.ativo .ob-lista li{animation:blEntra .4s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * .1s + .2s)}
+.retrato .ob-l{margin:-18px -20px 20px!important;padding:26px 20px!important;display:block!important}
+.retrato .ob-logo{width:150px;margin-bottom:22px}.retrato .ob-geo{display:none}
+.retrato .L-objetivo .h2{font-size:30px!important}.retrato .ob-lead{font-size:16.5px}
+.retrato .ob-lista b{font-size:21px}.retrato .ob-lista li{grid-template-columns:48px 1fr;gap:14px;padding:14px 0}
+.retrato .ob-ic{width:44px;height:44px}.retrato .ob-ic .ic{width:24px;height:24px}
+.retrato .dd2-g{display:block!important}.retrato .dd2-c{margin-bottom:16px;padding:28px 22px}
+.retrato .dd2-c h3{font-size:28px}.retrato .dd2-c p{font-size:16px}
+.retrato .rl-tel{width:auto!important;max-width:360px;height:auto!important;align-self:center;border-radius:46px!important;padding:10px!important}
+.retrato .rl-tela{border-radius:38px;padding:50px 14px 14px}
+.retrato .rt-vidro{display:none}
+.retrato .pre-capa{padding:0!important;justify-content:center}
+.retrato .pc0-t{padding:60px 24px!important}.retrato .pre-capa h1{font-size:44px}.retrato .pc0-logo{width:170px;margin-bottom:30px}
+.retrato .lg-pt{position:static;width:220px;margin-top:16px}
+.retrato .er-sinal{display:none!important}
+.retrato .L-epilogo .ep-f{order:-1}
+}
+
+/* dois tipos de visita: cartões completos */
+.dd2-g{top:196px}
+.dd2-c{padding:38px 46px 40px}
+.dd2-topo{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.dd2-topo .dd2-ic{margin:0}
+.dd2-topo .dd2-tag{position:static;order:3;margin-left:auto}
+.dd2-c h3{font-size:46px}
+.dd2-c p{font-size:20px;margin-bottom:18px}
+.dd2-pts{list-style:none;margin:0;padding:16px 0 0;border-top:1.5px dashed #D5DAE1;display:grid;gap:10px}
+.dd2-pts li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:19px;line-height:1.35;font-weight:500}
+.dd2-pts li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:0 6px 6px 6px;background:var(--verde)}
+.c1 .dd2-pts li::before{background:var(--azul)}
+.dd2-post{top:744px}
+@media screen{.retrato .dd2-pts li{font-size:15.5px}.retrato .dd2-topo .dd2-lojas{display:none}}
+/* v10 · sem rótulos manuscritos acima dos títulos */
+.er-k{display:inline-block!important;font:600 13px/1 var(--f-txt)!important;letter-spacing:.14em;text-transform:uppercase;color:#fff!important;background:#C2392D;padding:7px 11px;border-radius:0 10px 10px 10px;transform:none!important;margin:0 0 16px!important}
+.cvt-k{display:none!important}
+.s-quiz .ts-r,.L-quiz .ts-r{font:600 14px/1 var(--f-txt)!important;letter-spacing:.14em;text-transform:uppercase;transform:none!important}
+@media screen{.retrato .cv-top{margin:0 0 18px!important}.retrato .cv-num{line-height:1!important}}
+@media print{.s-quiz .fo,.L-quiz .fo{display:none!important}}

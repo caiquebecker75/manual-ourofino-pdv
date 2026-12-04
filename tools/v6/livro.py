@@ -1,4 +1,4 @@
-"""Guia Ourofino Pet v6 · diagramação de livro: cada slide tem composição própria.
+"""Guia Ourofino v6 · diagramação de livro: cada slide tem composição própria.
 Texto em conteudo-v6/*.md (um bloco === por slide, com @layout). Rodar da raiz:
     python3 tools/v6/livro.py   ->  index.html
 Fotos do ensaio: assets/ia/v6-*.png (geradas por tools/v6/ensaio.py) -> assets/img/v6/*.webp"""
@@ -58,15 +58,16 @@ def h2(t, cls="h2"):
     return f'<h2 class="{cls}">{inl(t)}</h2>' if t else ""
 
 def kick(t, cls="kick"):
-    return f'<span class="{cls}">{esc(t)}</span>' if t else ""
+    """pré-título manuscrito: a Ourofino pediu para tirar de todas as páginas (reunião de 04/12)"""
+    return ""
 
 def txt(corpo, cls="txt"):
     return f'<div class="{cls}">{B.md(corpo)}</div>'
 
 def nota_sf(mk, cls="sf-nota"):
     if not mk.get("dica"): return ""
-    return (f'<aside class="{cls}"><span class="sf-av" style="background-image:url({IMG}serafina-explica.webp)" aria-hidden="true"></span>'
-            f'<div><b>Dica da Serafina</b><p>{inl(mk["dica"][0])}</p></div></aside>')
+    return (f'<aside class="{cls} pt-nota"><span class="sf-av pt-av" style="background-image:url(assets/marca/pilula-icone.webp)" aria-hidden="true"></span>'
+            f'<div><b>Pílula de Trade</b><p>{inl(mk["dica"][0])}</p></div></aside>')
 
 def lembre(mk, cls="lb"):
     return f'<p class="{cls}"><b>Lembre-se.</b> {inl(mk["lembre"][0])}</p>' if mk.get("lembre") else ""
@@ -110,40 +111,48 @@ def pagina(x, cls, inner, tema="papel", sem_rh=False):
 
 # ------------------------------------------------------------------ capas
 CAPAS = {
-    # painel: lado do texto; tema: cor do painel; pos: janela da foto (o bicho fica inteiro do outro lado)
-    1: dict(foto="v6-c01", pos="8% 50%", painel="dir", tema="navy"),
-    2: dict(foto="v6-c02", pos="100% 50%", painel="esq", tema="papel"),
-    3: dict(foto="v6-c03", pos="90% 50%", painel="dir", tema="navy"),
-    4: dict(foto="v6-c04", pos="96% 50%", painel="esq", tema="papel"),
-    5: dict(foto="v6-c05", pos="92% 50%", painel="dir", tema="verde"),
-    6: dict(foto="v6-c06", pos="96% 70%", painel="esq", tema="papel"),
-    7: dict(foto="v6-c07", pos="80% 50%", painel="dir", tema="navy"),
-    8: dict(foto="v6-c08", pos="75% 50%", painel="esq", tema="papel"),
-    9: dict(foto="v6-c-portfolio", pos="88% 50%", painel="dir", tema="azul"),
-    10: dict(foto="v6-c09", pos="85% 50%", painel="esq", tema="navy"),
+    # painel largo com o texto; foto do outro lado, com o bicho no canto (reunião de 04/12: menos vazio no meio, título maior)
+    1: dict(foto="v6-c02", pos="100% 50%", painel="dir", tema="papel"),
+    2: dict(foto="v6-c01", pos="6% 50%", painel="dir", tema="navy"),
+    3: dict(foto="v6-c03", pos="92% 50%", painel="esq", tema="navy"),
+    4: dict(foto="v6-c04", pos="96% 50%", painel="dir", tema="papel"),
+    5: dict(foto="v6-c05", pos="94% 50%", painel="esq", tema="verde"),
+    6: dict(foto="v6-c06", pos="96% 70%", painel="dir", tema="papel"),
+    7: dict(foto="v6-c07", pos="84% 50%", painel="esq", tema="navy"),
+    8: dict(foto="v6-c08", pos="76% 50%", painel="dir", tema="papel"),
+    9: dict(foto="v6-c-portfolio", pos="90% 50%", painel="esq", tema="azul"),
+    10: dict(foto="v6-c09", pos="88% 50%", painel="dir", tema="navy"),
 }
 
 def capa_cap(m, toc=()):
-    """abertura de capítulo como num livro: painel de cor com número, título, abertura e o que tem no capítulo; foto do outro lado"""
+    """abertura de capítulo: painel largo com número, título, uma ou duas linhas e o que tem no capítulo; foto do outro lado"""
     n = m["n"]; c = CAPAS[n]
     itens = "".join(f'<li><a href="#{sid}"><span class="cv-it">{inl(t)}</span><i class="sm-dots"></i><span class="sm-p">{{{{PG:{sid}}}}}</span></a></li>' for sid, t in toc)
     tempo = f'<span class="cv-tempo">{esc(m["tempo"])} de leitura</span>' if m.get("tempo") else ""
-    painel = (f'<div class="cv-p z"><div class="cv-top"><span class="cv-num">{n:02d}</span><span class="cv-rot">Capítulo {n}<b>{esc(m.get("parte", ""))}</b></span>{tempo}</div>'
-              f'{kick(m.get("manuscrito", ""), "cv-kick")}<h2 class="cv-tit">{inl(m["titulo"])}</h2><p class="cv-abre">{inl(m.get("abertura", ""))}</p>'
-              f'<nav class="cv-toc" aria-label="Neste capítulo"><b>Neste capítulo</b><ol>{itens}</ol></nav></div>')
+    abre = f'<p class="cv-abre">{inl(m["abertura"])}</p>' if m.get("abertura") else ""
+    painel = (f'<div class="cv-p z"><div class="cv-top"><span class="cv-num">{n:02d}</span><span class="cv-rot">Capítulo {n}</span></div>'
+              f'<div class="cv-intro"><h2 class="cv-tit">{inl(m["titulo"])}</h2>{abre}</div>'
+              f'<nav class="cv-toc" aria-label="Neste capítulo"><div class="cv-toc-cab"><b>Neste capítulo</b>{tempo}</div><ol>{itens}</ol></nav></div>')
     longo = " cv-longo" if len(toc) > 5 else ""
     return (f'<section class="slide lv capa cv cap-{n:02d} cv-{c["painel"]} cv-t-{c["tema"]}{longo}" id="cap{n:02d}" data-cap="{n:02d}" '
             f'data-cap-nome="{esc(B.cap_nome(m))}"><figure class="cv-f z zf">{ft(c["foto"], "ft", c["pos"], m["titulo"])}</figure>{painel}</section>')
 
+def pre_capa():
+    """pré-capa: só o nome do guia (pedido da Ourofino em 04/12)"""
+    return (f'<section class="slide lv pre-capa" id="inicio" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0B1F45">'
+            f'{B.animais_geo("geo pf-geo pc0-geo z")}'
+            f'<div class="pc0-t z"><img class="pc0-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="320" height="54">'
+            f'<h1>Guia de Execução no Ponto de Venda</h1></div></section>')
+
 def capa_guia():
-    return (f'<section class="slide lv capa-guia" id="inicio" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0B1F45">'
+    return (f'<section class="slide lv capa-guia" id="capa" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0B1F45">'
             f'<div class="cg-f z zf">{ft("v6-capa", "ft", "70% 50%", "Golden retriever e gato branco")}</div>'
             f'<div class="cg-t z"><img class="cg-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="320" height="54">'
-            f'<span class="cg-kick">seu guia dentro da loja</span><h1>Guia de execução no ponto de venda</h1>'
-            f'<p>Da preparação da visita à prateleira ideal. Para promotores, vendedores do distribuidor e equipes de loja da Ourofino Pet.</p>'
+            f'<h1>Guia de execução no ponto de venda</h1>'
+            f'<p>Da preparação da visita ao PDV ideal.</p>'
             f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Versão 9 · novembro de 2026 · em validação com a Ourofino</span></div></section>')
+            f'<span class="cg-ver">Versão 10 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -154,18 +163,15 @@ def prefacio(m):
             f'<div class="pf-t z"><span class="pf-cap">00 · Abertura</span><p>{inl(m.get("abertura", ""))}</p></div></section>')
 
 def sumario():
-    def item(n):
-        m = CAPS[n]; d = f"cap{n:02d}"
-        return (f'<li><a href="#{d}"><span class="sm-n">{n}</span><span class="sm-t">{inl(m["titulo"])}</span>'
+    def item(n, d, t):
+        return (f'<li><a href="#{d}"><span class="sm-n">{n}</span><span class="sm-t">{inl(t)}</span>'
                 f'<i class="sm-dots"></i><span class="sm-p">{{{{PG:{d}}}}}</span></a></li>')
     f = f"cap{FIM:02d}"
-    ap = [(f, "Considerações finais"), (f + "-2", "Checklist da visita"), (f + "-3", "Teste final")]
-    aps = "".join(f'<li><a href="#{d}"><span class="sm-t">{t}</span><i class="sm-dots"></i><span class="sm-p">{{{{PG:{d}}}}}</span></a></li>' for d, t in ap)
+    its = [item(n, f"cap{n:02d}", CAPS[n]["titulo"]) for n in range(1, ULT + 1)]
+    its += [item(ULT + 1 + i, d, t) for i, (d, t) in enumerate([(f, "Considerações finais"), (f + "-2", "Checklist da visita"), (f + "-3", "Teste final")])]
     x = dict(n=0, sid="sumario", notas=[])
     inner = (f'<div class="sm-f z zf">{ft("v6-sumario", "ft", "50% 60%", "Border collie olhando para cima")}</div>'
-             f'<div class="sm-q z">{kick("o que tem aqui")}<h2 class="h2 sm-h">Sumário</h2>'
-             f'<ol class="sm-l">{"".join(item(n) for n in range(1, ULT + 1))}</ol>'
-             f'<div class="sm-fecha"><b>Para fechar</b><ol>{aps}</ol></div></div>')
+             f'<div class="sm-q z"><h2 class="h2 sm-h">Sumário</h2><ol class="sm-l sm-13">{"".join(its)}</ol></div>')
     return pagina(x, "L-sumario", inner, sem_rh=True)
 
 # ------------------------------------------------------------------ layouts dos slides
@@ -181,8 +187,8 @@ def L_legenda(x):
     it = itens(x["corpo"]); I = ics(x["mk"])
     lis = "".join(f'<li>{ic(I[i] if i < len(I) else "", "lg-ic")}<b>{inl(t)}</b><p>{inl(d)}</p></li>' for i, (t, d) in enumerate(it))
     inner = (f'<div class="lg-lado z">{kick("antes da primeira página")}{h2(x["titulo"])}'
-             f'<p class="lead">Seis coisas que ajudam a tirar o melhor do guia, no celular, no treinamento ou no papel.</p>'
-             f'<div class="lg-sera">{sera("tablet", "lg-img")}</div></div><ul class="lg-l z">{lis}</ul>')
+             f'<p class="lead">Seis formas para a melhor utilização do guia: no celular, no treinamento ou no papel.</p>'
+             f'<img class="lg-pt" src="assets/marca/pilulas-de-trade.webp" alt="Pílulas de Trade" width="728" height="314"></div><ul class="lg-l z">{lis}</ul>')
     return pagina(x, "L-legenda", inner, "papel")
 
 def L_lista_foto(x):
@@ -211,8 +217,30 @@ def L_trilha(x):
     inner = f'{svg}{inicio}<div class="tr-cab z">{kick("na loja")}{h2(x["titulo"])}</div><ol class="tb-l z">{passos}</ol>'
     return pagina(x, "L-trilha L-tabuleiro", inner, "papel")
 
+def balcao_vidro_svg():
+    """balcão de vidro de farmácia pet, com produtos nas prateleiras (pedido da Ourofino em 04/12)"""
+    cores = ["#10AD31", "#007CC1", "#20D5F2", "#FFFFFF", "#10AD31", "#072047", "#20D5F2", "#007CC1"]
+    def fila(y, hs, x0=22):
+        out = ""; xx = x0
+        for k, hh in enumerate(hs):
+            c = cores[(k + y) % len(cores)]; w = 30 + (k % 3) * 6
+            out += f'<rect x="{xx}" y="{y - hh}" width="{w}" height="{hh}" rx="2" fill="{c}"/>'
+            out += f'<rect x="{xx + 5}" y="{y - hh + 8}" width="{w - 10}" height="5" rx="1" fill="{"#10AD31" if c == "#FFFFFF" else "#FFFFFF"}" opacity=".8"/>'
+            xx += w + 6
+            if xx > 290: break
+        return out
+    prods = fila(168, [52, 44, 58, 48, 40, 56, 46, 50]) + fila(292, [60, 50, 44, 62, 54, 42, 58])
+    return (f'<svg class="rt-vidro" viewBox="0 0 320 360" aria-hidden="true">'
+            f'<rect x="6" y="18" width="308" height="300" rx="6" fill="#EAF6FA"/>{prods}'
+            f'<rect x="6" y="168" width="308" height="6" fill="#C9D1DB"/><rect x="6" y="292" width="308" height="6" fill="#C9D1DB"/>'
+            f'<rect x="6" y="18" width="308" height="300" rx="6" fill="#BFE6F2" opacity=".35"/>'
+            f'<path d="M40 30 L110 30 L40 140 Z" fill="#fff" opacity=".35"/><path d="M200 190 L250 190 L180 300 L130 300 Z" fill="#fff" opacity=".22"/>'
+            f'<rect x="6" y="18" width="308" height="300" rx="6" fill="none" stroke="#fff" stroke-width="7"/>'
+            f'<rect x="0" y="6" width="320" height="16" rx="4" fill="#fff" stroke="#D5DAE1" stroke-width="2"/>'
+            f'<rect x="4" y="318" width="312" height="42" fill="#072047"/><rect x="4" y="330" width="312" height="8" fill="#10AD31"/></svg>')
+
 def L_roteiro(x):
-    """a chegada como conversa em balões, com a cena da Serafina cumprimentando o balconista"""
+    """a chegada como conversa em balões, com a cena da promotora cumprimentando o balconista no balcão de vidro"""
     falas = ""; k = 0
     for l in x["corpo"]:
         if ":" not in l: continue
@@ -223,7 +251,7 @@ def L_roteiro(x):
                   f'<div class="bl-b"><span class="bl-q">{esc(quem)}</span><p>{inl(f.strip().strip(chr(34)).strip("“”"))}</p></div></div>')
         k += 1
     nota = f'<p class="rt-post z"><b>Lembre-se</b>{inl(x["mk"]["lembre"][0])}</p>' if x["mk"].get("lembre") else ""
-    inner = (f'<div class="rt-cena z"><span class="rt-sol"></span>{B.recorte("cena-chegada-sem-fundo", "rt-cimg", "Serafina cumprimenta o balconista")}<span class="rt-balcao"><i></i></span><span class="rt-piso"></span></div>'
+    inner = (f'<div class="rt-cena z"><span class="rt-sol"></span>{B.recorte("cena-chegada-sem-fundo", "rt-cimg", "Promotora cumprimenta o balconista")}{balcao_vidro_svg()}<span class="rt-piso"></span></div>'
              f'<div class="rt-cab z">{kick("roteiro da chegada")}{h2(x["titulo"])}</div><div class="rt-chat z">{falas}</div>{nota}')
     return pagina(x, "L-roteiro L-chat", inner)
 
@@ -340,7 +368,7 @@ def L_erro(x):
     j = " ".join(l.strip() for l in x["corpo"])
     mm = re.match(r"\*\*O que acontece:\*\*(.*?)\*\*Faça assim:\*\*(.*)", j, re.S)
     a, b = mm.group(1).strip(), mm.group(2).strip()
-    inner = (f'<div class="er-sera z">{sera("atencao")}</div>'
+    inner = (f'<div class="er-sera er-sinal z" aria-hidden="true"><span>{icone("alerta")}</span></div>'
              f'<div class="er-q z"><span class="er-k">erro comum</span>{h2(x["titulo"])}'
              f'<div class="er-a"><b>{icone("errado")}O que acontece</b><p>{inl(a)}</p></div>'
              f'<div class="er-b"><b>{icone("certo")}Faça assim</b><p>{inl(b)}</p></div></div>{lembre(x["mk"], "lb er-lb z")}')
@@ -480,8 +508,8 @@ def L_epilogo(x):
     prim = re.split(r"(?<=[.:])\s", corpo[0], 1)
     cit = prim[0]; resto = [prim[1]] + corpo[1:] if len(prim) > 1 else corpo[1:]
     inner = (f'<div class="ep-q z">{kick("para fechar")}{h2(x["titulo"])}<blockquote class="ep-cit">{inl(cit)}</blockquote>'
-             f'<div class="txt">{B.md(resto)}</div><p class="ca-ass">Serafina<small>até a próxima loja</small></p></div>'
-             f'<div class="ep-sera z">{sera("joinha", "ep-img")}</div>{B.animais_geo("geo ep-geo z")}')
+             f'<div class="txt">{B.md(resto)}</div></div>'
+             f'<figure class="ep-f z zf">{ft("v6-fim", "ft", "88% 60%", "Filhotes de cão e gato dormindo juntos")}</figure>')
     return pagina(x, "L-epilogo", inner, "navy")
 
 def L_reuso(x, tipo):
@@ -489,6 +517,7 @@ def L_reuso(x, tipo):
     s = B.slide(CAPS[x["n"]], x["k"], tipo, x["titulo"], x["linhas"], x["notas"])
     s = re.sub(r'<header class="cab">.*?</footer>', rh(x["n"]) + folio(), s, count=1, flags=re.S)
     s = s.replace('class="slide s-', 'class="slide lv L-' + tipo + ' s-', 1).replace(f'id="cap{x["n"]:02d}-{x["k"]}"', f'id="{x["sid"]}"', 1)
+    s = re.sub(r'<div class="ts-sera[^"]*">.*?</div>', "", s, flags=re.S)   # sem a personagem (reunião de 04/12)
     return s
 
 def L_contracapa(x):
@@ -496,10 +525,10 @@ def L_contracapa(x):
     return (f'<section class="slide lv contracapa" id="fim" data-cap="{FIM}" data-cap-nome="{esc(B.cap_nome(CAPS[FIM]))}" style="--fundo:#0B1F45">'
             f'<div class="cg-f z zf">{ft(mk["foto"][0], "ft", "70% 50%", "Filhotes de cão e gato dormindo juntos")}</div>'
             f'<div class="cg-t z"><img class="cg-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="320" height="54">'
-            f'<span class="cg-kick">obrigada pela visita</span><h1>{inl(x["titulo"])}</h1>{B.md(x["corpo"])}'
+            f'<h1>{inl(x["titulo"])}</h1>{B.md(x["corpo"])}'
             f'<div class="cg-bts"><a class="bt" href="#inicio">Voltar ao início</a><a class="bt claro" href="#cap{FIM:02d}-2">Checklist</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Guia de execução no PDV · Ourofino Pet · versão 9, novembro de 2026</span></div></section>')
+            f'<span class="cg-ver">Guia de execução no PDV · Ourofino · versão 10, dezembro de 2026</span></div></section>')
 
 # ------------------------------------------------------------------ v8: planta da clínica e categoria
 def planta_clinica_svg():
@@ -714,9 +743,9 @@ def post_it(mk, chave="lembre", rotulo="Lembre-se", cls="post"):
 def L_prancheta(x):
     """antes de sair: o kit fotografado com cada peça escrita à mão e a prancheta com os passos ticando"""
     mk = x["mk"]; it = itens(x["corpo"])
-    rot = [(118, 178, "celular carregado", -90, "br", 27), (252, 280, "fita dupla face", -3, "nv", 26), (418, 186, "flanela", -8, "br", 36),
-           (612, 140, "bloco", -5, "nv", 40), (618, 186, "e caneta", -5, "nv", 34), (176, 505, "crachá", -4, "nv", 34),
-           (404, 470, "etiquetas", -3, "nv", 27), (690, 582, "material da loja", -2, "nv", 30)]
+    rot = [(199, 160, "celular carregado", -90, "br", 26), (393, 226, "crachá", -3, "nv", 32), (712, 162, "camiseta", -5, "br", 38),
+           (176, 472, "mochila", -4, "br", 36), (440, 478, "wobbler", -6, "br", 34), (674, 446, "display", -4, "nv", 32),
+           (560, 586, "materiais de PDV", -2, "nv", 26)]
     txt_svg = "".join(f'<text x="{a}" y="{b}" class="kt-{c}" font-size="{s}" text-anchor="middle" transform="rotate({r} {a} {b})">{esc(t)}</text>'
                       for a, b, t, r, c, s in rot)
     svg = f'<svg class="kt-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{txt_svg}</svg>'
@@ -813,7 +842,7 @@ def L_album(x):
         n = len(cards)
         cards.append(f'<li class="ab-c c-{cores[n % 6]}" style="--r:{rots[n % 6]}deg;--i:{n}"><span class="ab-n">{n + 1:02d}</span>{ic(I[n] if n < len(I) else "", "ab-ic")}'
                      f'<b>{inl(mm.group(1))}</b>{f"<i>{esc(mm.group(2))}</i>" if mm.group(2) else ""}<p>{inl(mm.group(3))}</p></li>')
-    inner = (f'<div class="ab-cab z">{kick("álbum do trade")}{h2(x["titulo"])}</div><span class="ab-cont z">{len(cards)} figurinhas para colar na memória</span>'
+    inner = (f'<div class="ab-cab z">{kick("álbum do trade")}{h2(x["titulo"])}</div>'
              f'<ol class="ab-l z">{"".join(cards)}</ol>')
     return pagina(x, "L-album", inner)
 
@@ -977,6 +1006,44 @@ def L_prateleira_regras(x):
              f'<div class="pi-q z">{kick("cinco regras")}{h2(x["titulo"])}<ol class="pi-l">{lis}</ol>{nota_sf(mk, "sf-nota pi-sf")}</div>')
     return pagina(x, "L-prateleira-regras", inner)
 
+# ------------------------------------------------------------------ v10 · ajustes da reunião de 04/12
+def L_objetivo(x):
+    """para que serve o guia: texto institucional curto e o que ele orienta, sem personagem"""
+    mk = x["mk"]; it = itens(x["corpo"]); I = ics(mk)
+    lead = [l.strip() for l in x["corpo"] if l.strip() and not l.strip().startswith("**")]
+    lis = "".join(f'<li style="--i:{i}">{ic(I[i] if i < len(I) else "", "ob-ic")}<div><b>{inl(t)}</b><p>{inl(d)}</p></div></li>' for i, (t, d) in enumerate(it))
+    inner = (f'<div class="ob-l z"><img class="ob-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="220" height="37">'
+             f'{h2(x["titulo"])}<p class="ob-lead">{inl(lead[0]) if lead else ""}</p>{B.animais_geo("geo ob-geo")}</div>'
+             f'<div class="ob-r z"><p class="ob-k">O guia orienta você a</p><ol class="ob-lista">{lis}</ol></div>')
+    return pagina(x, "L-objetivo", inner, sem_rh=True)
+
+def L_dois_dias(x):
+    """os dois tipos de visita: gestão de loja e abordagem"""
+    mk = x["mk"]; it = itens(x["corpo"]); I = ics(mk)
+    vis = [f'<span class="dd2-lojas">{icone("loja")}{icone("loja")}{icone("loja")}</span>',
+           f'<span class="dd2-lojas">{icone("loja")}<em>+</em>{icone("pessoas")}</span>']
+    pts = [mk.get("ponto1", []), mk.get("ponto2", [])]
+    cards = "".join(f'<div class="dd2-c c{i}"><div class="dd2-topo">{ic(I[i] if i < len(I) else "", "dd2-ic")}<span class="dd2-tag">tipo {i + 1}</span>{vis[i] if i < 2 else ""}</div>'
+                    f'<h3>{inl(t)}</h3><p>{inl(d)}</p><ul class="dd2-pts">{"".join(f"<li>{inl(q)}</li>" for q in (pts[i] if i < 2 else []))}</ul></div>'
+                    for i, (t, d) in enumerate(it[:2]))
+    inner = f'<div class="dd2-cab z">{h2(x["titulo"])}</div><div class="dd2-g z">{cards}</div>{post_it(mk, cls="post dd2-post z")}'
+    return pagina(x, "L-dois-dias", inner)
+
+def L_relatorio(x):
+    """depois da visita: os três passos, o que o relatório registra e o modelo para baixar"""
+    mk = x["mk"]; it = itens(x["corpo"])
+    blocos = [[q.strip() for q in b.split("|")] for b in mk.get("bloco", [])]
+    passos = "".join(f'<li><span class="rl-n">{i + 1}</span><div><b>{inl(t)}</b><p>{inl(d)}</p></div></li>' for i, (t, d) in enumerate(it))
+    linhas = "".join(f'<li style="--i:{i}"><span class="rl-ic">{icone(b[0]) if b[0] in ICONES else ""}</span><div><b>{esc(b[1])}</b>'
+                     f'<small>{esc(b[2]) if len(b) > 2 else ""}</small></div><i class="rl-ck" aria-hidden="true"></i></li>' for i, b in enumerate(blocos))
+    href, _, rot = [q.strip() for q in (mk.get("baixar") or [""])[0].partition("|")]
+    botao = f'<a class="bt rl-bt" href="{esc(href)}" download><span class="rl-seta">{icone("seta")}</span>{esc(rot or "Baixar o modelo")}</a>' if href else ""
+    inner = (f'<figure class="rl-f z zf">{ft(mk["foto"][0], "ft", "50% 55%", "Promotora fotografando a prateleira")}</figure>'
+             f'<div class="rl-q z">{h2(x["titulo"])}<ol class="rl-passos">{passos}</ol>{botao}{post_it(mk, cls="post rl-post")}</div>'
+             f'<div class="rl-tel z"><div class="rl-tela"><div class="rl-tt"><b>Relatório da visita</b><span>o que registrar em cada loja</span></div>'
+             f'<ol class="rl-l">{linhas}</ol></div></div>')
+    return pagina(x, "L-relatorio", inner, sem_rh=True)
+
 LAYOUTS = {k[2:]: v for k, v in globals().items() if k.startswith("L_")}
 
 # ------------------------------------------------------------------ montagem
@@ -997,12 +1064,12 @@ def capitulo(m):
             if lista: lista[-1][3].append(" ".join(l.strip() for l in linhas if l.strip()))
             continue
         lista.append([tipo, tit, linhas, []])
-    if n == 0: out.append(prefacio(m))
+    if n == 0: pass  # a abertura não tem capa própria (a página da Serafina saiu em 04/12)
     elif m.get("capa") != "nao":
         out.append(capa_cap(m, [(f"cap{n:02d}-{k}", it[1]) for k, it in enumerate(lista, 1)]))
     for k, (tipo, tit, linhas, notas) in enumerate(lista, 1):
         mk, corpo = B.separa(linhas)
-        sid = f"cap{n:02d}" if (k == 1 and m.get("capa") == "nao") else f"cap{n:02d}-{k}"
+        sid = f"cap{n:02d}" if (k == 1 and (m.get("capa") == "nao" or n == 0)) else f"cap{n:02d}-{k}"
         x = dict(n=n, k=k, tipo=tipo, titulo=tit, mk=mk, corpo=corpo, notas=notas, sid=sid, linhas=linhas)
         lay = (mk.get("layout") or [""])[0]
         if lay in ("checklist", "quiz"): out.append(L_reuso(x, lay))
@@ -1014,7 +1081,7 @@ def capitulo(m):
 def montar():
     prepara_fotos()
     caps = ler()
-    corpo = capa_guia() + "".join(capitulo(m) for m in caps)
+    corpo = pre_capa() + capa_guia() + "".join(capitulo(m) for m in caps)
     ids = re.findall(r'<section class="slide[^"]*"[^>]*?id="([^"]+)"', corpo)
     corpo = re.sub(r"\{\{PG:([\w-]+)\}\}", lambda x: str(ids.index(x.group(1)) + 1) if x.group(1) in ids else "", corpo)
     k = [0]
@@ -1032,8 +1099,8 @@ def montar():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia de Execução no PDV · Ourofino Pet</title>
-<meta name="description" content="Guia de execução no ponto de venda da Ourofino Pet, para promotores, vendedores do distribuidor e equipes de loja.">
+<title>Guia de Execução no PDV · Ourofino</title>
+<meta name="description" content="Guia de execução no ponto de venda da Ourofino, para promotores, vendedores do distribuidor e equipes de loja.">
 <meta name="theme-color" content="#072047">
 <link rel="icon" href="assets/marca/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

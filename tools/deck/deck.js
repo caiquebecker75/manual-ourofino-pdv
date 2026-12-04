@@ -1,4 +1,4 @@
-/* Guia Ourofino Pet · motor de slides
+/* Guia Ourofino · motor de slides
    paisagem (computador/tablet deitado): palco 1600x900 escalado, um slide por vez
    retrato (celular): slides em tela cheia, rolagem com encaixe vertical */
 (function () {

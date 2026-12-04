@@ -1,32 +1,31 @@
 ---
 cap: 11
 parte: Fechamento
-titulo: Para fechar
+titulo: Fechamento
 capa: nao
 publico: Todos
 tempo: 8 min
 ---
 
-=== serafina | Considerações finais
+=== texto | Considerações finais
 @layout epilogo
-Se você levar uma coisa só deste guia, leve a ordem da visita: prepara antes, se apresenta, olha, fotografa, corrige o básico e só então faz o resto. Ela funciona em loja grande, em clínica pequena e no dia corrido.
-Quando não souber a resposta, diga que vai ver e volte no dia combinado. Eu faço isso até hoje.
-@pose joinha
+Cada loja é um mundo, mas toda boa visita começa do mesmo jeito: preparar antes, pedir licença, olhar a loja e cuidar do básico.
+Quando não souber uma resposta, diga que vai ver e volte com a resposta oficial no dia combinado.
 
 === checklist | Checklist da visita
 @layout checklist
 ## Antes
-- Revi as fotos e as anotações da última visita
-- Listei as pendências desta loja
-- Defini o objetivo em uma frase
-- Separei só o material desta loja e da campanha
-- Levei fita dupla face, flanela, caneta e bloco
-- Uniforme limpo, crachá e celular carregado
+- Revi o relatório da última visita e as pendências
+- Sei se o dia é de gestão de loja ou de abordagem
+- Sei o que preciso fazer em cada loja do roteiro
+- Separei os materiais de PDV desta rota
+- Crachá, camiseta, mochila e celular carregado
 ## Durante
 - Esperei a pausa e me apresentei
 - Dei uma volta pela loja antes de mexer
+- Pedi licença antes de entrar atrás do balcão
 - Fotografei a prateleira antes
-- Corrigi o básico e virei as caixas para o corredor
+- Corrigi o básico: falta, limpeza, frente e validade
 - Instalei o material junto do produto, na espécie certa
 - Passei uma informação útil ao balconista
 - Fotografei depois, do mesmo lugar
@@ -35,21 +34,21 @@ Quando não souber a resposta, diga que vai ver e volte no dia combinado. Eu fa�
 - Registrei a visita no mesmo dia
 - Anexei as fotos de antes e depois, sem pessoas
 - Avisei o supervisor do que não depende de mim
-- Anotei o objetivo da próxima visita
+- Anotei o que fazer na próxima visita
 - Marquei o dia de voltar com cada resposta
 
 === quiz | Teste final
 @layout quiz
-? Amanhã você volta a uma loja que visitou há 15 dias. O que faz antes de sair?
-- [ ] Decide o que fazer quando chegar, olhando a loja
-- [x] Revê as fotos e as pendências da última visita, define o objetivo e separa o material
-- [ ] Leva todo o material que tiver no carro, para garantir
-> Com objetivo, pendências e material certo, você usa melhor o tempo na loja e resolve o que ficou aberto. (Capítulo 1)
 ? A loja comprou 12 caixas de Top Dog há dois meses e ainda tem 10 na prateleira de baixo. O que está acontecendo?
 - [x] Houve sell-in, mas quase nenhum sell-out
 - [ ] Houve sell-out, porque a loja comprou do distribuidor
 - [ ] O produto está com giro alto
-> Sell-in é a loja comprando. Sell-out é o tutor levando para casa. Produto parado não gira, e a loja não faz pedido novo. (Capítulo 2)
+> Sell-in é a loja comprando. Sell-out é o tutor levando para casa. Produto parado não gira, e a loja não faz pedido novo. (Capítulo 1)
+? Amanhã você volta a uma loja que visitou há 15 dias. O que faz antes de sair?
+- [ ] Decide o que fazer quando chegar, olhando a loja
+- [x] Revê o relatório da última visita, vê o que fazer naquela loja e separa o material
+- [ ] Leva todo o material que tiver no carro, para garantir
+> Com objetivo, pendências e material certo, você usa melhor o tempo na loja e resolve o que ficou aberto. (Capítulo 2)
 ? Ao repor a prateleira de Top Dog, onde ficam as caixas com a validade mais próxima?
 - [x] Na frente, para saírem primeiro
 - [ ] No fundo, para a frente ficar com as caixas novas

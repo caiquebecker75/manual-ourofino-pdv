@@ -1,42 +1,99 @@
 ---
 cap: 2
-parte: O trabalho
-titulo: O que é trade marketing
-manuscrito: o que é trade
-abertura: Trade marketing é o trabalho que faz o produto ser encontrado, entendido e escolhido dentro da loja. Na loja pet, quem faz isso na rotina é você.
-publico: Todos
-tempo: 4 min
+parte: A visita
+titulo: "Visitando o PDV: antes, durante e depois"
+abertura: A visita começa antes de você entrar na loja e termina depois que você sai.
+publico: Promotor e vendedor do distribuidor
+tempo: 6 min
 ---
 
-=== porque | Por que a venda se decide na frente da prateleira
-@layout wobbler
-O tutor entra na loja com uma necessidade: o cachorro está com pulga, o gato precisa de vermífugo. A marca, muitas vezes, ele escolhe ali, olhando a prateleira ou ouvindo o balconista.
-Trade marketing cuida desse momento. O produto precisa estar lá, à vista, com preço, perto do que o tutor procura, e o balconista precisa saber falar dele. A promotora que vai à loja só no sábado ajuda, mas quem garante isso no resto da semana é a visita bem feita.
-@dado Em supermercados dos Estados Unidos, 76% das decisões de compra foram tomadas dentro da loja.
-@fonte POPAI, 2012 Shopper Engagement Study, com 2.400 compradores entrevistados antes e depois das compras.
-@icone olho
+=== passos | Antes de sair: prepare cada loja da rota
+@layout prancheta
+@foto v6-kit2
+@legenda O kit da visita: crachá, camiseta, celular carregado, mochila e os materiais de PDV da rota.
+1. **Confira o kit** · Crachá, camiseta, celular carregado, mochila e os materiais de PDV desta rota.
+2. **Saiba o tipo do dia** · Dia de gestão de loja ou dia de abordagem. Cada um tem o seu script.
+3. **Abra o relatório da última visita** · Veja o que ficou pendente e o que foi combinado com cada loja.
+4. **Saiba o que fazer em cada loja** · Numa, uma ponta de gôndola. Na outra, organizar a gôndola combinada. Na terceira, levar o material que rasgou.
+5. **Confira o roteiro do dia** · As lojas e a ordem das visitas. Cada loja já sabe que você vai.
+@icone checklist
+@icone calendario
+@icone tablet
+@icone alvo
+@icone mapa
+@dica Chegue na loja com o relatório da última visita aberto e sabendo o que precisa fazer ali. Cada loja pede uma coisa.
 
 === validar
-O estudo é de supermercados, sem recorte de loja pet. Mantivemos porque é a pesquisa mais citada sobre decisão dentro da loja.
+Fotos oficiais do kit: a Ourofino envia as fotos da mochila e da camiseta, e as fotos dos materiais de PDV. Até lá, a foto desta página é provisória.
 
-=== figura | O caminho do produto até a casa do tutor
-@layout estrada
-@fig D-CAMINHO-PRODUTO
-A Ourofino fabrica e vende ao distribuidor. O distribuidor vende à loja: isso é o **sell-in**. A loja vende ao tutor: isso é o **sell-out**.
-O pedido da loja só se repete quando o produto sai da prateleira. Por isso o seu foco é o sell-out: produto esquecido no fundo da gôndola, a estante da loja, não vende, e a loja não volta a comprar.
-@na-pratica Loja com 10 caixas de Top Dog paradas na prateleira de baixo comprou, mas não vendeu. Ali, o seu trabalho é fazer o produto aparecer.
-
-=== cards | As palavras do trade que você vai ouvir
-@layout album
-**Sell-in** _s.m., do inglês_ · A venda do distribuidor para a loja. Aparece no pedido.
-**Sell-out** _s.m., do inglês_ · A venda da loja para o tutor. Aparece na prateleira vazia que precisa de reposição.
-**Giro** _s.m._ · A velocidade com que o produto sai da prateleira. Produto com giro alto pede reposição frequente.
-**Mix** _s.m., do inglês_ · Os produtos da marca que a loja tem à venda. Anote o que ela tem, o que parou de comprar e o que nunca teve.
-**Ruptura** _s.f._ · O buraco na prateleira onde deveria estar o produto. O tutor não acha e leva outra marca.
-**PDV** _sigla de ponto de venda_ · A loja, a clínica, o balcão onde o tutor compra. Material de PDV é tudo o que sinaliza o produto ali.
-@icone caminhao
-@icone carrinho
-@icone grafico
-@icone caixa
-@icone alerta
+=== cards | Dois tipos de visita
+@layout dois_dias
+**Dia de gestão de loja** · Até três lojas no mesmo dia. Em cada uma, você cuida da exposição dos produtos Ourofino, dos materiais de PDV e do que ficou combinado com a loja.
+**Dia de abordagem** · Uma loja, o dia todo. Você conversa com o tutor na frente da gôndola e, nos intervalos, cuida da exposição e do FIFO.
+@ponto1 Até três lojas no mesmo dia
+@ponto1 Exposição, validade e materiais de PDV
+@ponto1 O que ficou combinado com cada loja
+@ponto2 Uma loja, o dia todo
+@ponto2 Conversa com o tutor na frente da gôndola
+@ponto2 Nos intervalos, exposição e FIFO
+@ponto2 No relatório, quantos tutores você abordou
 @icone loja
+@icone conversa
+@lembre Cada tipo de dia tem o seu script oficial. Antes de sair, confira qual é o seu dia e siga o script dele.
+
+=== validar
+Trazer para estas páginas os dois scripts oficiais da Ourofino (dia de gestão de loja e dia de abordagem), do material de lançamento de trade de junho.
+
+=== passos | Dia de gestão de loja: passo a passo
+@layout trilha
+1. **Chegue e se apresente** · Espere o atendimento acabar. Diga seu nome, que é da Ourofino e o que veio fazer.
+2. **Olhe a loja toda** · Antes de mexer, dê uma volta: farmácia, ração, higiene e caixa.
+3. **Fotografe antes** · A gôndola inteira, de frente, a dois passos de distância, sem pessoas na foto.
+4. **Corrija o básico** · Falta, limpeza e validade. Depois, caixas viradas para o corredor.
+5. **Faça o objetivo da loja** · O que você planejou ou combinou para esta loja: ponta de gôndola, organização, material novo.
+6. **Converse com a equipe** · Num momento sem cliente, passe uma informação útil ao balconista.
+7. **Fotografe depois** · Do mesmo lugar, na mesma altura e no mesmo ângulo da foto de antes.
+8. **Encerre com o responsável** · Conte o que fez e o que ficou pendente. Agradeça.
+@icone pessoa
+@icone lupa
+@icone camera
+@icone prateleira
+@icone wobbler
+@icone conversa
+@icone camera
+@icone mao
+
+=== validar
+Alinhar este passo a passo com o script oficial do dia de gestão de loja. O dia de abordagem ganha a sua própria página com o script dele.
+
+=== conversa | A chegada, palavra por palavra
+@layout roteiro
+você: "Bom dia! Eu sou a [seu nome], promotora da Ourofino."
+você: "Hoje vim cuidar dos produtos Ourofino: conferir a exposição, os materiais e a validade."
+você: "Com quem eu falo antes de começar?"
+balconista: "Pode começar. A gerente está lá nos fundos."
+você: "Obrigada. Onde posso deixar a minha bolsa e os materiais? Posso entrar atrás do balcão?"
+@lembre Você está na casa de alguém. Peça licença antes de entrar atrás do balcão e antes de mexer no produto.
+
+=== validar
+Página em espera: a conversa será ajustada depois da visita de campo com o time de trade e dos vídeos do lançamento de trade, com as situações de abordagem que a Ourofino já usa.
+
+=== passos | Depois: o registro prepara a próxima visita
+@layout relatorio
+@foto v6-celular-gondola
+1. **Registre no mesmo dia** · No aplicativo de visitas ou no modelo de relatório, loja por loja.
+2. **Avise o supervisor** · O que não depende de você: falta repetida sem estoque, produto vencido, loja que não deixou trabalhar.
+3. **Deixe a próxima pronta** · O que ficou pendente e o que fazer na próxima visita.
+@bloco camera | Fotos | dos produtos principais, antes e depois
+@bloco prateleira | Frentes | quantas frentes cada produto tem
+@bloco alerta | Ruptura | o que falta na gôndola
+@bloco carrinho | Checkout | os produtos na área do caixa
+@bloco etiqueta | Preço | quando a loja precifica
+@bloco olho | Concorrência | campanha ativa de outra marca
+@bloco wobbler | Materiais | quais materiais de PDV estão na loja
+@bloco pessoas | Abordagem | quantos tutores você abordou
+@baixar downloads/modelo-relatorio-visita.pdf | Baixar o modelo de relatório
+@lembre Uma falta que ninguém registrou continua na prateleira, porque ninguém soube dela.
+
+=== validar
+Conferir o modelo de relatório com as perguntas do aplicativo de visitas usado hoje. O modelo fica genérico de propósito, para servir a qualquer promotor, agência ou distribuidor.

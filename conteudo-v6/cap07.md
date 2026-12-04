@@ -3,7 +3,7 @@ cap: 7
 parte: As pessoas
 titulo: Relacionamento, postura e quem decide
 manuscrito: na casa dos outros
-abertura: A loja deixa você mexer na prateleira dela. Essa confiança se ganha visita a visita, com o jeito de chegar, de trabalhar e de ir embora.
+abertura: A loja deixa você mexer na prateleira dela. Essa confiança se ganha visita a visita.
 publico: Promotor e vendedor do distribuidor
 tempo: 6 min
 ---

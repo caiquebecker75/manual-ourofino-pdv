@@ -3,7 +3,7 @@ cap: 10
 parte: O produto
 titulo: Prateleira ideal
 manuscrito: a prateleira
-abertura: Cada loja tem um espaço diferente, e um desenho fixo não cabe em todas. Estas cinco regras funcionam em qualquer farmácia de petshop.
+abertura: Cada loja tem um espaço diferente. Estas cinco regras funcionam em qualquer farmácia de petshop.
 publico: Promotor e vendedor do distribuidor
 tempo: 3 min
 ---

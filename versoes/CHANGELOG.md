@@ -20,6 +20,18 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-11-25 | v7 | `2026-11-25_v7/` | `v7` | Capítulo novo com os 10 produtos de cada categoria em fichas CBV: 58 slides (detalhes abaixo). |
 | 2026-11-25 | v8 | `2026-11-25_v8/` | `v8` | Capas novas, revisão de texto sobre texto, texto mais explicado, clínica e categoria, slides do cap. 1 mais lúdicos e FIFO animado: 60 slides (detalhes abaixo). |
 | 2026-11-25 | v9 | `2026-11-25_v9/` | `v9` | Mais 14 slides lúdicos (álbum, estrada, convite, placas, prateleira desenhada e outros) e o guia dividido em 5 etapas para a Ourofino aprovar, com cronograma (detalhes abaixo). |
+| 2026-12-04 | v10 | `2026-12-04_v10/` | `v10` | Ajustes da reunião de aprovação da etapa 1 (04/12): sem Serafina, Pílula de Trade, Ourofino, trade como capítulo 1, capas novas, kit oficial, dois tipos de dia, relatório para baixar. É a etapa 1 v2. |
+
+## v10 · o que mudou em relação à v9 (etapa 1 v2)
+
+Reunião de aprovação da etapa 1 em 04/12/2026. Mapa completo em `../BRIEFING-REUNIAO-04-12.md`. A etapa 1 apresentada fica congelada em `apresentacao/etapa-1/v1/`; a v2 está em `apresentacao/etapa-1/`.
+
+- **Regras para o guia inteiro:** sem os pré-títulos verdes manuscritos; sem a Serafina (persona, carta, página de abertura, considerações finais e teste); a dica vira **Pílula de Trade**, com o selo do time; a marca é **Ourofino**; textos de abertura com uma ou duas linhas; preço sai do foco; nada de tempo de visita nem de "sempre nesta ordem".
+- **Estrutura:** pré-capa nova; "O que é trade marketing" virou o capítulo 1 e a visita o capítulo 2 ("Visitando o PDV: antes, durante e depois"); sumário com numeração seguida até 13; fechamento sem "Para fechar".
+- **Capas de capítulo:** painel largo com número, título igual ao do capítulo, uma ou duas linhas, "Neste capítulo" maior e o tempo de leitura pequeno ao lado; foto com o pet no canto.
+- **Etapa 1:** objetivo do guia institucional; "Como acessar o guia"; kit oficial (crachá, camiseta, mochila, materiais de PDV, celular) com foto provisória; página nova "Dois tipos de visita" (gestão de loja e abordagem); passo a passo do dia de gestão de loja; chegada com balcão de vidro, sem tempo e pedindo licença para entrar atrás do balcão; relatório da visita com os blocos e o modelo para baixar (`downloads/modelo-relatorio-visita.pdf`, gerado por `tools/v6/modelo_relatorio.py`).
+- **Outras etapas:** "O básico" troca "com preço" por "de frente"; ponto extra sem foco em preço; erro comum com sinal no lugar da personagem.
+- **Cronograma:** touchpoint às sextas, das 8h30 às 10h; recesso de 18/12 a 11/01; checks em 12/01 e 15/01; etapas 1 a 5 redistribuídas até a entrega de 19/02; versões de cada apresentação no cartão da etapa, liberadas no dia em que são mostradas.
 
 ## v9 · o que mudou em relação à v8
 

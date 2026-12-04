@@ -3,7 +3,7 @@ cap: 9
 parte: O produto
 titulo: Os 10 de cada categoria
 manuscrito: produto por produto
-abertura: Trinta e três produtos da Ourofino Pet, nas categorias do site da marca. Cada um tem a sua ficha de característica, benefício e vantagem, pronta para o balcão.
+abertura: Trinta e três produtos da Ourofino, por categoria, cada um com a sua ficha de característica, benefício e vantagem.
 publico: Promotor, vendedor do distribuidor e balconista
 tempo: 12 min
 ---
@@ -12,7 +12,7 @@ tempo: 12 min
 @layout fichas_guia
 @exemplo wellpet | WellPET | Cães | heroi | Comprimido palatável de fluralaner contra pulga e carrapato. | O cão aceita como petisco, e o tutor dá sem briga. | Um comprimido protege por até 45 dias.
 Cada produto ganha uma ficha com as três frases do CBV que você aprendeu no capítulo 8. Leia de cima para baixo: o que o produto é, o que muda para o pet e o tutor, e por que escolher este. Os nomes difíceis da primeira frase, como fluralaner, são as substâncias do produto. Servem para conferir a embalagem e a receita.
-As categorias seguem o site da Ourofino Pet. Três delas têm menos de dez produtos no portfólio, e aí entram todos. Os testes de diagnóstico Conclue ficam na clínica e não aparecem aqui.
+As categorias seguem o site da Ourofino. Três delas têm menos de dez produtos no portfólio, e aí entram todos. Os testes de diagnóstico Conclue ficam na clínica e não aparecem aqui.
 @cat Prevenção e proteção | 6 | cap09-2
 @cat Suplementos | 10 | cap09-3
 @cat Medicamentos | 10 | cap09-5

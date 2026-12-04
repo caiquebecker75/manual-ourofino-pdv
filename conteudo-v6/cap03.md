@@ -3,7 +3,7 @@ cap: 3
 parte: Na gôndola
 titulo: O básico da gôndola
 manuscrito: na gôndola
-abertura: O básico é a prateleira com produto, limpa, com preço e na validade. Vem antes de qualquer material: é o que o tutor vê primeiro e o que mais pesa na escolha.
+abertura: O básico é a gôndola com produto, limpa, de frente e na validade. Vem antes de qualquer material.
 publico: Promotor, vendedor do distribuidor e balconista
 tempo: 7 min
 ---
@@ -26,11 +26,11 @@ A maior parte das faltas nasce dentro da loja: pedido mal calculado ou caixa esq
 @foto v6-maos-prateleira
 **1. Disponível** · O produto está na prateleira, sem buraco. A falta se chama ruptura: o tutor não acha e leva outra marca.
 **2. Limpo** · Embalagem sem poeira, sem amassado e sem etiqueta velha por cima. Caixa suja parece produto parado.
-**3. Com preço** · Etiqueta embaixo do produto certo, legível de longe. Sem preço, o tutor precisa perguntar, e nem sempre há quem responda.
+**3. De frente** · Caixas viradas para o corredor, com o nome à vista. O tutor reconhece a embalagem de longe.
 **4. Na validade** · Nada vencido à venda. O que vence antes vai na frente, para sair primeiro.
 @icone caixa
 @icone folha
-@icone etiqueta
+@icone olho
 @icone calendario
 @dica Faça antes de qualquer material: o tutor vê a prateleira primeiro. Siga a ordem: se o tempo acabar, o principal já está feito.
 

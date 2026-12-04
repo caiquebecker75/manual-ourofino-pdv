@@ -3,7 +3,7 @@ cap: 8
 parte: O produto
 titulo: CBV e produtos heróis
 manuscrito: como falar
-abertura: Os produtos heróis são os sete da Ourofino Pet que vêm antes de tudo na visita. De cada um, você sabe o que é, onde fica e a frase que o balconista repete ao tutor.
+abertura: Os produtos heróis vêm antes de tudo na visita: o que cada um é, onde fica e como falar dele.
 publico: Promotor, vendedor do distribuidor e balconista
 tempo: 7 min
 ---

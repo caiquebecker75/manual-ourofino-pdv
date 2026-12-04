@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cronograma de aprovação e apresentação de cada etapa do Guia de Execução no PDV (Ourofino Pet).
+"""Cronograma de aprovação e apresentação de cada etapa do Guia de Execução no PDV (Ourofino).
 
 Roda depois do livro.py, sempre a partir do index.html já construído:
     python3 tools/v6/livro.py
@@ -23,41 +23,48 @@ HOJE = dt.date.today()
 # ---------------------------------------------------------------- dados do cronograma
 # caps: data-cap dos slides ("FIM" = o último capítulo do guia, o fechamento)
 ETAPAS = [
-    dict(n=1, nome="Abertura e a visita", caps=["00", "01"], cor="#10AD31", tinta="#072047",
-         envio="2026-11-26", retorno="2026-12-02", check="2026-12-03", apresentacao=True,
-         conferir=["Se a Serafina representa bem o time de campo: nome, jeito e uniforme.",
-                   "Se a ordem da visita (antes, os oito passos na loja e o depois) é a que vocês cobram em campo.",
-                   "Se a conversa da chegada soa como o promotor de vocês fala com o balconista.",
-                   "Se o kit da visita e o registro batem com o que o time tem hoje."],
-         precisa=[]),
-    dict(n=2, nome="Fundamentos e gôndola", caps=["02", "03", "04"], cor="#007CC1", tinta="#fff",
-         envio="2026-12-03", retorno="2026-12-09", check="2026-12-10",
-         conferir=["Se trade, sell-in e sell-out estão explicados para quem nunca ouviu falar.",
-                   "Se o básico da gôndola (os 4 itens, FIFO, frente, blocagem e alturas) é o que vocês pedem na loja.",
+    # reunião de 04/12: touchpoint passa para sexta, das 8h30 às 10h; recesso da Ourofino de 18/12 a 11/01; checks em 12/01 e 15/01;
+    # "o que é trade" vira o capítulo 1 e a visita o capítulo 2. A etapa 1 foi apresentada em 04/12 (v1) e volta ajustada em 11/12 (v2).
+    dict(n=1, nome="Abertura, trade e a visita", caps=["00", "01", "02"], cor="#10AD31", tinta="#072047",
+         envio="2026-12-04", retorno="2026-12-04", check="2026-12-11", apresentacao=True,
+         nota_retorno="retorno dado na reunião de 04/12", situacao="v2 com os ajustes em 11/12",
+         versoes=[("v1", "2026-12-04", "apresentacao/etapa-1/v1/"), ("v2", "2026-12-11", "apresentacao/etapa-1/")],
+         conferir=["Se a pré-capa, a capa e o objetivo do guia estão no tom institucional da Ourofino.",
+                   "Se a ordem nova faz sentido: primeiro o que é trade, depois a visita.",
+                   "Se o kit, os dois tipos de dia e o passo a passo batem com o que o time faz hoje.",
+                   "Se o relatório da visita cobre os blocos que vocês pedem."],
+         precisa=[("2026-12-08", "Fotos da mochila e da camiseta do kit"),
+                  ("2026-12-09", "Fotos dos materiais de PDV (sessão de fotos dos materiais)"),
+                  ("2026-12-09", "Logo da Pílula de Trade em vetor"),
+                  ("2026-12-09", "Scripts do dia de gestão de loja e do dia de abordagem, se não acharmos no material já enviado"),
+                  ("2026-12-09", "Arte do PDV montado no lançamento de trade e os links dos vídeos de junho")]),
+    dict(n=2, nome="O básico e os materiais", caps=["03", "04"], cor="#007CC1", tinta="#fff",
+         envio="2026-12-11", retorno="2026-12-16", check="2027-01-12", apresentacao=True,
+         nota_retorno="antes do recesso, que vai de 18/12 a 11/01",
+         versoes=[("v1", "2026-12-11", "apresentacao/etapa-2/")],
+         conferir=["Se o básico da gôndola (os 4 itens, FIFO, frente, blocagem e alturas) é o que vocês pedem na loja.",
                    "Se os materiais de PDV são os que a Ourofino usa e se o lugar de cada um está certo.",
                    "Se a clínica está bem retratada: onde entra material e onde não entra."],
-         precisa=[("2026-12-09", "Material de ciclo de vendas e canais (a apresentação de junho)"),
-                  ("2026-12-09", "Lista dos materiais de PDV que a Ourofino usa e pode usar")]),
+         precisa=[("2026-12-16", "Lista dos materiais de PDV que a Ourofino usa e pode usar")]),
     dict(n=3, nome="Na loja toda e as pessoas", caps=["05", "06", "07"], cor="#20D5F2", tinta="#072047",
-         envio="2026-12-10", retorno="2026-12-16", check="2026-12-17",
+         envio="2027-01-12", retorno="2027-01-14", check="2027-01-15",
          conferir=["Se a diferença entre cross merchandising e cross selling ficou clara.",
                    "Se os pares de cross que aparecem podem ser usados.",
                    "Se a regra do ponto extra (gôndola cheia primeiro) é a mesma de vocês.",
-                   "Se o tom de relacionamento e a tabela de quem decide batem com cada tipo de loja."],
-         precisa=[("2026-12-16", "Pares de cross que podem e que não podem"),
-                  ("2026-12-16", "Matriz de quem decide em cada tipo de loja")]),
+                   "Se o tom de relacionamento e quem decide batem com cada tipo de loja."],
+         precisa=[("2027-01-12", "Pares de cross que podem e que não podem"),
+                  ("2027-01-12", "Matriz de quem decide em cada tipo de loja")]),
     dict(n=4, nome="O produto", caps=["08", "09"], cor="#072047", tinta="#fff",
-         envio="2026-12-17", retorno="2027-01-13", check="2027-01-14",
-         nota_retorno="prazo maior: inclui o regulatório e o fim de ano",
+         envio="2027-01-15", retorno="2027-01-20", check="2027-01-22",
          conferir=["Se o CBV de cada produto usa as palavras que a Ourofino aprova.",
                    "Se os heróis e os 10 de cada categoria são esses, e nesta ordem.",
                    "Se os medicamentos podem aparecer no material do promotor, e com que texto.",
                    "Se o que pode e o que não pode dizer cobre as dúvidas do balcão."],
-         precisa=[("2027-01-13", "Lista oficial de produtos heróis"),
-                  ("2027-01-13", "Ranking dos 10 de cada categoria no canal petshop"),
-                  ("2027-01-13", "Aprovação do regulatório para os medicamentos")]),
+         precisa=[("2027-01-12", "Lista oficial de produtos heróis"),
+                  ("2027-01-12", "Ranking dos 10 de cada categoria no canal petshop"),
+                  ("2027-01-12", "Aprovação do regulatório para os medicamentos")]),
     dict(n=5, nome="Prateleira ideal e fechamento", caps=["10", "FIM"], cor="#0A7F23", tinta="#fff",
-         envio="2027-01-14", retorno="2027-01-20", check="2027-01-21",
+         envio="2027-01-22", retorno="2027-01-27", check="2027-01-29",
          conferir=["Se a prateleira ideal segue a referência de vocês.",
                    "Se as cinco regras da prateleira valem para petshop e para clínica.",
                    "Se o checklist da visita tem tudo o que o time precisa marcar.",
@@ -66,12 +73,12 @@ ETAPAS = [
 ]
 FINAIS = [
     dict(k="A", nome="Guia completo", cor="#FFE07A", tinta="#072047",
-         desc="O guia inteiro, com os ajustes das cinco etapas e a arte da turma do bite aplicada nas dicas.",
-         envio="2027-01-28", retorno="2027-02-03", check="2027-02-04",
+         desc="O guia inteiro, com os ajustes das cinco etapas e o texto final do objetivo do guia.",
+         envio="2027-01-29", retorno="2027-02-03", check="2027-02-05",
          conferir=["Se todos os ajustes pedidos nas etapas entraram.",
-                   "Se a turma do bite aparece nas dicas do jeito que a marca usa.",
+                   "Se as Pílulas de Trade aparecem do jeito que o time já usa.",
                    "Navegação no celular, índice, sumário e PDF."],
-         precisa=[("2027-01-13", "Arte da turma do bite e os formatos disponíveis")]),
+         precisa=[]),
     dict(k="B", nome="Arte final", cor="#072047", tinta="#fff",
          desc="PDF para impressão e versão digital final, no link definitivo.",
          envio="2027-02-05", retorno="2027-02-12", check=None,
@@ -81,11 +88,12 @@ FINAIS = [
 ]
 ENTREGA = "2027-02-19"
 CONVENCAO = ("2027-03-01", "2027-03-05")
-PAUSAS = [("2026-12-21", "2027-01-01", "Natal e Ano-Novo", "sem envios"),
+PAUSAS = [("2026-12-18", "2027-01-11", "Recesso de fim de ano", "a Ourofino volta em 12/01"),
           ("2027-02-08", "2027-02-09", "Carnaval", "08 e 09/02")]
+CAMPO = ("2026-12-08", "Rota de campo da 75 LAB com o time de trade (terça 08/12 ou quinta 10/12, a confirmar)")
 G_INI, G_FIM = dt.date(2026, 11, 23), dt.date(2027, 3, 7)   # janela da linha do tempo (segunda a domingo)
 
-NOME_CAP = {"00": "Abertura: capa, Serafina, como usar e sumário",
+NOME_CAP = {"00": "Abertura: pré-capa, capa, objetivo, como acessar e sumário",
             "FIM": "Fechamento: considerações, checklist, teste e contracapa"}
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
@@ -261,9 +269,9 @@ def apresentacao(e, guia, n_tot):
     # capítulo de outra etapa: o link fica parado, a apresentação não sai da etapa
     corpo = re.sub(r'href="#([^"]+)"', lambda m: m.group(0) if m.group(1) in ids else 'data-fora="1"', corpo)
     assets = lambda t: re.sub(r'(?<![\w./-])assets/', '../../assets/', t)
-    corpo = assets(corpo)
+    corpo = assets(corpo).replace('href="downloads/', 'href="../../downloads/')
     head = assets(guia["head"])
-    head = re.sub(r"<title>[^<]*</title>", f"<title>Etapa {e['n']} de {n_tot} · apresentação · Guia de Execução no PDV · Ourofino Pet</title>", head, 1)
+    head = re.sub(r"<title>[^<]*</title>", f"<title>Etapa {e['n']} de {n_tot} · apresentação · Guia de Execução no PDV · Ourofino</title>", head, 1)
     head = head.replace("</head>", f'<meta name="robots" content="noindex">\n<style>{CSS_APRES}</style>\n</head>', 1)
     head = head.replace("<body>", '<body class="apresentacao">', 1)
     if 'class="apresentacao"' not in head: sys.exit("não achei <body> no index.html")
@@ -354,6 +362,7 @@ def eventos():
     add(b["envio"], "envio", "Envio da arte final: PDF de impressão e versão digital", b["cor"])
     add(b["retorno"], "aprov", "Aprovação final da arte", b["cor"])
     add(ENTREGA, "marco", "Entrega oficial do guia", "#10AD31")
+    add(CAMPO[0], "retorno", CAMPO[1], "#9AA4B2")
     lis = []
     pausas = {p[0]: p for p in PAUSAS}
     datas = sorted(set(ev) | set(pausas))
@@ -396,11 +405,15 @@ def card_etapa(e, n_tot):
         prec = ('<section class="eb eb-prec"><h4>Precisamos da Ourofino</h4><ul class="ep">' +
                 "".join(f'<li><b>até {dsem(d)}</b><span>{esc(t)}</span></li>' for d, t in e["precisa"]) + "</ul></section>")
     if e.get("situacao"): sit = e["situacao"]
-    elif ap: sit = "apresentação pronta" if HOJE < D(e["envio"]) else "em aprovação"
+    elif ap: sit = f"apresentação em {dm(e['envio'])}" if HOJE < D(e["envio"]) else "em aprovação"
     else: sit = f"apresentação em {dm(e['envio'])}"
-    if ap:
-        acao = (f'<div class="et-ac"><a class="btn" href="{ap}">Abrir a apresentação da etapa {e["n"]} <span aria-hidden="true">→</span></a>'
-                f'<span class="et-dica">tela cheia com a tecla F · setas para passar</span></div>')
+    vers = e.get("versoes") or []
+    if ap and vers:
+        vl = "".join(f'<a class="et-v" data-libera="{d}" href="../{pth}" hidden>{esc(v)} · {dm(d)}</a>' for v, d, pth in vers)
+        bts = "".join(f'<a class="btn" data-libera="{d}" data-ultima="{d}" href="../{pth}" hidden>Abrir a apresentação da etapa {e["n"]} ({esc(v)}) <span aria-hidden="true">→</span></a>'
+                      for v, d, pth in vers)
+        acao = (f'<div class="et-ac">{bts}<p class="et-espera" data-espera="{vers[0][1]}"><i></i>A apresentação desta etapa entra aqui na {dsem(vers[0][1])}, no touchpoint.</p>'
+                f'<span class="et-vs">{vl}</span><span class="et-dica">tela cheia com a tecla F · setas para passar</span></div>')
     else:
         acao = f'<div class="et-ac"><p class="et-espera"><i></i>A apresentação desta etapa entra aqui na {dsem(e["envio"])}, no touchpoint.</p></div>'
     return (f'<article class="et" id="etapa-{e["n"]}" style="--c:{e["cor"]};--t:{e["tinta"]}" data-envio="{e["envio"]}" data-check="{e["check"]}">'
@@ -672,6 +685,11 @@ h1,h2,h3{font-family:var(--f-tit);font-weight:400;margin:0;letter-spacing:-.005e
 .et-sit{display:inline-block;margin-top:8px;font:600 12px/1 var(--f-txt);letter-spacing:.04em;padding:6px 10px;border-radius:0 10px 10px 10px;background:#E7EAEE;color:var(--cinza)}
 .et-sit.on{background:var(--verde);color:var(--navy)}
 .et-dica{align-self:center;font-size:13px;color:var(--cinza)}
+.et-ac [hidden]{display:none!important}
+.et-vs{display:flex;gap:8px;align-items:center;align-self:center}
+.et-vs:not(:has(a:not([hidden]))){display:none}
+.et-v{font:600 12.5px/1 var(--f-txt);padding:8px 11px;border-radius:0 10px 10px 10px;background:#E7EAEE;color:var(--navy);text-decoration:none}
+.et-v:hover{background:var(--amarelo)}
 .et-espera{display:flex;align-items:center;gap:10px;margin:0;font-size:14.5px;color:var(--cinza)}
 .et-espera i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--cinza)}
 .ep{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -811,6 +829,14 @@ JS_CRONO = r"""
   function guarda(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
   function hojeISO(){var t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");}
   var hoje=hojeISO();
+  /* apresentações aparecem no dia em que são mostradas; o botão leva à última liberada */
+  $$(".et-ac").forEach(function(ac){
+    var bts=$$("a.btn[data-libera]",ac).filter(function(b){return hoje>=b.getAttribute("data-libera");});
+    if(bts.length) bts[bts.length-1].hidden=false;
+    $$("a.et-v[data-libera]",ac).forEach(function(v){ if(hoje>=v.getAttribute("data-libera")) v.hidden=false; });
+    var esp=ac.querySelector("[data-espera]"); if(esp) esp.hidden=bts.length>0;
+    if($$("a.et-v:not([hidden])",ac).length<2) $$("a.et-v",ac).forEach(function(v){v.hidden=true;});
+  });
 
   /* onde estamos */
   var ag=d.querySelector("[data-agora]");
@@ -854,7 +880,7 @@ JS_CRONO = r"""
     function desenha(){ caixa.innerHTML=""; if(!st.linhas.length) st.linhas.push({pg:"",txt:""}); st.linhas.forEach(function(l,i){ caixa.appendChild(linha(l,i)); }); }
     function texto(){
       var L=[], tit=function(pg){ var p=E.paginas.filter(function(x){return String(x.pg)===String(pg);})[0]; return p?p.titulo:""; };
-      L.push("Guia de Execução no PDV · Ourofino Pet");
+      L.push("Guia de Execução no PDV · Ourofino");
       L.push("Retorno da etapa "+n+" de "+DADOS.total+": "+E.nome+" (páginas "+E.de+" a "+E.ate+")");
       L.push("");
       L.push("Situação: "+(st.sit||"(marque Aprovada, Aprovada com ajustes ou Refazer)"));
@@ -912,8 +938,8 @@ def cronograma(guia):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cronograma de aprovação · Guia de Execução no PDV · Ourofino Pet</title>
-<meta name="description" content="Cronograma de aprovação do Guia de Execução no PDV da Ourofino Pet, etapa por etapa.">
+<title>Cronograma de aprovação · Guia de Execução no PDV · Ourofino</title>
+<meta name="description" content="Cronograma de aprovação do Guia de Execução no PDV da Ourofino, etapa por etapa.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1F45">
 <link rel="icon" href="../assets/marca/favicon.png">
@@ -926,15 +952,15 @@ def cronograma(guia):
   <figure class="topo-f" style="margin:0"><img src="../assets/img/v6/v6-capa.webp" srcset="../assets/img/v6/v6-capa-900.webp 900w, ../assets/img/v6/v6-capa.webp 1800w" sizes="(min-width:900px) 62vw, 100vw" width="1800" height="1200" alt="Golden retriever e gato branco, a capa do guia"></figure>
   <div class="topo-geo" aria-hidden="true">{geo}</div>
   <div class="topo-t w"><div class="topo-c">
-    <div class="topo-marcas"><img src="../assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="150" height="26"><span>Guia de Execução no PDV<br>Ourofino Pet</span></div>
+    <div class="topo-marcas"><img src="../assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="150" height="26"><span>Guia de Execução no PDV<br>Ourofino</span></div>
     <span class="mao">cronograma de aprovação</span>
     <h1>O guia, etapa por etapa</h1>
-    <p class="lead">O guia tem <b>{total} páginas</b>. Para a Ourofino revisar com calma, dividimos o material em <b>{n_tot} etapas</b>. Toda quinta, no touchpoint, damos o check em uma etapa e mandamos a próxima.</p>
+    <p class="lead">O guia tem <b>{total} páginas</b>. Para a Ourofino revisar com calma, dividimos o material em <b>{n_tot} etapas</b>. Toda sexta, das 8h30 às 10h, no touchpoint, damos o check em uma etapa e mandamos a próxima.</p>
     <p class="agora" data-agora hidden><i></i><span></span></p>
     <ul class="fatos">
       <li><span>Entrega</span><b>{dsem(ENTREGA)}/{D(ENTREGA).year}</b><small>prazo combinado na reunião de 19/11</small></li>
       <li><span>Convenção</span><b>1ª semana de março</b><small>guia pronto, impresso e digital</small></li>
-      <li><span>Aprovação</span><b>bloco a bloco</b><small>com check no touchpoint semanal</small></li>
+      <li><span>Aprovação</span><b>bloco a bloco</b><small>com check no touchpoint de sexta, das 8h30 às 10h</small></li>
     </ul>
   </div></div>
 </header>
@@ -943,15 +969,15 @@ def cronograma(guia):
 <section class="sec w" id="como">
   <div class="sec-cab"><span class="mao">como funciona</span><h2>Uma etapa por semana</h2></div>
   <ol class="passos">
-    <li><span>1</span><div><small>quinta, no touchpoint</small><b>A 75 LAB apresenta a etapa</b><p>Passamos as telas da etapa juntos. O link da apresentação fica no cartão da etapa, aqui no cronograma.</p></div></li>
+    <li><span>1</span><div><small>sexta, no touchpoint</small><b>A 75 LAB apresenta a etapa</b><p>Passamos as telas da etapa juntos. O link da apresentação fica no cartão da etapa, aqui no cronograma.</p></div></li>
     <li><span>2</span><div><small>até a quarta seguinte</small><b>A Ourofino responde</b><p>Marque Aprovada, Aprovada com ajustes ou Refazer, anote os ajustes por página e copie o retorno para o e-mail ou o WhatsApp.</p></div></li>
-    <li><span>3</span><div><small>quinta, no touchpoint</small><b>Check e próxima etapa</b><p>Fechamos os ajustes juntos, a etapa ganha o check e a próxima é apresentada no mesmo dia.</p></div></li>
+    <li><span>3</span><div><small>sexta seguinte, no touchpoint</small><b>Check e próxima etapa</b><p>Fechamos os ajustes juntos, a etapa ganha o check e a próxima é apresentada no mesmo dia.</p></div></li>
   </ol>
 </section>
 
 <section class="sec w" id="linha-do-tempo">
   <div class="sec-cab"><span class="mao">linha do tempo</span><h2>De hoje até a convenção</h2>
-    <p>Na semana de Natal e Ano-Novo não há envios. A etapa 4 tem prazo maior porque passa pelo regulatório e pelo fim de ano.</p></div>
+    <p>Os touchpoints são às sextas, das 8h30 às 10h. No recesso de fim de ano (18/12 a 11/01) não há envios, e a volta tem dois checks: terça 12/01 e sexta 15/01.</p></div>
   {gantt()}
   <div class="g-leg"><span><i class="lg-e"></i>envio da 75 LAB</span><span><i class="lg-b"></i>com a Ourofino para revisar</span><span><i class="lg-c"></i>check no touchpoint</span><span><i class="lg-p"></i>pausa</span></div>
   {eventos()}
@@ -984,7 +1010,7 @@ def cronograma(guia):
   </div>
 </section>
 
-<footer class="rodape"><div class="w">{logo75}<p>Cronograma feito pela 75 LAB para a Ourofino Pet. {esc(ver)}. Atualizado em {dm(HOJE)}/{HOJE.year}.</p><a href="../">Abrir o guia completo</a></div></footer>
+<footer class="rodape"><div class="w">{logo75}<p>Cronograma feito pela 75 LAB para a Ourofino. {esc(ver)}. Atualizado em {dm(HOJE)}/{HOJE.year}.</p><a href="../">Abrir o guia completo</a></div></footer>
 <script type="application/json" id="dados">{dados_js}</script>
 <script>{JS_CRONO}</script>
 </body>

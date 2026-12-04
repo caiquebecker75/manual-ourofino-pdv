@@ -3,7 +3,7 @@ cap: 4
 parte: Na gôndola
 titulo: Materiais de PDV
 manuscrito: materiais
-abertura: Material de PDV é toda peça que sinaliza o produto dentro da loja. Ele trabalha junto com o produto: longe dele, confunde o tutor.
+abertura: Material de PDV é toda peça que sinaliza o produto na loja. Ele trabalha junto do produto que anuncia.
 publico: Promotor e vendedor do distribuidor
 tempo: 5 min
 ---
@@ -26,7 +26,7 @@ F-MAT-ILHA 40% 60% | **Ilha** · Expositor no meio da loja, visto de todos os la
 F-MAT-ADESIVO-CHAO 50% 55% | **Adesivo de chão** · Seta ou marcação no piso que leva o tutor até a área do produto. Nunca em rampa, degrau ou saída de emergência.
 
 === validar
-Confirmar quais destes materiais a Ourofino Pet produz hoje para os produtos heróis e o calendário das campanhas.
+Confirmar quais destes materiais a Ourofino produz hoje para os produtos heróis e o calendário das campanhas.
 
 === figura | Na clínica: o caminho do tutor
 @layout planta_clinica

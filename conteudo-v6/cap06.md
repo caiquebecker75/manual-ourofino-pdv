@@ -3,7 +3,7 @@ cap: 6
 parte: Na loja toda
 titulo: Ponto natural e ponto extra
 manuscrito: ponto extra
-abertura: Ponto natural é o lugar fixo do produto na gôndola. Ponto extra é um segundo lugar, fora dela. O segundo só existe com o primeiro cheio.
+abertura: Ponto natural é o lugar fixo do produto na gôndola. Ponto extra é um segundo lugar, que só existe com o primeiro cheio.
 publico: Promotor e vendedor do distribuidor
 tempo: 3 min
 ---
@@ -19,9 +19,9 @@ No certo, a gôndola continua cheia, e o display recebe só o estoque que sobrou
 
 === passos | Como montar um ponto extra sem esvaziar a gôndola
 @layout escada
-1. **Complete a gôndola** · Todas as frentes cheias, com preço e com a validade mais curta na frente.
+1. **Complete a gôndola** · Todas as frentes cheias, com a validade mais curta na frente.
 2. **Veja o que sobrou** · Confira no estoque, ou pergunte ao balconista, quanto produto a loja tem a mais.
-3. **Monte com a sobra** · O ponto extra recebe só esse estoque, com preço à vista e perto do caminho do tutor.
+3. **Monte com a sobra** · O ponto extra recebe só esse estoque, perto do caminho do tutor.
 4. **Fotografe os dois** · Gôndola cheia e ponto extra na mesma visita. A foto mostra que um não esvaziou o outro.
 5. **Combine a reposição** · Avise o balconista que o ponto extra também precisa ser reposto até a sua próxima visita.
 @icone prateleira
