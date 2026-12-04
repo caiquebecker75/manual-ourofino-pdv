@@ -10,7 +10,6 @@ tempo: 6 min
 === passos | Antes de sair: prepare cada loja da rota
 @layout prancheta
 @foto v6-kit2
-@legenda O kit da visita: crachá, camiseta, celular carregado, mochila e os materiais de PDV da rota.
 1. **Confira o kit** · Crachá, camiseta, celular carregado, mochila e os materiais de PDV desta rota.
 2. **Saiba o tipo do dia** · Dia de gestão de loja ou dia de abordagem. Cada um tem o seu script.
 3. **Abra o relatório da última visita** · Veja o que ficou pendente e o que foi combinado com cada loja.
@@ -24,7 +23,7 @@ tempo: 6 min
 @dica Chegue na loja com o relatório da última visita aberto e sabendo o que precisa fazer ali. Cada loja pede uma coisa.
 
 === validar
-Fotos oficiais do kit: a Ourofino envia as fotos da mochila e da camiseta, e as fotos dos materiais de PDV. Até lá, a foto desta página é provisória.
+Fotos oficiais do kit: a Ourofino envia as fotos da mochila, da camiseta e dos materiais de PDV. Até lá, os packshots desta página são simulações.
 
 === cards | Dois tipos de visita
 @layout dois_dias
@@ -67,20 +66,31 @@ Trazer para estas páginas os dois scripts oficiais da Ourofino (dia de gestão 
 Alinhar este passo a passo com o script oficial do dia de gestão de loja. O dia de abordagem ganha a sua própria página com o script dele.
 
 === conversa | A chegada, palavra por palavra
-@layout roteiro
-você: "Bom dia! Eu sou a [seu nome], promotora da Ourofino."
-você: "Hoje vim cuidar dos produtos Ourofino: conferir a exposição, os materiais e a validade."
-você: "Com quem eu falo antes de começar?"
-balconista: "Pode começar. A gerente está lá nos fundos."
-você: "Obrigada. Onde posso deixar a minha bolsa e os materiais? Posso entrar atrás do balcão?"
-@lembre Você está na casa de alguém. Peça licença antes de entrar atrás do balcão e antes de mexer no produto.
+@layout situacoes
+@lead Cada loja reage de um jeito. Quatro situações comuns na chegada e uma forma de conversar em cada uma.
+@sit A loja está cheia
+você: "Bom dia! Sou a [seu nome], da Ourofino. Vi que está corrido. Posso começar pela gôndola enquanto vocês atendem?"
+loja: "Pode, fica à vontade."
+@sit Quem atende não sabia da visita
+loja: "Ourofino? Ninguém me avisou."
+você: "Sem problema! Vim cuidar da exposição dos produtos Ourofino. Com quem eu combino o que fazer hoje?"
+loja: "Fala com a gerente, ali no caixa."
+@sit Atrás do balcão
+você: "Posso entrar atrás do balcão para conferir a validade dos produtos?"
+loja: "Aqui atrás só entra funcionário."
+você: "Tudo bem! Você me passa os produtos Ourofino? Eu confiro aqui na frente."
+@sit O material está atrapalhando
+loja: "Esse display está no meio da passagem."
+você: "Entendi. Onde ele atrapalha menos e o tutor ainda vê? Perto do caixa?"
+loja: "Pode ser ali."
+@lembre Peça licença, diga o que veio fazer e combine com quem decide. Você está na casa de alguém.
 
 === validar
-Página em espera: a conversa será ajustada depois da visita de campo com o time de trade e dos vídeos do lançamento de trade, com as situações de abordagem que a Ourofino já usa.
+Página em espera: as situações serão ajustadas depois da visita de campo com o time de trade e dos vídeos do lançamento de trade, com as abordagens que a Ourofino já usa.
 
 === passos | Depois: o registro prepara a próxima visita
 @layout relatorio
-@foto v6-celular-gondola
+@foto v6-gondola-ourofino
 1. **Registre no mesmo dia** · No aplicativo de visitas ou no modelo de relatório, loja por loja.
 2. **Avise o supervisor** · O que não depende de você: falta repetida sem estoque, produto vencido, loja que não deixou trabalhar.
 3. **Deixe a próxima pronta** · O que ficou pendente e o que fazer na próxima visita.
@@ -93,6 +103,7 @@ Página em espera: a conversa será ajustada depois da visita de campo com o tim
 @bloco wobbler | Materiais | quais materiais de PDV estão na loja
 @bloco pessoas | Abordagem | quantos tutores você abordou
 @baixar downloads/modelo-relatorio-visita.pdf | Baixar o modelo de relatório
+@app app-relatorio/ | Ver o app de exemplo
 @lembre Uma falta que ninguém registrou continua na prateleira, porque ninguém soube dela.
 
 === validar

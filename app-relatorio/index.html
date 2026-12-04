@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relatório da visita · app de exemplo · Ourofino</title>
+<meta name="description" content="App de exemplo do relatório de visita: o que cada área e cada pergunta registram e por que o preenchimento importa.">
+<meta name="theme-color" content="#072047">
+<link rel="icon" href="../assets/marca/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#072047;--navy2:#0B2A5C;--verde:#10AD31;--verde2:#0A7F23;--azul:#007CC1;--ciano:#20D5F2;--papel:#F6F3EC;--cinza:#5B677A;--linha:#E1E6EC;--f-tit:'Young Serif',Georgia,serif;--f-txt:Poppins,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:400 15px/1.45 var(--f-txt);color:var(--navy);background:var(--papel)}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+/* palco: explicação à esquerda, celular à direita */
+.palco{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:56px;align-items:center;max-width:1180px;margin:0 auto;padding:40px 40px}
+.lado{align-self:center}
+.lado .logo{width:190px;display:block;margin-bottom:34px}
+.lado .k{display:inline-block;font:600 12px/1 var(--f-txt);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--verde);padding:7px 11px;border-radius:0 10px 10px 10px;margin-bottom:18px}
+.lado h1{font:400 50px/1.04 var(--f-tit);letter-spacing:-.02em;margin:0 0 16px}
+.lado .lead{font-size:18px;line-height:1.55;color:#3A4A63;max-width:46ch;margin:0 0 26px}
+.lado .bts{display:flex;gap:12px;flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:0 24px 24px 24px;padding:14px 22px;font:600 16px/1 var(--f-txt);text-decoration:none;background:var(--verde);color:#fff}
+.bt.sec{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2px var(--navy)}
+.bt svg{width:20px;height:20px}
+/* painel do porquê */
+.porque{margin-top:30px;background:#fff;border-radius:0 24px 24px 24px;padding:24px 26px;box-shadow:0 24px 40px -30px rgba(7,32,71,.55);max-width:520px;transition:opacity .25s}
+.porque .pq-area{font:600 12px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--azul);margin-bottom:8px}
+.porque h2{font:400 26px/1.15 var(--f-tit);margin:0 0 14px}
+.porque h3{display:flex;align-items:center;gap:8px;font:600 13px/1 var(--f-txt);letter-spacing:.1em;text-transform:uppercase;color:var(--verde2);margin:16px 0 6px}
+.porque h3::before{content:"";width:10px;height:10px;border-radius:0 4px 4px 4px;background:var(--verde)}
+.porque h3.u{color:var(--azul)}.porque h3.u::before{background:var(--azul)}
+.porque p{margin:0;font-size:16px;line-height:1.55;color:#2C3B55}
+.porque .dica{margin-top:16px;padding:12px 14px;border-radius:12px;background:#FFF6C9;font-size:14.5px}
+.porque .dica b{color:var(--verde2)}
+/* celular */
+.cel{position:relative;width:400px;height:820px;max-height:calc(100vh - 40px);border-radius:58px;background:var(--navy);padding:12px;box-shadow:0 50px 80px -40px rgba(7,32,71,.7)}
+.tela{position:relative;height:100%;border-radius:47px;overflow:hidden;background:#F3F5F8;display:flex;flex-direction:column}
+.tela::before{content:"";position:absolute;z-index:5;left:50%;top:10px;width:104px;height:28px;margin-left:-52px;border-radius:16px;background:var(--navy)}
+.barra{flex:none;height:46px;display:flex;justify-content:space-between;align-items:flex-end;padding:0 30px 4px;font-size:13px;font-weight:600;color:#fff;background:var(--navy)}
+.barra .bat{display:inline-block;width:22px;height:11px;border-radius:3px;border:1.5px solid #fff;position:relative;vertical-align:-1px}
+.barra .bat::after{content:"";position:absolute;inset:1.5px;background:var(--verde);border-radius:1px}
+.topo{flex:none;background:var(--navy);color:#fff;padding:10px 20px 16px;display:flex;align-items:center;gap:12px}
+.topo .volta{border:0;background:rgba(255,255,255,.12);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.topo .volta svg{width:18px;height:18px}
+.topo .tt{min-width:0}
+.topo b{display:block;font:400 19px/1.15 var(--f-tit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo small{display:block;font-size:12px;opacity:.7}
+.prog{flex:none;height:5px;background:var(--navy2)}
+.prog i{display:block;height:100%;width:0;background:var(--verde);transition:width .35s}
+.corpo{flex:1;overflow-y:auto;padding:16px 16px 24px;-webkit-overflow-scrolling:touch}
+.corpo::-webkit-scrollbar{width:0}
+.rodape{flex:none;padding:12px 16px 22px;background:#fff;border-top:1px solid var(--linha)}
+.rodape .bt{width:100%;justify-content:center;border-radius:14px;padding:15px}
+.rodape .bt[disabled]{opacity:.4;cursor:default}
+/* início */
+.ini{padding:26px 22px}
+.ini img{width:150px;display:block;margin-bottom:26px}
+.ini h2{font:400 30px/1.08 var(--f-tit);margin:0 0 10px}
+.ini p{margin:0 0 18px;color:#3A4A63}
+.loja{background:#fff;border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 20px -16px rgba(7,32,71,.6);margin-bottom:12px}
+.loja .av{width:44px;height:44px;border-radius:12px;background:#E6F5E9;display:grid;place-items:center;flex:none}
+.loja .av svg{width:24px;height:24px}
+.loja b{display:block;font-size:15.5px}
+.loja small{color:var(--cinza);font-size:12.5px}
+.aviso{font-size:12.5px;color:var(--cinza);background:#E9EDF2;border-radius:12px;padding:10px 12px;margin-top:14px}
+/* lista de áreas */
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.areas button{width:100%;text-align:left;border:0;background:#fff;border-radius:16px;padding:13px 14px;display:grid;grid-template-columns:42px 1fr 26px;gap:12px;align-items:center;box-shadow:0 10px 18px -16px rgba(7,32,71,.6)}
+.areas .ic{width:42px;height:42px;border-radius:12px;background:#E6F5E9;display:grid;place-items:center}
+.areas .ic svg{width:24px;height:24px}
+.areas b{display:block;font-size:15px;line-height:1.2}
+.areas small{display:block;font-size:12.5px;color:var(--cinza);line-height:1.3}
+.areas .st{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 2px #C9D1DB;display:grid;place-items:center}
+.areas .feito .st{background:var(--verde);box-shadow:none}
+.areas .feito .st svg{width:14px;height:14px}
+.areas .so{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul)}
+.sec-t{font:600 11.5px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:var(--cinza);margin:18px 4px 10px}
+/* perguntas */
+.pg{background:#fff;border-radius:18px;padding:14px 14px 12px;margin-bottom:12px;box-shadow:0 10px 18px -16px rgba(7,32,71,.6);outline:0;transition:box-shadow .2s}
+.pg.foco{box-shadow:0 0 0 2.5px var(--verde),0 10px 18px -16px rgba(7,32,71,.6)}
+.pg-t{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:10px}
+.pg-t b{font-size:15px;line-height:1.3}
+.pg-t .n{flex:none;font:400 13px/1 var(--f-tit);color:#fff;background:var(--navy);width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
+.why{border:0;background:none;padding:0;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--azul);display:none}
+.why-tx{display:none;margin-top:8px;font-size:13px;line-height:1.45;color:#2C3B55;background:#EEF6FB;border-radius:10px;padding:10px 12px}
+.why-tx b{color:var(--verde2)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:0;border-radius:20px;padding:8px 13px;font-size:13px;font-weight:500;background:#EEF2F6;color:var(--navy)}
+.chip.on{background:var(--navy);color:#fff}
+.acao{width:100%;border:2px dashed #C9D1DB;background:#FAFBFC;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy)}
+.acao svg{width:22px;height:22px}
+.acao.ok{border-style:solid;border-color:var(--verde);background:#EAF7EE;color:var(--verde2)}
+.foto-ok{display:flex;gap:10px;align-items:center}
+.foto-ok i{width:64px;height:48px;border-radius:8px;background:linear-gradient(135deg,#cfd6df,#eef2f6);flex:none;position:relative;overflow:hidden}
+.foto-ok i::after{content:"";position:absolute;left:10px;right:10px;bottom:8px;height:18px;background:repeating-linear-gradient(90deg,var(--verde) 0 8px,transparent 8px 11px,var(--azul) 11px 19px,transparent 19px 22px)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:#EEF2F6;font-size:20px;font-weight:600}
+.step output{min-width:34px;text-align:center;font:400 22px/1 var(--f-tit)}
+.tab{width:100%;border-collapse:collapse;font-size:13px}
+.tab td{padding:8px 4px;border-top:1px solid var(--linha);vertical-align:middle}
+.tab td:first-child{font-weight:600;padding-left:0}
+.tab .mini{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.tab .mini button{width:28px;height:28px;border-radius:50%;border:0;background:#EEF2F6;font-weight:700}
+.tab .mini output{min-width:18px;text-align:center;font-weight:600}
+.tg{width:44px;height:26px;border-radius:14px;border:0;background:#C9D1DB;position:relative;flex:none}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.tg.on{background:var(--verde)}.tg.on::after{left:21px}
+textarea,input[type=date],input[type=text]{width:100%;border:1.5px solid #C9D1DB;border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;color:var(--navy);background:#FAFBFC}
+textarea{min-height:76px;resize:vertical}
+/* fim */
+.fim{padding:30px 22px;text-align:center}
+.fim .selo{width:86px;height:86px;border-radius:50%;background:var(--verde);display:grid;place-items:center;margin:0 auto 18px}
+.fim .selo svg{width:44px;height:44px}
+.fim h2{font:400 28px/1.1 var(--f-tit);margin:0 0 10px}
+.fim p{color:#3A4A63;margin:0 0 16px}
+.fluxo{list-style:none;margin:16px 0 0;padding:0;text-align:left;display:grid;gap:10px}
+.fluxo li{background:#fff;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;box-shadow:0 10px 18px -16px rgba(7,32,71,.6);font-size:13.5px}
+.fluxo i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:400 14px/1 var(--f-tit)}
+.fluxo b{display:block}
+.oculto{display:none!important}
+/* celular de verdade: o app ocupa a tela e o porquê aparece dentro de cada pergunta */
+@media (max-width:900px){
+  .palco{display:block;padding:0}
+  .lado{display:none}
+  .cel{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;padding:0;box-shadow:none}
+  .tela{border-radius:0}
+  .tela::before{display:none}
+  .barra{display:none}
+  .topo{padding-top:max(14px,env(safe-area-inset-top))}
+  .why{display:inline-block}
+  .why-tx.abre{display:block}
+  .mob-intro{display:block!important}
+}
+.mob-intro{display:none}
+</style>
+</head>
+<body>
+<div class="palco">
+  <section class="lado" aria-live="polite">
+    <img class="logo" src="../assets/marca/logo-positivo.svg" alt="Ourofino Saúde Animal">
+    <span class="k">App de exemplo</span>
+    <h1>Relatório da visita, pergunta por pergunta</h1>
+    <p class="lead">Este app imita o aplicativo de visitas para você treinar. Toque em uma área e depois em uma pergunta: aqui ao lado aparece para que ela serve e quem usa a sua resposta. Nada do que você preencher sai deste aparelho.</p>
+    <div class="bts">
+      <a class="bt" href="../downloads/modelo-relatorio-visita.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar o relatório para preencher à mão</a>
+      <a class="bt sec" href="../#cap02-5">Voltar ao guia</a>
+    </div>
+    <div class="porque" id="porque">
+      <div class="pq-area" id="pq-area">Como usar</div>
+      <h2 id="pq-t">Toque em uma pergunta do celular</h2>
+      <h3>Por que perguntamos</h3><p id="pq-por">Cada pergunta do relatório existe por um motivo. Quando você entende o motivo, preencher fica rápido e a informação chega certa.</p>
+      <h3 class="u">Quem usa a sua resposta</h3><p id="pq-uso">O supervisor, o time de trade da Ourofino e, na próxima visita, você mesmo.</p>
+      <p class="dica oculto" id="pq-dica"></p>
+    </div>
+  </section>
+
+  <div class="cel"><div class="tela">
+    <div class="barra"><span id="hora">9:41</span><span><span class="bat"></span></span></div>
+    <header class="topo">
+      <button class="volta oculto" id="volta" aria-label="Voltar"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="tt"><b id="tt">Relatório da visita</b><small id="st">App de exemplo · Ourofino</small></div>
+    </header>
+    <div class="prog"><i id="prog"></i></div>
+    <main class="corpo" id="corpo"></main>
+    <footer class="rodape" id="rodape"></footer>
+  </div></div>
+</div>
+
+<script>
+/* Áreas e perguntas do relatório. Base: o que o aplicativo de visitas coleta, em versão genérica
+   (serve para qualquer promotor, agência ou distribuidor). */
+const AREAS = [
+  {id:'chegada', nome:'Chegada à loja', ic:'pin', resumo:'Confirma que a visita aconteceu', perguntas:[
+    {t:'Registrar a chegada', tipo:'gps', rot:'Registrar chegada',
+     por:'O registro de chegada marca o dia, a hora e o lugar da visita. É a prova de que a loja foi atendida.',
+     uso:'O supervisor confere a rota do dia e planeja as próximas visitas.',
+     dica:'Registre <b>na porta da loja</b>, não no carro nem na loja ao lado.'},
+    {t:'Foto da fachada', tipo:'foto', rot:'Tirar foto da fachada',
+     por:'A fachada confirma qual loja foi visitada, em especial quando duas lojas ficam perto.',
+     uso:'O time de trade usa a foto para identificar a loja no cadastro e no mapa.'},
+    {t:'Tipo do dia', tipo:'opcoes', op:['Gestão de loja','Abordagem'],
+     por:'Cada tipo de dia tem um script. O app mostra as perguntas certas para o dia que você está fazendo.',
+     uso:'A Ourofino separa os resultados dos dias de gestão de loja e dos dias de abordagem.'}
+  ]},
+  {id:'antes', nome:'Fotos antes', ic:'camera', resumo:'Como você encontrou a gôndola', perguntas:[
+    {t:'Gôndola inteira, antes de mexer', tipo:'foto', rot:'Tirar foto antes',
+     por:'É o ponto de partida. Sem a foto de antes, ninguém consegue ver a diferença que a sua visita fez.',
+     uso:'O supervisor compara o antes e o depois e reconhece o trabalho feito.',
+     dica:'De frente, a dois passos, sem pessoas no quadro. <b>Guarde o lugar</b>: a foto de depois sai do mesmo ponto.'},
+    {t:'Área do caixa (checkout)', tipo:'foto', rot:'Tirar foto do caixa',
+     por:'O caixa é onde o tutor espera e compra por impulso. Vale registrar o que já tem ali.',
+     uso:'O time de trade vê quais lojas já usam o caixa e onde vale levar material.'}
+  ]},
+  {id:'ruptura', nome:'Presença e ruptura', ic:'alerta', resumo:'O que tem e o que falta', perguntas:[
+    {t:'Quais produtos estão na gôndola?', tipo:'presenca',
+     por:'Produto que falta na prateleira é venda perdida: o tutor não acha e leva outro.',
+     uso:'A falta vira pedido de reposição para a loja e alerta para o vendedor e o distribuidor.'},
+    {t:'O que falta tem no estoque da loja?', tipo:'opcoes', op:['Tem, já repus','Tem, não deixaram repor','Não tem'],
+     por:'Separa dois problemas diferentes: produto esquecido no estoque ou produto que precisa de pedido.',
+     uso:'Se tem no estoque, a solução é na loja. Se não tem, o vendedor ou o distribuidor precisam saber.',
+     dica:'Se a falta se repete e a loja não tem estoque, <b>avise o supervisor</b> no mesmo dia.'}
+  ]},
+  {id:'frentes', nome:'Frentes na gôndola', ic:'prateleira', resumo:'Quanto espaço cada produto tem', perguntas:[
+    {t:'Quantas frentes tem cada produto?', tipo:'frentes',
+     por:'Frente é cada embalagem virada para o corredor. Mais frentes, mais o tutor enxerga o produto.',
+     uso:'O time de trade acompanha a participação da Ourofino na gôndola de loja em loja.',
+     dica:'Conte só as embalagens da <b>primeira fila</b>, viradas para o corredor.'},
+    {t:'Os produtos estão na altura dos olhos?', tipo:'opcoes', op:['Sim','Parte deles','Não'],
+     por:'A altura dos olhos é a faixa da prateleira que o tutor vê primeiro.',
+     uso:'Mostra onde vale combinar com a loja uma posição melhor.'}
+  ]},
+  {id:'validade', nome:'Validade', ic:'calendario', resumo:'O que vence primeiro', perguntas:[
+    {t:'Validade mais próxima encontrada', tipo:'data',
+     por:'Produto vencido na prateleira é prejuízo para a loja e risco para o pet.',
+     uso:'A loja e o vendedor organizam a troca ou a ação para o produto sair antes de vencer.',
+     dica:'Vencimento mais próximo <b>na frente</b>, mais distante atrás.'},
+    {t:'Encontrou produto vencido?', tipo:'opcoes', op:['Não','Sim, retirei e avisei a loja'],
+     por:'Produto vencido não pode ficar à venda.', uso:'O supervisor acompanha os casos e a troca com a loja.'}
+  ]},
+  {id:'materiais', nome:'Materiais de PDV', ic:'wobbler', resumo:'O que tem, o que instalou, o que repor', perguntas:[
+    {t:'Materiais que já estavam na loja', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cartaz','Adesivo de chão','Nenhum'],
+     por:'Material de PDV só funciona se estiver no lugar e inteiro.',
+     uso:'O time de trade sabe o que já tem em cada loja e o que precisa repor.'},
+    {t:'Materiais instalados hoje', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cartaz','Adesivo de chão'],
+     por:'Registra o material novo que você levou e onde ele ficou.',
+     uso:'Ajuda a medir o uso dos materiais e a planejar a próxima produção.'},
+    {t:'Foto do material instalado', tipo:'foto', rot:'Tirar foto do material',
+     por:'A foto mostra se o material ficou no lugar combinado.', uso:'O time de trade confere a execução e escolhe exemplos para treinar a equipe.'}
+  ]},
+  {id:'preco', nome:'Preço', ic:'etiqueta', resumo:'Só quando a loja precifica', perguntas:[
+    {t:'A loja coloca preço na gôndola?', tipo:'opcoes', op:['Sim','Não'],
+     por:'Muitas lojas não precificam. Esta pergunta evita cobrar o que não se aplica.',
+     uso:'Só nas lojas que precificam o app pede os produtos sem preço.'},
+    {t:'Produtos sem preço ou com etiqueta errada', tipo:'texto', ph:'Ex.: duas caixas sem etiqueta na prateleira de baixo',
+     por:'Produto sem preço faz o tutor perguntar ou desistir.', uso:'A loja corrige as etiquetas na hora ou na próxima visita.'}
+  ]},
+  {id:'concorrencia', nome:'Outras marcas', ic:'olho', resumo:'Ações ativas na loja', perguntas:[
+    {t:'Tem ação de outra marca na loja?', tipo:'opcoes', op:['Não','Sim'],
+     por:'Saber o que acontece na loja ajuda a planejar as próximas ações.',
+     uso:'O time de trade entende o movimento da categoria em cada região.'},
+    {t:'Onde está e que tipo de ação é', tipo:'texto', ph:'Ex.: ilha na entrada; promotor de outra marca no sábado',
+     por:'O lugar e o tipo de ação dizem mais do que só o nome da marca.', uso:'Entra no resumo da região que o supervisor recebe.',
+     dica:'Registre o que viu. <b>Sem fotos de pessoas.</b>'}
+  ]},
+  {id:'abordagem', nome:'Abordagem', ic:'pessoas', resumo:'Só no dia de abordagem', so:'abordagem', perguntas:[
+    {t:'Quantos tutores você abordou?', tipo:'numero',
+     por:'O número de conversas mostra o tamanho do trabalho do dia.', uso:'A Ourofino compara lojas e horários com mais movimento.'},
+    {t:'Dúvidas mais comuns dos tutores', tipo:'texto', ph:'Ex.: a diferença entre dois produtos da mesma linha',
+     por:'Com as dúvidas dos tutores, a Ourofino prepara treinamento para a equipe da loja.', uso:'O time de trade usa as dúvidas para preparar as próximas Pílulas de Trade.'}
+  ]},
+  {id:'depois', nome:'Fotos depois', ic:'camera', resumo:'Como a gôndola ficou', perguntas:[
+    {t:'Gôndola inteira, depois do trabalho', tipo:'foto', rot:'Tirar foto depois',
+     por:'É a prova do trabalho feito. Junto com a de antes, mostra a diferença.',
+     uso:'O supervisor compara as duas fotos. As melhores viram exemplo no treinamento.',
+     dica:'Mesmo lugar, mesma altura e mesmo ângulo da foto de antes.'}
+  ]},
+  {id:'saida', nome:'Combinado e saída', ic:'checklist', resumo:'O que fica para a próxima', perguntas:[
+    {t:'O que ficou combinado com a loja', tipo:'texto', ph:'Ex.: gerente libera a ponta de gôndola na próxima visita',
+     por:'O combinado de hoje é o objetivo da próxima visita.', uso:'Você, ou quem visitar a loja depois, abre o relatório e já sabe o que fazer.'},
+    {t:'Precisa avisar o supervisor?', tipo:'multi', op:['Falta repetida sem estoque','Produto vencido','Loja não deixou trabalhar','Outro assunto','Não precisa'],
+     por:'Algumas coisas não dependem de você. O supervisor resolve com a loja, o vendedor ou o distribuidor.',
+     uso:'O supervisor recebe o alerta e decide o próximo passo.'},
+    {t:'Registrar a saída', tipo:'gps', rot:'Registrar saída',
+     por:'Fecha a visita: a loja sabe que você terminou e o relatório fica completo.', uso:'O supervisor acompanha a rota do dia e ajusta o roteiro das próximas semanas.'}
+  ]}
+];
+const PRODUTOS = ['NEOPet','Top Dog','Banni','Leevre','WellPet','Plenipil'];
+
+const ICS = {
+  pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  camera:'<path d="M4 8h3.5l1.6-2.4h5.8L16.5 8H20v11H4z"/><circle cx="12" cy="13.3" r="3.4"/>',
+  alerta:'<path d="M12 4l9 16H3z"/><path d="M12 10v4.5M12 17.2v.3"/>',
+  prateleira:'<path d="M4 5v15M20 5v15M4 10h16M4 15h16M4 20h16"/><path d="M7 7.5h3v2.5H7zM12 12h3v3h-3z"/>',
+  calendario:'<rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>',
+  wobbler:'<circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V21M8.5 21h7"/>',
+  etiqueta:'<path d="M4 4h7.5l8.5 8.5-7.5 7.5L4 11.5z"/><circle cx="8.3" cy="8.3" r="1.4"/>',
+  olho:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.5"/><path d="M15.6 14.4c2.4-.4 4.3 1.2 4.9 4.6"/>',
+  checklist:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9zM8.5 12l1.8 1.8 3.2-3.6M8.5 17h7"/>',
+  loja:'<path d="M4 9.5L5.5 4h13L20 9.5M5 9.5V20h14V9.5M4 9.5c0 1.6 1.2 2.6 2.7 2.6S9.3 11 9.3 9.5c0 1.6 1.2 2.6 2.7 2.6s2.7-1 2.7-2.6c0 1.6 1.2 2.6 2.7 2.6S20 11 20 9.5"/><path d="M10 20v-4.5h4V20"/>',
+  ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',
+  baixar:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
+};
+const svg = (k, cor='#10AD31', w=2) => `<svg viewBox="0 0 24 24" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICS[k]}</svg>`;
+
+const R = {};             // respostas (ficam só na memória deste aparelho)
+let tela = 'inicio', areaAtual = null, tipoDia = null;
+const $ = id => document.getElementById(id);
+const areasDoDia = () => AREAS.filter(a => !a.so || a.so === (tipoDia === 'Abordagem' ? 'abordagem' : ''));
+const feita = a => a.perguntas.every((p, i) => R[a.id + i] !== undefined);
+
+function porque(a, p) {
+  $('pq-area').textContent = a ? a.nome : 'Como usar';
+  $('pq-t').textContent = p ? p.t : (a ? a.resumo : 'Toque em uma pergunta do celular');
+  $('pq-por').textContent = p ? p.por : 'Cada pergunta do relatório existe por um motivo. Quando você entende o motivo, preencher fica rápido e a informação chega certa.';
+  $('pq-uso').textContent = p ? p.uso : 'O supervisor, o time de trade da Ourofino e, na próxima visita, você mesmo.';
+  const d = $('pq-dica'); if (p && p.dica) { d.innerHTML = '<b>Dica.</b> ' + p.dica; d.classList.remove('oculto'); } else d.classList.add('oculto');
+}
+
+function progresso() {
+  const as = areasDoDia(); const f = as.filter(feita).length;
+  $('prog').style.width = (tela === 'inicio' ? 0 : tela === 'fim' ? 100 : Math.round(f / as.length * 100)) + '%';
+}
+
+function inicio() {
+  tela = 'inicio'; $('volta').classList.add('oculto'); $('tt').textContent = 'Relatório da visita'; $('st').textContent = 'App de exemplo · Ourofino';
+  $('corpo').innerHTML = `<div class="ini"><img src="../assets/marca/logo-positivo.svg" alt="Ourofino">
+    <h2>Treine o relatório da visita</h2>
+    <p>Uma loja de exemplo, as mesmas áreas do aplicativo de visitas e, em cada pergunta, o porquê dela.</p>
+    <div class="loja"><span class="av">${svg('loja')}</span><div><b>Pet Shop Exemplo</b><small>Visita de treino · hoje</small></div></div>
+    <p class="mob-intro" style="font-size:13px;color:#5B677A">Em cada pergunta, toque em <b>Por que isso importa?</b> para ver o motivo.</p>
+    <a class="bt sec" style="width:100%;justify-content:center;border-radius:14px" href="../downloads/modelo-relatorio-visita.pdf" download>${svg('baixar','#072047',2.2)}Baixar para preencher à mão</a>
+    <p class="aviso">Este é um app de treino. Nada do que você preencher é enviado: as respostas ficam só neste aparelho e somem ao fechar.</p></div>`;
+  $('rodape').innerHTML = '<button class="bt" id="comeca">Começar a visita de exemplo</button>';
+  $('comeca').onclick = lista; porque(null, null); progresso();
+}
+
+function lista() {
+  tela = 'lista'; areaAtual = null; $('volta').classList.remove('oculto'); $('volta').onclick = inicio;
+  $('tt').textContent = 'Pet Shop Exemplo'; $('st').textContent = tipoDia ? 'Dia de ' + tipoDia.toLowerCase() : 'Visita de treino';
+  const as = areasDoDia();
+  $('corpo').innerHTML = '<p class="sec-t">Áreas do relatório</p><ul class="areas">' + as.map(a =>
+    `<li class="${feita(a) ? 'feito' : ''}"><button data-a="${a.id}"><span class="ic">${svg(a.ic)}</span><span><b>${a.nome}</b><small>${a.resumo}</small>${a.so ? '<span class="so">só no dia de abordagem</span>' : ''}</span><span class="st">${feita(a) ? svg('ok', '#fff', 3) : ''}</span></button></li>`).join('') + '</ul>';
+  document.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => area(b.dataset.a); b.onmouseenter = () => porque(AREAS.find(a => a.id === b.dataset.a), null); });
+  const pronto = as.every(feita);
+  $('rodape').innerHTML = `<button class="bt" id="envia" ${pronto ? '' : 'disabled'}>${pronto ? 'Enviar relatório (treino)' : 'Preencha todas as áreas para enviar'}</button>`;
+  $('envia').onclick = () => pronto && fim();
+  porque(null, null); progresso();
+}
+
+function campo(a, p, i) {
+  const k = a.id + i, v = R[k];
+  switch (p.tipo) {
+    case 'gps': return `<button class="acao ${v ? 'ok' : ''}" data-k="${k}" data-t="gps">${svg('pin', v ? '#0A7F23' : '#072047')}${v ? 'Registrado às ' + v : p.rot}</button>`;
+    case 'foto': return v ? `<div class="foto-ok"><i></i><button class="acao ok" data-k="${k}" data-t="foto">${svg('ok', '#0A7F23', 2.6)}Foto registrada</button></div>`
+                          : `<button class="acao" data-k="${k}" data-t="foto">${svg('camera', '#072047')}${p.rot}</button>`;
+    case 'opcoes': return '<div class="chips">' + p.op.map(o => `<button class="chip ${v === o ? 'on' : ''}" data-k="${k}" data-t="op" data-v="${o}">${o}</button>`).join('') + '</div>';
+    case 'multi': return '<div class="chips">' + p.op.map(o => `<button class="chip ${(v || []).includes(o) ? 'on' : ''}" data-k="${k}" data-t="multi" data-v="${o}">${o}</button>`).join('') + '</div>';
+    case 'numero': return `<div class="step"><button data-k="${k}" data-t="num" data-v="-1" aria-label="Menos">−</button><output>${v || 0}</output><button data-k="${k}" data-t="num" data-v="1" aria-label="Mais">+</button></div>`;
+    case 'data': return `<input type="date" data-k="${k}" data-t="txt" value="${v || ''}">`;
+    case 'texto': return `<textarea data-k="${k}" data-t="txt" placeholder="${p.ph || ''}">${v || ''}</textarea>`;
+    case 'presenca': { const m = v || {}; return '<table class="tab">' + PRODUTOS.map(pr => `<tr><td>${pr}</td><td><div class="mini"><span style="font-size:12px;color:#5B677A">${m[pr] ? 'tem' : 'falta'}</span><button class="tg ${m[pr] ? 'on' : ''}" data-k="${k}" data-t="pres" data-v="${pr}" aria-label="${pr} na gôndola"></button></div></td></tr>`).join('') + '</table>'; }
+    case 'frentes': { const m = v || {}; return '<table class="tab">' + PRODUTOS.map(pr => `<tr><td>${pr}</td><td><div class="mini"><button data-k="${k}" data-t="fr" data-p="${pr}" data-v="-1">−</button><output>${m[pr] || 0}</output><button data-k="${k}" data-t="fr" data-p="${pr}" data-v="1">+</button></div></td></tr>`).join('') + '</table>'; }
+  }
+}
+
+function area(id) {
+  tela = 'area'; areaAtual = AREAS.find(a => a.id === id); const a = areaAtual;
+  $('volta').onclick = lista; $('tt').textContent = a.nome; $('st').textContent = a.resumo;
+  $('corpo').innerHTML = a.perguntas.map((p, i) => `<div class="pg" tabindex="0" data-i="${i}"><div class="pg-t"><b>${p.t}</b><span class="n">${i + 1}</span></div>${campo(a, p, i)}
+     <button class="why" data-w="${i}">Por que isso importa?</button><div class="why-tx" id="w${i}"><b>Por quê.</b> ${p.por}<br><b>Quem usa.</b> ${p.uso}${p.dica ? '<br><b>Dica.</b> ' + p.dica.replace(/<\/?b>/g, '') : ''}</div></div>`).join('');
+  $('rodape').innerHTML = `<button class="bt" id="ok">${feita(a) ? 'Área concluída · voltar' : 'Voltar às áreas'}</button>`;
+  $('ok').onclick = lista;
+  ligar(a); foco(0);
+}
+
+function foco(i) {
+  document.querySelectorAll('.pg').forEach(e => e.classList.toggle('foco', +e.dataset.i === i));
+  porque(areaAtual, areaAtual.perguntas[i]);
+}
+
+function ligar(a) {
+  document.querySelectorAll('.pg').forEach(e => { e.addEventListener('focusin', () => foco(+e.dataset.i)); e.addEventListener('click', () => foco(+e.dataset.i)); e.addEventListener('mouseenter', () => foco(+e.dataset.i)); });
+  document.querySelectorAll('[data-w]').forEach(b => b.onclick = ev => { ev.stopPropagation(); $('w' + b.dataset.w).classList.toggle('abre'); });
+  document.querySelectorAll('[data-t]').forEach(el => {
+    const k = el.dataset.k, t = el.dataset.t;
+    if (t === 'txt') { el.oninput = () => { R[k] = el.value || undefined; atual(a); }; return; }
+    el.onclick = () => {
+      const i = +el.closest('.pg').dataset.i;
+      if (t === 'gps') R[k] = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+      if (t === 'foto') R[k] = R[k] ? undefined : true;
+      if (t === 'op') { R[k] = el.dataset.v; if (k === 'chegada2') tipoDia = el.dataset.v; }
+      if (t === 'multi') { const s = new Set(R[k] || []); s.has(el.dataset.v) ? s.delete(el.dataset.v) : s.add(el.dataset.v); R[k] = s.size ? [...s] : undefined; }
+      if (t === 'num') R[k] = Math.max(0, (R[k] || 0) + +el.dataset.v);
+      if (t === 'pres') { const m = {...(R[k] || {})}; m[el.dataset.v] = !m[el.dataset.v]; R[k] = m; }
+      if (t === 'fr') { const m = {...(R[k] || {})}; m[el.dataset.p] = Math.max(0, (m[el.dataset.p] || 0) + +el.dataset.v); R[k] = m; }
+      const sc = $('corpo').scrollTop; area(a.id); $('corpo').scrollTop = sc; foco(i);
+    };
+  });
+}
+function atual(a) { $('ok').textContent = feita(a) ? 'Área concluída · voltar' : 'Voltar às áreas'; progresso(); }
+
+function fim() {
+  tela = 'fim'; $('volta').onclick = lista; $('tt').textContent = 'Relatório enviado'; $('st').textContent = 'Treino concluído';
+  $('corpo').innerHTML = `<div class="fim"><span class="selo">${svg('ok', '#fff', 3)}</span><h2>Visita registrada (treino)</h2>
+    <p>No aplicativo de verdade, é isto que acontece com o seu relatório:</p>
+    <ol class="fluxo"><li><i>1</i><span><b>O supervisor recebe</b>e vê os alertas do dia: falta sem estoque, produto vencido, loja que não deixou trabalhar.</span></li>
+    <li><i>2</i><span><b>O time de trade da Ourofino soma</b>os relatórios de todas as lojas e vê onde a execução está boa e onde precisa de ajuda.</span></li>
+    <li><i>3</i><span><b>Você abre na próxima visita</b>e chega sabendo o que ficou combinado com a loja.</span></li></ol></div>`;
+  $('rodape').innerHTML = '<button class="bt" id="de-novo">Fazer de novo</button>';
+  $('de-novo').onclick = () => { for (const k in R) delete R[k]; tipoDia = null; inicio(); };
+  porque(null, null); progresso();
+}
+
+$('hora').textContent = new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'});
+inicio();
+</script>
+</body>
+</html>

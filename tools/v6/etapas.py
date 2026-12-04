@@ -269,7 +269,7 @@ def apresentacao(e, guia, n_tot):
     # capítulo de outra etapa: o link fica parado, a apresentação não sai da etapa
     corpo = re.sub(r'href="#([^"]+)"', lambda m: m.group(0) if m.group(1) in ids else 'data-fora="1"', corpo)
     assets = lambda t: re.sub(r'(?<![\w./-])assets/', '../../assets/', t)
-    corpo = assets(corpo).replace('href="downloads/', 'href="../../downloads/')
+    corpo = assets(corpo).replace('href="downloads/', 'href="../../downloads/').replace('href="app-relatorio/', 'href="../../app-relatorio/')
     head = assets(guia["head"])
     head = re.sub(r"<title>[^<]*</title>", f"<title>Etapa {e['n']} de {n_tot} · apresentação · Guia de Execução no PDV · Ourofino</title>", head, 1)
     head = head.replace("</head>", f'<meta name="robots" content="noindex">\n<style>{CSS_APRES}</style>\n</head>', 1)

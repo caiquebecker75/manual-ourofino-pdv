@@ -34,6 +34,6 @@ Texto provisório. A versão final desta página será escrita quando o guia est
 @icone tablet
 @icone display
 @icone cartaz
-@icone lampada
+@icone pilula
 @icone alerta
 @icone checklist

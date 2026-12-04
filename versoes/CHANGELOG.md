@@ -21,6 +21,22 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-11-25 | v8 | `2026-11-25_v8/` | `v8` | Capas novas, revisão de texto sobre texto, texto mais explicado, clínica e categoria, slides do cap. 1 mais lúdicos e FIFO animado: 60 slides (detalhes abaixo). |
 | 2026-11-25 | v9 | `2026-11-25_v9/` | `v9` | Mais 14 slides lúdicos (álbum, estrada, convite, placas, prateleira desenhada e outros) e o guia dividido em 5 etapas para a Ourofino aprovar, com cronograma (detalhes abaixo). |
 | 2026-12-04 | v10 | `2026-12-04_v10/` | `v10` | Ajustes da reunião de aprovação da etapa 1 (04/12): sem Serafina, Pílula de Trade, Ourofino, trade como capítulo 1, capas novas, kit oficial, dois tipos de dia, relatório para baixar. É a etapa 1 v2. |
+| 2026-12-04 | v11 | `2026-12-04_v11/` | `v11` | Segunda rodada de ajustes da etapa 1: capa centrada com o logo em destaque, selo da Pílula de Trade recortado de novo, capas de capítulo mais limpas, dado brasileiro no slide 7, caminho do produto com a venda direta, kit em packshot, chegada só com balões, relatório com produtos Ourofino e o app de exemplo. Continua sendo a etapa 1 v2. |
+
+## v11 · o que mudou em relação à v10 (etapa 1 v2, segunda rodada)
+
+Ajustes pedidos pelo Caique em 04/12, depois da revisão interna da etapa 1 v2. Os números de slide são os da apresentação da etapa 1.
+
+- **Pré-capa e capa (1 e 2):** texto centrado, logo Ourofino grande no alto, fio verde e as faixas de bichos nas duas laterais. Na capa, o cachorro e o gato no centro, os botões no canto.
+- **Pílula de Trade:** o selo e o ícone foram recortados de novo do vídeo do time (mediana de vários quadros, fundo azul tirado, ampliação 4x). Na página "Como acessar o guia" o item Pílula de Trade usa o ícone do selo no lugar da lâmpada. O vetor oficial continua pendente com a Ourofino.
+- **Capas de capítulo:** painel mais largo, título até 15 caracteres por linha, "Neste capítulo" com fio em cima e espaço entre os blocos.
+- **Slide 7 (por que a venda se decide na prateleira):** saem os dados americanos. Entram dois dados brasileiros com fonte: 41% dos consumidores de produtos pet compram por impulso (SBVC e QualiBest, outubro de 2024) e 1 em 5 tutores tem no balconista a maior influência na compra de vermífugo e antipulgas, segundo os veterinários (Sindan, Radar Vet 2025, 805 veterinários). A ilustração vira uma grade de 100 patas com 41 acesas. Os motivos que levam o tutor à loja viram tópicos com ícone.
+- **Slide 8 (o caminho do produto):** fotos reais em círculos (fábrica, distribuidor, loja, tutor), setas de "vende", sell-in e sell-out e o arco da venda direta da Ourofino para a loja. Texto reescrito para quem nunca ouviu falar do assunto.
+- **Slide 9 (palavras do trade):** sell-in passa a ser a venda para a loja feita pela Ourofino direto ou pelo distribuidor. Definições mais simples.
+- **Slide 11 (kit):** cinco packshots em estúdio (camiseta, crachá, celular, mochila, materiais de PDV) no lugar da cena montada, cada quadro na cor do fundo da foto. Continuam provisórios até chegarem as fotos oficiais.
+- **Slide 14 (a chegada):** sem o casal ilustrado. Quatro situações diferentes de chegada, só em balões de conversa: loja cheia, quem atende não sabia da visita, atrás do balcão e material atrapalhando. Página segue em espera até a visita de campo.
+- **Slide 15 (relatório):** gôndola montada com os packshots reais dos produtos Ourofino, moldura de câmera da foto de antes, botão para baixar o modelo e botão para o app de exemplo.
+- **App de exemplo do relatório (`app-relatorio/`):** app de treino com o tema Ourofino. Cada área e cada pergunta do relatório mostram por que a pergunta existe e quem usa a resposta. Funciona no celular e no computador, não envia nada e tem o link para baixar o modelo em papel. As áreas seguem o modelo genérico; a conferência com o aplicativo de visitas usado hoje depende do acesso ao aplicativo.
 
 ## v10 · o que mudou em relação à v9 (etapa 1 v2)
 
