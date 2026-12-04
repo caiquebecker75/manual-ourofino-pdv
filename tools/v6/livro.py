@@ -140,23 +140,22 @@ def capa_cap(m, toc=()):
             f'data-cap-nome="{esc(B.cap_nome(m))}"><figure class="cv-f z zf">{ft(c["foto"], "ft", c["pos"], m["titulo"])}</figure>{painel}</section>')
 
 def pre_capa():
-    """pré-capa: só o nome do guia, centralizado, com o logo grande (pedidos de 04/12)"""
+    """pré-capa: só o nome do guia, centralizado, logo grande; os animais da marca só no rodapé (pedidos de 04/12)"""
     return (f'<section class="slide lv pre-capa" id="inicio" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0B1F45">'
-            f'{B.animais_geo("geo pc0-geo pc0-geo-e z")}{B.animais_geo("geo pc0-geo pc0-geo-d z")}'
+            f'{B.animais_geo("geo pc0-rod z", "animais-rodape")}'
             f'<div class="pc0-t z"><img class="pc0-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="963" height="164">'
             f'<span class="pc0-fio" aria-hidden="true"></span><h1>Guia de Execução no<br>Ponto de Venda</h1></div></section>')
 
 def capa_guia():
-    """capa: composição centralizada, logo da Ourofino em destaque, o cão e o gato no centro (rodada de 04/12)"""
-    return (f'<section class="slide lv capa-guia cg-centro" id="capa" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0A2042">'
-            f'<div class="cg-f z zf">{ft("v6-capa-centro", "ft", "50% 100%", "Golden retriever e gato branco")}</div>'
-            f'<span class="cg-aro z" aria-hidden="true"></span>'
-            f'<div class="cg-t z"><img class="cg-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="963" height="164">'
-            f'<h1>Guia de Execução no Ponto de Venda</h1>'
-            f'<p>Da preparação da visita ao PDV ideal.</p></div>'
-            f'<div class="cg-bts z"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
+    """capa como estava na v10 (o Caique pediu para não mexer nesta página)"""
+    return (f'<section class="slide lv capa-guia" id="capa" data-cap="00" data-cap-nome="Guia de execução no PDV" style="--fundo:#0B1F45">'
+            f'<div class="cg-f z zf">{ft("v6-capa", "ft", "70% 50%", "Golden retriever e gato branco")}</div>'
+            f'<div class="cg-t z"><img class="cg-logo" src="assets/marca/logo-negativo.svg" alt="Ourofino Saúde Animal" width="320" height="54">'
+            f'<h1>Guia de execução no ponto de venda</h1>'
+            f'<p>Da preparação da visita ao PDV ideal.</p>'
+            f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver z">Versão 11 · dezembro de 2026 · em validação com a Ourofino</span></section>')
+            f'<span class="cg-ver">Versão 12 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -192,7 +191,7 @@ def L_legenda(x):
     lis = "".join(f'<li>{ic(I[i] if i < len(I) else "", "lg-ic")}<b>{inl(t)}</b><p>{inl(d)}</p></li>' for i, (t, d) in enumerate(it))
     inner = (f'<div class="lg-lado z">{kick("antes da primeira página")}{h2(x["titulo"])}'
              f'<p class="lead">Seis formas para a melhor utilização do guia: no celular, no treinamento ou no papel.</p>'
-             f'<img class="lg-pt" src="assets/marca/pilulas-de-trade.webp" alt="Pílulas de Trade" width="900" height="938"></div><ul class="lg-l z">{lis}</ul>')
+             f'{ft("v6-acessar-gato", "ft lg-pet", "50% 100%", "Gato laranja e branco deitado")}</div><ul class="lg-l z">{lis}</ul>')
     return pagina(x, "L-legenda", inner, "papel")
 
 def L_lista_foto(x):
@@ -1089,7 +1088,7 @@ def L_caminho(x):
     """o caminho do produto em quatro fotos ligadas por linhas: a loja compra da Ourofino direto ou do distribuidor; o tutor compra da loja"""
     mk = x["mk"]
     nos = [("v6-cam-fabrica", "Ourofino", "fabrica e vende"), ("v6-cam-distribuidor", "Distribuidor", "compra, guarda e revende"),
-           ("v6-tutor-balcao", "Loja", "expõe e vende"), ("v6-cam-casa", "Tutor", "leva para casa")]
+           ("v6-cam-loja", "Loja", "expõe e vende"), ("v6-cam-casa", "Tutor", "leva para casa")]
     xs = [230, 610, 990, 1370]; Y = 556; R = 92
     bolas = "".join(f'<li class="cm-no n{i}" style="left:{xs[i]}px;top:{Y}px;--i:{i}"><span class="cm-foto">{ft(f, "ft", "50% 45%", t, "220px")}</span>'
                     f'<b>{t}</b><small>{s_}</small></li>' for i, (f, t, s_) in enumerate(nos))

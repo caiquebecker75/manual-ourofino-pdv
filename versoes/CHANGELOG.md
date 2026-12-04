@@ -22,6 +22,17 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-11-25 | v9 | `2026-11-25_v9/` | `v9` | Mais 14 slides lúdicos (álbum, estrada, convite, placas, prateleira desenhada e outros) e o guia dividido em 5 etapas para a Ourofino aprovar, com cronograma (detalhes abaixo). |
 | 2026-12-04 | v10 | `2026-12-04_v10/` | `v10` | Ajustes da reunião de aprovação da etapa 1 (04/12): sem Serafina, Pílula de Trade, Ourofino, trade como capítulo 1, capas novas, kit oficial, dois tipos de dia, relatório para baixar. É a etapa 1 v2. |
 | 2026-12-04 | v11 | `2026-12-04_v11/` | `v11` | Segunda rodada de ajustes da etapa 1: capa centrada com o logo em destaque, selo da Pílula de Trade recortado de novo, capas de capítulo mais limpas, dado brasileiro no slide 7, caminho do produto com a venda direta, kit em packshot, chegada só com balões, relatório com produtos Ourofino e o app de exemplo. Continua sendo a etapa 1 v2. |
+| 2026-12-04 | v12 | `2026-12-04_v12/` | `v12` | Terceira rodada da etapa 1 v2: pré-capa com os animais só no rodapé, capa de volta como na v10, faixa de animais da p. 3 até embaixo, gato no lugar do selo da Pílula na p. 4 e produto Ourofino real nas fotos do caminho do produto. |
+
+## v12 · o que mudou em relação à v11 (etapa 1 v2, terceira rodada)
+
+Pedidos do Caique em 04/12. Números de página da apresentação da etapa 1.
+
+- **Pré-capa (1):** saem as faixas laterais. Os animais geométricos da marca ficam só no rodapé, em pé, lado a lado, com as formas azuis atrás. São os mesmos desenhos da faixa oficial, sem redesenho: `tools/v6/rodape_animais.py` monta `assets/marca/elementos/animais-rodape.svg` a partir de `animais-faixa.svg`.
+- **Capa (2):** volta a ser a da v10 (texto à esquerda, golden e gato à direita).
+- **Para que serve este guia (3):** a faixa de animais do painel azul fica maior e vai até o pé da página.
+- **Como acessar o guia (4):** sai o selo da Pílula de Trade do painel azul. Entra um gato laranja e branco deitado, no mesmo estúdio azul-marinho do ensaio.
+- **O caminho do produto (8):** regra reforçada: produto que aparece em imagem é sempre da Ourofino. A foto da fábrica agora mostra caixas reais do NEOPet (packshot oficial) na esteira, e a da loja mostra a gôndola montada com os packshots reais da Ourofino.
 
 ## v11 · o que mudou em relação à v10 (etapa 1 v2, segunda rodada)
 
