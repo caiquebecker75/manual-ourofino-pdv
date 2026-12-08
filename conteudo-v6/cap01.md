@@ -50,3 +50,6 @@ A loja só compra de novo quando o produto sai da prateleira. O seu trabalho é 
 @icone caixa
 @icone alerta
 @icone loja
+
+=== validar
+Confirmar os nomes das vendas. No material PRO Trade de 08/12, a Ourofino separa três: sell-in (da indústria para o distribuidor ou o cliente direto), sell-out (do distribuidor para a loja) e sell-out efetivo ou sell-through (da loja para o tutor). Estas páginas usam a forma mais comum no varejo: sell-in é a venda para a loja e sell-out é a venda da loja para o tutor. Se o time de campo usa a forma do PRO Trade, ajustamos esta página e o caminho do produto.

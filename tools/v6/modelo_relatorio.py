@@ -40,44 +40,47 @@ td{{height:20px;border:1px solid #C9D1DB}}
 <div class="cab"><div><h1>Relatório de visita</h1><p class="sub">Modelo para registrar cada loja no mesmo dia da visita. Use no papel ou copie para o formulário que você já usa.</p></div>
 <img src="../assets/marca/logo-positivo.svg" alt="Ourofino Saúde Animal"></div>
 <div class="grade"><div class="f">Data</div><div class="f">Loja</div><div class="f">Cidade e bairro</div>
-<div class="f">Promotor(a)</div><div class="f">Agência ou distribuidor</div><div class="f">Chegada e saída</div></div>
-<h2>Tipo do dia</h2><div class="op">{caixa("Gestão de loja")}{caixa("Abordagem")}</div>
+<div class="f">Promotor(a)</div><div class="f">Agência ou distribuidor</div><div class="f">Horário do check-in e do check-out</div></div>
+<h2>Tipo do dia</h2><div class="op">{caixa("Gestão de loja (terça a quinta)")}{caixa("Abordagem (sexta e sábado)")}</div>
+<h2>Check-in</h2>
+<div class="op">{caixa("Check-in feito")}{caixa("Foto da fachada")}{caixa("Foto do status inicial do setor")}</div>
+<p class="nota">Foto de frente, a dois passos, sem pessoas no quadro. A foto do check-out sai do mesmo lugar.</p>
 
-<h2><i>1</i>Fotos</h2>
-<div class="op">{caixa("Gôndola inteira antes")}{caixa("Gôndola inteira depois")}{caixa("Produtos principais")}{caixa("Materiais instalados")}</div>
-<p class="nota">Do mesmo lugar e no mesmo ângulo, sem pessoas no quadro. Nome da loja e data em cada foto.</p>
+<h2><i>1</i>Top 10 produtos</h2>
+<table><tr><th style="width:36%">Produto</th><th>Tem na gôndola?</th><th>Frentes</th><th style="width:30%">Observação</th></tr>{linhas(10, 4)}</table>
 
-<h2><i>2</i>Produtos principais: frentes e validade</h2>
-<table><tr><th style="width:34%">Produto</th><th>Tem na gôndola?</th><th>Frentes</th><th>Validade mais próxima</th><th style="width:26%">Observação</th></tr>{linhas(10, 5)}</table>
+<h2><i>2</i>Materiais de PDV</h2>
+<table><tr><th style="width:34%">Material</th><th>Já estava na loja</th><th>Positivado hoje</th><th>Retirado (campanha acabou)</th></tr>{linhas(4, 4)}</table>
 
 <h2><i>3</i>Ruptura</h2>
-<table><tr><th style="width:40%">Produto em falta</th><th>Tem no estoque da loja?</th><th>Reposto na visita?</th><th>Quem foi avisado</th></tr>{linhas(4, 4)}</table>
-
-<h2><i>4</i>Checkout (área do caixa)</h2>
-<div class="op">{caixa("Tem produto Ourofino no checkout")}{caixa("Não tem")}</div><div class="lin"></div>
+<table><tr><th style="width:40%">Produto em falta</th><th>Tem no estoque da loja?</th><th>Reposto na visita?</th><th>Quem foi avisado</th></tr>{linhas(3, 4)}</table>
 
 <div class="qb"></div>
-<h2><i>5</i>Preço</h2>
-<div class="op">{caixa("A loja precifica")}{caixa("A loja não precifica")}</div>
-<div class="f">Produtos sem preço ou com etiqueta errada</div>
+<h2><i>4</i>Vencimento (menos de 90 dias)</h2>
+<table><tr><th style="width:40%">Produto</th><th>Validade</th><th>Quantidade</th><th>O que foi combinado</th></tr>{linhas(3, 4)}</table>
+<div class="op" style="margin-top:6px">{caixa("Encontrei produto vencido: retirei e avisei a loja")}</div>
 
-<h2><i>6</i>Concorrência</h2>
-<div class="op">{caixa("Tem campanha ativa de outra marca")}{caixa("Não tem")}</div>
-<div class="f">Onde está e que tipo de ação é (sem fotos de pessoas)</div>
+<h2><i>5</i>Treinamento</h2>
+<div class="op">{caixa("Não teve")}{caixa("Teve, estava agendado")}</div>
+<div class="grade"><div class="f">Quantas pessoas da loja</div><div class="f" style="grid-column:span 2">Produto do treinamento</div></div>
 
-<h2><i>7</i>Materiais de PDV</h2>
-<table><tr><th style="width:34%">Material</th><th>Já estava na loja</th><th>Instalado hoje</th><th>Precisa repor</th></tr>{linhas(6, 4)}</table>
+<h2><i>6</i>Abordagem</h2>
+<div class="grade"><div class="f">Tutores abordados</div><div class="f">Interesse: baixo, médio ou alto</div><div class="f">Gerou venda? Quantas?</div></div>
 
-<h2><i>8</i>Abordagem (só no dia de abordagem)</h2>
-<div class="grade"><div class="f">Tutores abordados</div><div class="f">Produtos mais indicados</div><div class="f">Dúvidas mais comuns</div></div>
+<h2><i>7</i>Ponto extra e ações</h2>
+<div class="op">{caixa("Ponta de gôndola")}{caixa("Ilha")}{caixa("Balcão")}{caixa("Checkout")}{caixa("Cross")}{caixa("Nenhum")}</div>
+<div class="f">Ponto extra ou ação de outra marca: onde está e que tipo de ação é (sem fotos de pessoas)</div>
 
-<h2><i>9</i>Combinado com a loja e pendências</h2>
-<div class="lin"></div><div class="lin"></div><div class="lin"></div>
-<h2><i>10</i>Próxima visita</h2>
-<div class="grade"><div class="f">Data prevista</div><div class="f" style="grid-column:span 2">O que fazer nesta loja na próxima visita</div></div>
+<h2><i>8</i>Eventos</h2>
+<div class="op">{caixa("Não tem")}{caixa("Da Ourofino")}{caixa("De outra marca")}{caixa("Da própria loja")}</div>
+<div class="f">Qual evento e quando</div>
+
+<h2>Check-out</h2>
+<div class="op">{caixa("Revisão geral do setor")}{caixa("Ajustes de exposição e abastecimento")}{caixa("Foto do setor depois")}{caixa("Check-out feito")}</div>
+<div class="f">Combinado com a loja e o que fazer na próxima visita</div><div class="lin"></div>
 <h2>Avisar o supervisor</h2>
-<div class="op">{caixa("Falta repetida sem estoque")}{caixa("Produto vencido")}{caixa("Loja não deixou trabalhar")}{caixa("Pedido de preço, prazo ou desconto")}</div>
-<p class="rod">Guia de Execução no PDV · Ourofino · modelo genérico de relatório de visita. Quem usa aplicativo de visitas registra os mesmos blocos no aplicativo.</p>
+<div class="op">{caixa("Falta repetida sem estoque")}{caixa("Produto vencido")}{caixa("Loja não deixou trabalhar")}{caixa("Outro assunto")}</div>
+<p class="rod">Guia de Execução no PDV · Ourofino · modelo genérico de relatório de visita. Os oito blocos seguem os questionários do aplicativo de visitas. Quem usa o aplicativo registra os mesmos blocos nele.</p>
 </body></html>"""
 
 def main():

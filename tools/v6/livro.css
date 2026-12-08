@@ -1815,3 +1815,60 @@
 @media screen{.retrato .pre-capa .pc0-t{order:1}.retrato .pre-capa .pc0-rod{order:3;margin-top:auto!important;padding-top:28px}
 .retrato .L-legenda .lg-pet{max-width:none;width:calc(100% + 40px)}}
 @media screen{.retrato .pre-capa{padding-bottom:86px!important;box-sizing:border-box}}
+/* v13 · scripts oficiais PRO Trade (08/12) */
+/* gestão de loja: sete casas e o quadro das oportunidades extras no lugar da oitava */
+.tb-extra{left:84px;top:568px;width:370px;background:#fff;border:2px dashed #A9B8CA;border-radius:0 26px 26px 26px;padding:20px 22px 12px;z-index:3}
+.tb-xt,.di-xt{margin:0 0 14px;font:600 13px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:#556173}
+.tb-extra ul,.di-extra ul{list-style:none;margin:0;padding:0}
+.tb-extra li,.di-extra li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;margin:0 0 12px}
+.tb-xic,.di-xic{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#E6F5E9}
+.tb-xic .ic,.di-xic .ic{width:26px;height:26px}
+.tb-extra b,.di-extra b{display:block;color:var(--navy);font-weight:600;font-size:18px;line-height:1.25}
+.tb-extra p,.di-extra p{margin:2px 0 0;font-size:14.5px;line-height:1.42;color:#3A4A63}
+@media screen{.retrato .tb-extra{border:2px dashed #A9B8CA!important;padding:16px 16px 6px!important;border-radius:0 20px 20px 20px!important}}
+/* dois tipos de visita: os dias da semana de cada tipo */
+.dd2-sem{display:flex;gap:6px;margin:0 0 12px}
+.dd2-sem i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:600 13px/1 var(--f-txt);font-style:normal;color:#8A94A6;background:#EEF1F5}
+.dd2-sem i.on{background:var(--verde);color:#fff}
+.c1 .dd2-sem i.on{background:var(--azul)}
+/* dia de abordagem: a linha do dia, com o centro do dia em destaque */
+.L-dia-inteiro{background:#F4F7FA}
+.di-q{left:96px;top:92px;width:560px}
+.di-q .h2{font-size:50px;margin-bottom:16px}
+.di-lead{margin:0 0 24px;font-size:20px;line-height:1.5;color:#3A4A63}
+.di-extra{background:#fff;border:2px dashed #A9B8CA;border-radius:0 26px 26px 26px;padding:20px 22px 8px;margin-bottom:22px}
+.di-sf{font-size:15.5px}
+.di-linha{left:716px;right:84px;top:76px;bottom:56px;background:#fff;border-radius:0 36px 36px 36px;box-shadow:0 24px 40px -30px rgba(7,32,71,.5);padding:26px 44px 20px 40px}
+.di-k{display:flex;align-items:center;gap:14px;margin:0 0 16px;font:600 13px/1 var(--f-txt);letter-spacing:.14em;text-transform:uppercase;color:#556173}
+.di-sol{width:64px;height:32px;color:#E0A100;fill:#F5B400}
+.di-l,.di-grupo ol{list-style:none;margin:0;padding:0;position:relative}
+.di-l::before{content:"";position:absolute;left:23px;top:20px;bottom:30px;border-left:2.5px dashed #C3CEDB}
+.di-p{position:relative;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start;margin:0 0 14px}
+.di-b{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 5px #fff}
+.di-ic{width:26px;height:26px}.di-ic .ic{width:100%;height:100%;--tr:#fff;--ac:#fff;color:#fff}
+.di-n{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font:400 14px/1 var(--f-tit);box-shadow:0 0 0 2px var(--navy)}
+.di-p b{display:block;color:var(--navy);font-weight:600;font-size:18.5px;line-height:1.25;margin:2px 0 2px}
+.di-p p{margin:0;font-size:15px;line-height:1.42;color:#3A4A63}
+.di-grupo{position:relative;margin:6px -22px 18px;padding:22px 22px 6px;background:#E6F5E9;border-radius:0 24px 24px 24px}
+.di-tag{position:absolute;right:20px;top:-13px;padding:6px 12px;border-radius:0 10px 10px 10px;background:var(--verde);color:#fff;font:600 12.5px/1 var(--f-txt);letter-spacing:.12em;text-transform:uppercase}
+.di-c .di-b{background:var(--verde);box-shadow:0 0 0 5px #E6F5E9}
+.di-c b{font-size:22px}
+.di-c p{font-size:16.5px}
+.ativo .di-p,.ativo .di-grupo{animation:diSobe .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i) * .1s + .2s)}
+@keyframes diSobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ativo .di-p,.ativo .di-grupo{animation:none}}
+@media screen{.retrato .di-linha{padding:18px 16px 6px!important;background:#fff!important;border-radius:0 24px 24px 24px!important}
+.retrato .di-extra{padding:16px 16px 4px}
+.retrato .lv .di-grupo{margin:6px -10px 18px!important;padding:20px 10px 4px}
+.retrato .di-c b{font-size:19px}.retrato .di-c p{font-size:15px}}
+.L-dois-dias .dd2-post{top:752px!important}
+.di-p{margin-bottom:22px}
+.di-grupo{margin-top:30px;margin-bottom:26px}
+.di-k{margin-bottom:22px}
+.di-q{bottom:56px;display:flex;flex-direction:column}
+.di-q .di-sf{margin-top:auto}
+@media screen{.retrato .di-q .di-sf{margin-top:0}}
+/* no celular, a linha do dia vem logo depois do título; extras e Pílula depois */
+@media screen{.retrato .L-dia-inteiro .di-q{display:contents}
+.retrato .L-dia-inteiro .di-q .h2{order:1}.retrato .L-dia-inteiro .di-lead{order:2}.retrato .L-dia-inteiro .di-linha{order:3}
+.retrato .L-dia-inteiro .di-extra{order:4;margin-bottom:18px}.retrato .L-dia-inteiro .di-sf{order:5}}

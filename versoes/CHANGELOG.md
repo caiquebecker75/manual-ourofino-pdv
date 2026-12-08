@@ -23,6 +23,23 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-04 | v10 | `2026-12-04_v10/` | `v10` | Ajustes da reunião de aprovação da etapa 1 (04/12): sem Serafina, Pílula de Trade, Ourofino, trade como capítulo 1, capas novas, kit oficial, dois tipos de dia, relatório para baixar. É a etapa 1 v2. |
 | 2026-12-04 | v11 | `2026-12-04_v11/` | `v11` | Segunda rodada de ajustes da etapa 1: capa centrada com o logo em destaque, selo da Pílula de Trade recortado de novo, capas de capítulo mais limpas, dado brasileiro no slide 7, caminho do produto com a venda direta, kit em packshot, chegada só com balões, relatório com produtos Ourofino e o app de exemplo. Continua sendo a etapa 1 v2. |
 | 2026-12-04 | v12 | `2026-12-04_v12/` | `v12` | Terceira rodada da etapa 1 v2: pré-capa com os animais só no rodapé, capa de volta como na v10, faixa de animais da p. 3 até embaixo, gato no lugar do selo da Pílula na p. 4 e produto Ourofino real nas fotos do caminho do produto. |
+| 2026-12-08 | v13 | `2026-12-08_v13/` | `v13` | Etapa 1 com os materiais oficiais enviados pela Ourofino em 08/12: scripts PRO Trade dos dois tipos de dia, página nova do dia de abordagem, chegada alinhada ao treinamento, relatório com os oito questionários do aplicativo e os materiais de PDV reais no kit. |
+
+## v13 · o que mudou em relação à v12 (etapa 1, materiais oficiais de 08/12)
+
+Fonte: material enviado pela Ourofino em 08/12 (roteiro e scripts PRO Trade, questionários, fotos dos materiais de PDV, jornadas por canal, manual de trade e três vídeos de treinamento) e os pontos que ficaram pendentes na reunião de 04/12.
+
+- Antes de sair: o kit mostra os materiais de PDV reais (cubo Herbalvet T.A. e wobbler WellPet, recortados das fotos oficiais por `tools/v6/kit_mpdv.py`). Passo novo: saber o produto foco do mês e separar o material a positivar.
+- Dois tipos de visita: dias da semana de cada tipo (gestão de terça a quinta, abordagem na sexta e no sábado) e "duas lojas ou mais" no lugar de "até três", como no roteiro oficial.
+- Dia de gestão de loja: os sete passos do script oficial e as oportunidades extras (abordagem ao consumidor e suporte ao time de loja) no lugar da oitava casa.
+- Página nova: Dia de abordagem, com o script oficial em linha do dia, o centro do dia em destaque, as oportunidades extras e uma Pílula de Trade sobre como abordar o tutor (layout `dia_inteiro`).
+- Chegada: o promotor diz o nome, a agência e que veio trabalhar os produtos Ourofino; pergunta onde deixar a mochila e os materiais. Sem tempo e sem "outro horário".
+- Depois da visita: os oito blocos são os questionários do aplicativo (top 10 produtos, materiais de PDV, ruptura, vencimento, treinamento, abordagem, ponto extra e ações, eventos). O modelo em PDF e o app de exemplo seguem os mesmos blocos.
+- Cap. 1: nota de revisão sobre os nomes sell-in, sell-out e sell-out efetivo do PRO Trade (texto da página não mudou).
+- Cronograma: pendências da etapa 1 atualizadas com o que chegou em 08/12.
+- Fora do texto, pela regra de não falar de tempo: a duração das visitas (2h30 e 6h) e a meta de 32 lojas por mês.
+
+**Pendente da Ourofino:** fotos da mochila e da camiseta, logo da Pílula de Trade em vetor, arte do PDV montado no lançamento de trade e, se quiserem, a lista do top 10 do mês para o app de exemplo.
 
 ## v12 · o que mudou em relação à v11 (etapa 1 v2, terceira rodada)
 

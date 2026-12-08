@@ -175,101 +175,106 @@ textarea{min-height:76px;resize:vertical}
 /* Áreas e perguntas do relatório. Base: o que o aplicativo de visitas coleta, em versão genérica
    (serve para qualquer promotor, agência ou distribuidor). */
 const AREAS = [
-  {id:'chegada', nome:'Chegada à loja', ic:'pin', resumo:'Confirma que a visita aconteceu', perguntas:[
-    {t:'Registrar a chegada', tipo:'gps', rot:'Registrar chegada',
-     por:'O registro de chegada marca o dia, a hora e o lugar da visita. É a prova de que a loja foi atendida.',
+  // mesma ordem do script oficial PRO Trade (08/12): check-in, coleta de informações com os questionários e check-out
+  {id:'chegada', nome:'Check-in', ic:'pin', resumo:'Entrada na loja e foto de como você encontrou', perguntas:[
+    {t:'Fazer o check-in', tipo:'gps', rot:'Fazer check-in',
+     por:'O check-in registra a entrada: o dia, a hora e o lugar da visita. É a prova de que a loja foi atendida.',
      uso:'O supervisor confere a rota do dia e planeja as próximas visitas.',
-     dica:'Registre <b>na porta da loja</b>, não no carro nem na loja ao lado.'},
+     dica:'Faça o check-in <b>na porta da loja</b>, não no carro nem na loja ao lado.'},
     {t:'Foto da fachada', tipo:'foto', rot:'Tirar foto da fachada',
      por:'A fachada confirma qual loja foi visitada, em especial quando duas lojas ficam perto.',
      uso:'O time de trade usa a foto para identificar a loja no cadastro e no mapa.'},
     {t:'Tipo do dia', tipo:'opcoes', op:['Gestão de loja','Abordagem'],
-     por:'Cada tipo de dia tem um script. O app mostra as perguntas certas para o dia que você está fazendo.',
-     uso:'A Ourofino separa os resultados dos dias de gestão de loja e dos dias de abordagem.'}
+     por:'Cada tipo de dia tem um script. Terça a quinta, gestão de loja; sexta e sábado, abordagem.',
+     uso:'A Ourofino separa os resultados dos dias de gestão de loja e dos dias de abordagem.'},
+    {t:'Foto do status inicial', tipo:'foto', rot:'Tirar foto do setor',
+     por:'É o ponto de partida. Sem a foto de como você encontrou, ninguém vê a diferença que a sua visita fez.',
+     uso:'O supervisor compara a foto de entrada com a de saída e reconhece o trabalho feito.',
+     dica:'De frente, a dois passos, sem pessoas no quadro. <b>Guarde o lugar</b>: a foto do check-out sai do mesmo ponto.'}
   ]},
-  {id:'antes', nome:'Fotos antes', ic:'camera', resumo:'Como você encontrou a gôndola', perguntas:[
-    {t:'Gôndola inteira, antes de mexer', tipo:'foto', rot:'Tirar foto antes',
-     por:'É o ponto de partida. Sem a foto de antes, ninguém consegue ver a diferença que a sua visita fez.',
-     uso:'O supervisor compara o antes e o depois e reconhece o trabalho feito.',
-     dica:'De frente, a dois passos, sem pessoas no quadro. <b>Guarde o lugar</b>: a foto de depois sai do mesmo ponto.'},
-    {t:'Área do caixa (checkout)', tipo:'foto', rot:'Tirar foto do caixa',
-     por:'O caixa é onde o tutor espera e compra por impulso. Vale registrar o que já tem ali.',
-     uso:'O time de trade vê quais lojas já usam o caixa e onde vale levar material.'}
-  ]},
-  {id:'ruptura', nome:'Presença e ruptura', ic:'alerta', resumo:'O que tem e o que falta', perguntas:[
+  {id:'top10', nome:'Top 10 produtos', ic:'estrela', resumo:'Quais dos dez principais estão na loja', perguntas:[
     {t:'Quais produtos estão na gôndola?', tipo:'presenca',
+     por:'Os dez produtos principais são os que mais vendem. Se um deles falta, o tutor não acha e leva outro.',
+     uso:'O time de trade acompanha a presença dos principais produtos de loja em loja.',
+     dica:'Nesta loja de exemplo a lista é ilustrativa. No aplicativo de visitas, vale a lista do mês.'},
+    {t:'Quantas frentes tem cada produto?', tipo:'frentes',
+     por:'Frente é cada embalagem virada para o corredor. Mais frentes, mais o tutor enxerga o produto.',
+     uso:'O time de trade acompanha o espaço da Ourofino na gôndola.',
+     dica:'Conte só as embalagens da <b>primeira fila</b>, viradas para o corredor.'}
+  ]},
+  {id:'materiais', nome:'Materiais de PDV', ic:'wobbler', resumo:'O que você positivou e o que já estava lá', perguntas:[
+    {t:'Materiais que já estavam na loja', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cubo','Cartaz','Clip strip','Nenhum'],
+     por:'Material de PDV só funciona se estiver no lugar e inteiro.',
+     uso:'O time de trade sabe o que já tem em cada loja e o que precisa repor.'},
+    {t:'Materiais positivados hoje', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cubo','Cartaz','Clip strip'],
+     por:'Registra o material novo que você colocou e onde ele ficou.',
+     uso:'Ajuda a medir o uso dos materiais e a planejar a próxima produção.',
+     dica:'Campanha acabou? <b>Retire o material</b> e registre aqui.'},
+    {t:'Foto do material positivado', tipo:'foto', rot:'Tirar foto do material',
+     por:'A foto mostra se o material ficou no lugar combinado.', uso:'O time de trade confere a execução e escolhe exemplos para treinar a equipe.'}
+  ]},
+  {id:'ruptura', nome:'Ruptura', ic:'alerta', resumo:'O que falta na gôndola', perguntas:[
+    {t:'Algum produto Ourofino está em falta?', tipo:'opcoes', op:['Não','Sim'],
      por:'Produto que falta na prateleira é venda perdida: o tutor não acha e leva outro.',
      uso:'A falta vira pedido de reposição para a loja e alerta para o vendedor e o distribuidor.'},
-    {t:'O que falta tem no estoque da loja?', tipo:'opcoes', op:['Tem, já repus','Tem, não deixaram repor','Não tem'],
+    {t:'O que falta tem no estoque da loja?', tipo:'opcoes', op:['Tem, já repus','Tem, não deixaram repor','Não tem','Não falta nada'],
      por:'Separa dois problemas diferentes: produto esquecido no estoque ou produto que precisa de pedido.',
      uso:'Se tem no estoque, a solução é na loja. Se não tem, o vendedor ou o distribuidor precisam saber.',
      dica:'Se a falta se repete e a loja não tem estoque, <b>avise o supervisor</b> no mesmo dia.'}
   ]},
-  {id:'frentes', nome:'Frentes na gôndola', ic:'prateleira', resumo:'Quanto espaço cada produto tem', perguntas:[
-    {t:'Quantas frentes tem cada produto?', tipo:'frentes',
-     por:'Frente é cada embalagem virada para o corredor. Mais frentes, mais o tutor enxerga o produto.',
-     uso:'O time de trade acompanha a participação da Ourofino na gôndola de loja em loja.',
-     dica:'Conte só as embalagens da <b>primeira fila</b>, viradas para o corredor.'},
-    {t:'Os produtos estão na altura dos olhos?', tipo:'opcoes', op:['Sim','Parte deles','Não'],
-     por:'A altura dos olhos é a faixa da prateleira que o tutor vê primeiro.',
-     uso:'Mostra onde vale combinar com a loja uma posição melhor.'}
-  ]},
-  {id:'validade', nome:'Validade', ic:'calendario', resumo:'O que vence primeiro', perguntas:[
-    {t:'Validade mais próxima encontrada', tipo:'data',
-     por:'Produto vencido na prateleira é prejuízo para a loja e risco para o pet.',
-     uso:'A loja e o vendedor organizam a troca ou a ação para o produto sair antes de vencer.',
-     dica:'Vencimento mais próximo <b>na frente</b>, mais distante atrás.'},
+  {id:'validade', nome:'Vencimento', ic:'calendario', resumo:'Produtos com menos de 90 dias para vencer', perguntas:[
+    {t:'Tem produto com menos de 90 dias para vencer?', tipo:'opcoes', op:['Não','Sim'],
+     por:'Produto perto de vencer precisa sair primeiro. Com menos de 90 dias, o prazo é crítico.',
+     uso:'A loja e o vendedor organizam uma ação para o produto sair antes de vencer.',
+     dica:'Vencimento mais próximo <b>na frente</b>, mais distante atrás (FIFO).'},
+    {t:'Quais produtos e a validade mais próxima', tipo:'texto', ph:'Ex.: duas caixas de um antipulgas, vencem em março',
+     por:'Com o produto e a data, a ação fica certa.', uso:'O supervisor acompanha os casos de prazo crítico.'},
     {t:'Encontrou produto vencido?', tipo:'opcoes', op:['Não','Sim, retirei e avisei a loja'],
      por:'Produto vencido não pode ficar à venda.', uso:'O supervisor acompanha os casos e a troca com a loja.'}
   ]},
-  {id:'materiais', nome:'Materiais de PDV', ic:'wobbler', resumo:'O que tem, o que instalou, o que repor', perguntas:[
-    {t:'Materiais que já estavam na loja', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cartaz','Adesivo de chão','Nenhum'],
-     por:'Material de PDV só funciona se estiver no lugar e inteiro.',
-     uso:'O time de trade sabe o que já tem em cada loja e o que precisa repor.'},
-    {t:'Materiais instalados hoje', tipo:'multi', op:['Wobbler','Faixa de gôndola','Display de balcão','Cartaz','Adesivo de chão'],
-     por:'Registra o material novo que você levou e onde ele ficou.',
-     uso:'Ajuda a medir o uso dos materiais e a planejar a próxima produção.'},
-    {t:'Foto do material instalado', tipo:'foto', rot:'Tirar foto do material',
-     por:'A foto mostra se o material ficou no lugar combinado.', uso:'O time de trade confere a execução e escolhe exemplos para treinar a equipe.'}
+  {id:'treinamento', nome:'Treinamento', ic:'lampada', resumo:'Com quem da loja e sobre qual produto', perguntas:[
+    {t:'Fez treinamento com a equipe da loja hoje?', tipo:'opcoes', op:['Não','Sim, estava agendado'],
+     por:'Treinamento só acontece quando está agendado com a loja. Esta pergunta registra quando ele aconteceu.',
+     uso:'O time de trade sabe quais lojas já foram treinadas e em qual produto.'},
+    {t:'Com quem e sobre qual produto', tipo:'texto', ph:'Ex.: dois balconistas, produto foco do mês',
+     por:'O produto e a função de quem participou mostram o alcance do treinamento.', uso:'Ajuda a planejar o próximo treinamento na loja.'}
   ]},
-  {id:'preco', nome:'Preço', ic:'etiqueta', resumo:'Só quando a loja precifica', perguntas:[
-    {t:'A loja coloca preço na gôndola?', tipo:'opcoes', op:['Sim','Não'],
-     por:'Muitas lojas não precificam. Esta pergunta evita cobrar o que não se aplica.',
-     uso:'Só nas lojas que precificam o app pede os produtos sem preço.'},
-    {t:'Produtos sem preço ou com etiqueta errada', tipo:'texto', ph:'Ex.: duas caixas sem etiqueta na prateleira de baixo',
-     por:'Produto sem preço faz o tutor perguntar ou desistir.', uso:'A loja corrige as etiquetas na hora ou na próxima visita.'}
+  {id:'abordagem', nome:'Abordagem', ic:'pessoas', resumo:'Quantos tutores, o interesse e se virou venda', perguntas:[
+    {t:'Quantos tutores você abordou?', tipo:'numero',
+     por:'O número de conversas mostra o tamanho do trabalho do dia.', uso:'A Ourofino compara lojas e dias com mais movimento.'},
+    {t:'Nível de interesse dos tutores', tipo:'opcoes', op:['Baixo','Médio','Alto'],
+     por:'Mostra se a conversa chegou em quem tinha interesse.', uso:'Ajuda a escolher as melhores lojas e dias para a abordagem.'},
+    {t:'A abordagem gerou venda?', tipo:'opcoes', op:['Não','Sim'],
+     por:'A venda é o resultado que a abordagem busca.', uso:'O time de trade mede o retorno dos dias de abordagem.'}
   ]},
-  {id:'concorrencia', nome:'Outras marcas', ic:'olho', resumo:'Ações ativas na loja', perguntas:[
-    {t:'Tem ação de outra marca na loja?', tipo:'opcoes', op:['Não','Sim'],
-     por:'Saber o que acontece na loja ajuda a planejar as próximas ações.',
-     uso:'O time de trade entende o movimento da categoria em cada região.'},
-    {t:'Onde está e que tipo de ação é', tipo:'texto', ph:'Ex.: ilha na entrada; promotor de outra marca no sábado',
+  {id:'pontoextra', nome:'Ponto extra e ações', ic:'olho', resumo:'Da Ourofino e da concorrência', perguntas:[
+    {t:'Ponto extra da Ourofino na loja', tipo:'multi', op:['Ponta de gôndola','Ilha','Balcão','Checkout','Cross','Nenhum'],
+     por:'Ponto extra é o espaço fora da gôndola. Cada um aumenta a chance de o tutor ver o produto.',
+     uso:'O time de trade sabe onde a Ourofino tem espaço extra e onde vale conquistar.'},
+    {t:'Ação ou ponto extra de outra marca', tipo:'texto', ph:'Ex.: ilha na entrada; promotor de outra marca no sábado',
      por:'O lugar e o tipo de ação dizem mais do que só o nome da marca.', uso:'Entra no resumo da região que o supervisor recebe.',
      dica:'Registre o que viu. <b>Sem fotos de pessoas.</b>'}
   ]},
-  {id:'abordagem', nome:'Abordagem', ic:'pessoas', resumo:'Só no dia de abordagem', so:'abordagem', perguntas:[
-    {t:'Quantos tutores você abordou?', tipo:'numero',
-     por:'O número de conversas mostra o tamanho do trabalho do dia.', uso:'A Ourofino compara lojas e horários com mais movimento.'},
-    {t:'Dúvidas mais comuns dos tutores', tipo:'texto', ph:'Ex.: a diferença entre dois produtos da mesma linha',
-     por:'Com as dúvidas dos tutores, a Ourofino prepara treinamento para a equipe da loja.', uso:'O time de trade usa as dúvidas para preparar as próximas Pílulas de Trade.'}
+  {id:'eventos', nome:'Eventos', ic:'cartaz', resumo:'Ações e eventos na loja', perguntas:[
+    {t:'Tem evento ou ação na loja?', tipo:'opcoes', op:['Não','Sim, da Ourofino','Sim, de outra marca','Sim, da própria loja'],
+     por:'Evento muda o movimento da loja e pode ser uma chance para a Ourofino.',
+     uso:'O time de trade planeja ações junto com os eventos das lojas.'}
   ]},
-  {id:'depois', nome:'Fotos depois', ic:'camera', resumo:'Como a gôndola ficou', perguntas:[
-    {t:'Gôndola inteira, depois do trabalho', tipo:'foto', rot:'Tirar foto depois',
-     por:'É a prova do trabalho feito. Junto com a de antes, mostra a diferença.',
+  {id:'saida', nome:'Check-out', ic:'checklist', resumo:'Revisão do setor e o que fica para a próxima', perguntas:[
+    {t:'Foto do setor depois da revisão', tipo:'foto', rot:'Tirar foto do setor',
+     por:'É a prova do trabalho feito. Junto com a foto do check-in, mostra a diferença.',
      uso:'O supervisor compara as duas fotos. As melhores viram exemplo no treinamento.',
-     dica:'Mesmo lugar, mesma altura e mesmo ângulo da foto de antes.'}
-  ]},
-  {id:'saida', nome:'Combinado e saída', ic:'checklist', resumo:'O que fica para a próxima', perguntas:[
+     dica:'Mesmo lugar, mesma altura e mesmo ângulo da foto do check-in.'},
     {t:'O que ficou combinado com a loja', tipo:'texto', ph:'Ex.: gerente libera a ponta de gôndola na próxima visita',
      por:'O combinado de hoje é o objetivo da próxima visita.', uso:'Você, ou quem visitar a loja depois, abre o relatório e já sabe o que fazer.'},
     {t:'Precisa avisar o supervisor?', tipo:'multi', op:['Falta repetida sem estoque','Produto vencido','Loja não deixou trabalhar','Outro assunto','Não precisa'],
      por:'Algumas coisas não dependem de você. O supervisor resolve com a loja, o vendedor ou o distribuidor.',
      uso:'O supervisor recebe o alerta e decide o próximo passo.'},
-    {t:'Registrar a saída', tipo:'gps', rot:'Registrar saída',
+    {t:'Fazer o check-out', tipo:'gps', rot:'Fazer check-out',
      por:'Fecha a visita: a loja sabe que você terminou e o relatório fica completo.', uso:'O supervisor acompanha a rota do dia e ajusta o roteiro das próximas semanas.'}
   ]}
 ];
-const PRODUTOS = ['NEOPet','Top Dog','Banni','Leevre','WellPet','Plenipil'];
+const PRODUTOS = ['NEOPet','Top Dog','Banni','Leevre','WellPet','Plenipil','Herbalvet T.A.','EnziClim','Linha Bris','Biocanis Pro'];   // lista de exemplo, não é a lista oficial do top 10
 
 const ICS = {
   pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
@@ -283,6 +288,9 @@ const ICS = {
   pessoas:'<circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2"/><circle cx="16.8" cy="9.3" r="2.5"/><path d="M15.6 14.4c2.4-.4 4.3 1.2 4.9 4.6"/>',
   checklist:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4.5h6v3H9zM8.5 12l1.8 1.8 3.2-3.6M8.5 17h7"/>',
   loja:'<path d="M4 9.5L5.5 4h13L20 9.5M5 9.5V20h14V9.5M4 9.5c0 1.6 1.2 2.6 2.7 2.6S9.3 11 9.3 9.5c0 1.6 1.2 2.6 2.7 2.6s2.7-1 2.7-2.6c0 1.6 1.2 2.6 2.7 2.6S20 11 20 9.5"/><path d="M10 20v-4.5h4V20"/>',
+  estrela:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',
+  lampada:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1v.1h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/>',
+  cartaz:'<rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M8 8h8M8 11.5h8M8 15h5"/>',
   ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',
   baixar:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'
 };
@@ -311,7 +319,7 @@ function inicio() {
   tela = 'inicio'; $('volta').classList.add('oculto'); $('tt').textContent = 'Relatório da visita'; $('st').textContent = 'App de exemplo · Ourofino';
   $('corpo').innerHTML = `<div class="ini"><img src="../assets/marca/logo-positivo.svg" alt="Ourofino">
     <h2>Treine o relatório da visita</h2>
-    <p>Uma loja de exemplo, as mesmas áreas do aplicativo de visitas e, em cada pergunta, o porquê dela.</p>
+    <p>Uma loja de exemplo, os mesmos questionários do aplicativo de visitas e, em cada pergunta, o porquê dela.</p>
     <div class="loja"><span class="av">${svg('loja')}</span><div><b>Pet Shop Exemplo</b><small>Visita de treino · hoje</small></div></div>
     <p class="mob-intro" style="font-size:13px;color:#5B677A">Em cada pergunta, toque em <b>Por que isso importa?</b> para ver o motivo.</p>
     <a class="bt sec" style="width:100%;justify-content:center;border-radius:14px" href="../downloads/modelo-relatorio-visita.pdf" download>${svg('baixar','#072047',2.2)}Baixar para preencher à mão</a>

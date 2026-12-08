@@ -155,7 +155,7 @@ def capa_guia():
             f'<p>Da preparação da visita ao PDV ideal.</p>'
             f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Versão 12 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
+            f'<span class="cg-ver">Versão 13 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -212,12 +212,19 @@ def L_trilha(x):
         xx, row = pos[i]
         passos += (f'<li class="tb-casa r{row} c-{cores[i]}" style="left:{xx}px;--i:{i}"><span class="tb-bola">{ic(I[i] if i < len(I) else "", "tb-ic")}<span class="tb-n">{i + 1}</span></span>'
                    f'<b>{inl(t)}</b><p>{inl(d)}</p></li>')
-    caminho = "M96 330 H1300 A155 155 0 0 1 1300 640 H96"
+    # script oficial de 7 passos (08/12): a oitava casa vira o quadro das oportunidades extras e o caminho termina no check-out
+    extras = [[q.strip() for q in e.split("|")] for e in x["mk"].get("extra", [])]
+    fim = pos[len(it) - 1][0] + 48 if extras else 96
+    caminho = f"M96 330 H1300 A155 155 0 0 1 1300 640 H{fim}"
     svg = (f'<svg class="tb-svg z" viewBox="0 0 1600 900" aria-hidden="true">'
            f'<path class="tb-rua" d="{caminho}" fill="none" stroke="#E2F4F8" stroke-width="64" stroke-linecap="round"/>'
            f'<path class="tb-tra" d="{caminho}" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="18 22" stroke-linecap="round"/></svg>')
-    inicio = f'<span class="tb-ini z"><i></i>entrada<br>da loja</span><span class="tb-fim z"><i></i>até a<br>próxima visita</span>'
-    inner = f'{svg}{inicio}<div class="tr-cab z">{kick("na loja")}{h2(x["titulo"])}</div><ol class="tb-l z">{passos}</ol>'
+    inicio = '<span class="tb-ini z"><i></i>entrada<br>da loja</span>' + ("" if extras else '<span class="tb-fim z"><i></i>até a<br>próxima visita</span>')
+    quadro = ""
+    if extras:
+        lis = "".join(f'<li>{ic(e[0], "tb-xic")}<div><b>{inl(e[1])}</b><p>{inl(e[2]) if len(e) > 2 else ""}</p></div></li>' for e in extras)
+        quadro = f'<aside class="tb-extra z"><p class="tb-xt">Oportunidades extras</p><ul>{lis}</ul></aside>'
+    inner = f'{svg}{inicio}<div class="tr-cab z">{kick("na loja")}{h2(x["titulo"])}</div><ol class="tb-l z">{passos}</ol>{quadro}'
     return pagina(x, "L-trilha L-tabuleiro", inner, "papel")
 
 def balcao_vidro_svg():
@@ -1033,11 +1040,18 @@ def L_objetivo(x):
 def L_dois_dias(x):
     """os dois tipos de visita: gestão de loja e abordagem"""
     mk = x["mk"]; it = itens(x["corpo"]); I = ics(mk)
-    vis = [f'<span class="dd2-lojas">{icone("loja")}{icone("loja")}{icone("loja")}</span>',
+    # roteiro oficial PRO Trade (08/12): duas lojas ou mais nos dias de gestão; uma loja no dia de abordagem
+    vis = [f'<span class="dd2-lojas">{icone("loja")}{icone("loja")}<em>+</em></span>',
            f'<span class="dd2-lojas">{icone("loja")}<em>+</em>{icone("pessoas")}</span>']
     pts = [mk.get("ponto1", []), mk.get("ponto2", [])]
+    SEM = [("dom", "D"), ("seg", "S"), ("ter", "T"), ("qua", "Q"), ("qui", "Q"), ("sex", "S"), ("sab", "S")]
+    def semana(i):
+        on = ((mk.get(f"dias{i + 1}") or [""])[0]).split()
+        if not on: return ""
+        dias = "".join(f'<i class="{"on" if k in on else ""}" title="{k}">{l}</i>' for k, l in SEM)
+        return f'<span class="dd2-sem" aria-label="dias: {esc(", ".join(on))}">{dias}</span>'
     cards = "".join(f'<div class="dd2-c c{i}"><div class="dd2-topo">{ic(I[i] if i < len(I) else "", "dd2-ic")}<span class="dd2-tag">tipo {i + 1}</span>{vis[i] if i < 2 else ""}</div>'
-                    f'<h3>{inl(t)}</h3><p>{inl(d)}</p><ul class="dd2-pts">{"".join(f"<li>{inl(q)}</li>" for q in (pts[i] if i < 2 else []))}</ul></div>'
+                    f'{semana(i)}<h3>{inl(t)}</h3><p>{inl(d)}</p><ul class="dd2-pts">{"".join(f"<li>{inl(q)}</li>" for q in (pts[i] if i < 2 else []))}</ul></div>'
                     for i, (t, d) in enumerate(it[:2]))
     inner = f'<div class="dd2-cab z">{h2(x["titulo"])}</div><div class="dd2-g z">{cards}</div>{post_it(mk, cls="post dd2-post z")}'
     return pagina(x, "L-dois-dias", inner)
@@ -1060,6 +1074,30 @@ def L_relatorio(x):
              f'<div class="rl-tel z"><div class="rl-tela"><div class="rl-tt"><b>Relatório da visita</b><span>o que registrar em cada loja</span></div>'
              f'<ol class="rl-l">{linhas}</ol></div></div>')
     return pagina(x, "L-relatorio", inner, sem_rh=True)
+
+def L_dia_inteiro(x):
+    """dia de abordagem (script oficial PRO Trade, 08/12): uma loja o dia todo; a linha do dia em sete passos,
+    com a conversa com o tutor e o apoio à equipe como o centro do dia; à esquerda, as oportunidades extras e a Pílula"""
+    mk = x["mk"]; it = itens(x["corpo"]); I = ics(mk)
+    centro = (4, 5)   # passos 5 e 6: abordagem e apoio à equipe
+    def passo(i, t, d, cls="di-p"):
+        return (f'<li class="{cls}" style="--i:{i}"><span class="di-b">{ic(I[i] if i < len(I) else "", "di-ic")}<span class="di-n">{i + 1}</span></span>'
+                f'<div><b>{inl(t)}</b><p>{inl(d)}</p></div></li>')
+    lis = ""
+    for i, (t, d) in enumerate(it):
+        if i == centro[0]:
+            grupo = "".join(passo(k, *it[k], cls="di-p di-c") for k in centro if k < len(it))
+            lis += f'<li class="di-grupo" style="--i:{i}"><span class="di-tag">o centro do dia</span><ol>{grupo}</ol></li>'
+        elif i in centro: continue
+        else: lis += passo(i, t, d)
+    extras = [[q.strip() for q in e.split("|")] for e in mk.get("extra", [])]
+    xl = "".join(f'<li>{ic(e[0], "di-xic")}<div><b>{inl(e[1])}</b><p>{inl(e[2]) if len(e) > 2 else ""}</p></div></li>' for e in extras)
+    sol = ('<svg class="di-sol" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 56 A54 54 0 0 1 114 56" fill="none" stroke="currentColor" '
+           'stroke-width="2.5" stroke-dasharray="5 7"/><circle cx="60" cy="8" r="7"/><path d="M2 58 H118" stroke="currentColor" stroke-width="2.5"/></svg>')
+    inner = (f'<div class="di-q z">{h2(x["titulo"])}<p class="di-lead">{inl(mk["lead"][0]) if mk.get("lead") else ""}</p>'
+             f'<div class="di-extra"><p class="di-xt">Oportunidades extras</p><ul>{xl}</ul></div>{nota_sf(mk, "sf-nota di-sf")}</div>'
+             f'<div class="di-linha z"><p class="di-k">{sol}<span>uma loja, o dia todo</span></p><ol class="di-l">{lis}</ol></div>')
+    return pagina(x, "L-dia-inteiro", inner)
 
 # ------------------------------------------------------------------ v11 · rodada de ajustes da etapa 1 (04/12, tarde)
 PATA = ('<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15.6" rx="5.3" ry="4.5"/>'
