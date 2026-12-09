@@ -45,7 +45,7 @@ ETAPAS = [
          versoes=[("v1", "2026-12-11", "apresentacao/etapa-2/")],
          # 09/12: fotos de loja montadas com as peças reais que a Ourofino mandou em 08/12; zona mágica do PDV Master
          conferir=["Se o básico da gôndola (os 4 itens, FIFO, frente, blocagem e a zona mágica) é o que vocês pedem na loja.",
-                   "Se as fotos mostram os materiais de PDV de hoje no lugar certo e com o nome que o time usa.",
+                   "Se o nome e a explicação de cada material de PDV batem com o que o time usa. As fotos estão em desenvolvimento.",
                    "Se o pet shop com clínica está bem retratado: onde entra material e onde não entra."],
          precisa=[("2026-12-16", "Como o time usa as molduras de Top Dog e Linha Bris"),
                   ("2026-12-16", "Fotos do stopper, do clip strip e das peças das próximas campanhas")]),

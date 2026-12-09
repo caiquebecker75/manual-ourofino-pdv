@@ -155,7 +155,7 @@ def capa_guia():
             f'<p>Da preparação da visita ao PDV ideal.</p>'
             f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Versão 16 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
+            f'<span class="cg-ver">Versão 17 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -371,7 +371,11 @@ def L_filme(x):
     for i, l in enumerate(linhas):
         esq, _, d = l.partition("|"); pp = esq.split(); fid = pp[0]; pos = " ".join(pp[1:]) or "50% 50%"
         mm = re.match(r"\s*\*\*(.+?)\*\*\s*·\s*(.*)", d)
-        its += f'<div class="fm-q"><span class="fm-n">{i + ini}</span>{ft(fid, "ft", pos, mm.group(1))}</div>'
+        if "desenvolvimento" in mk:  # @desenvolvimento: foto ainda em produção, quadro no lugar da arte
+            its += (f'<div class="fm-q fm-dev"><span class="fm-n">{i + ini}</span><div class="fm-ph">'
+                    f'<span class="fm-ph-k">em desenvolvimento</span><b>{inl(mm.group(1))}</b><small>foto da peça na loja</small></div></div>')
+        else:
+            its += f'<div class="fm-q"><span class="fm-n">{i + ini}</span>{ft(fid, "ft", pos, mm.group(1))}</div>'
         caps += f'<li><b>{inl(mm.group(1))}</b><p>{inl(mm.group(2))}</p></li>'
     lead = f'<p class="lead fm-lead">{inl(mk["lead"][0])}</p>' if mk.get("lead") else ""
     col = f' style="grid-template-columns:repeat({n},1fr)"' if n != 5 else ""

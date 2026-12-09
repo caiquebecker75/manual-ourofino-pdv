@@ -27,6 +27,15 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-09 | v14 | `2026-12-09_v14/` | `v14` | Etapa 1 com o vocabulário do treinamento PRO Trade de junho: definição de trade da Ourofino, sell-in, sell-out e sell-out efetivo, lojas foco do trade, o nome PRO Trade nos scripts e ajustes finos da visita. |
 | 2026-12-09 | v15 | `2026-12-09_v15/` | `v15` | O guia e as apresentações só abrem deitados: no celular em pé aparece o aviso para virar o celular. A leitura na vertical saiu. |
 | 2026-12-09 | v16 | `2026-12-09_v16/` | `v16` | Etapa 2 com os materiais de PDV reais da Ourofino: nove fotos de loja montadas com as peças enviadas em 08/12, zona mágica de 1,30 m a 1,70 m do PDV Master, pet shop com clínica e sem a página do wobbler na porta do consultório. |
+| 2026-12-09 | v17 | `2026-12-09_v17/` | `v17` | As fotomontagens dos materiais de PDV saíram: as três galerias do cap. 4 mostram um quadro "em desenvolvimento" no lugar de cada foto, com o nome e a explicação da peça. |
+
+## v17 · o que mudou em relação à v16 (fotos de MPDV em desenvolvimento)
+
+Pedido da 75 LAB em 09/12: as fotomontagens da v16 não ficaram boas. Por enquanto a apresentação fica sem arte, com o aviso de que está em desenvolvimento.
+
+- Cap. 4: as nove fotos das três galerias viraram um quadro "em desenvolvimento" com o nome da peça (`@desenvolvimento` no L_filme). Nome, número e explicação de cada material continuam.
+- A nota de revisão do cap. 4 e o "o que conferir" da etapa 2 pedem só o nome e a explicação de cada peça.
+- As fotomontagens ficam guardadas na v16 (`versoes/2026-12-09_v16/`) e as ferramentas (`tools/v6/mpdv_cenas.py`, `tools/v6/mpdv_monta.py`) continuam no repositório.
 
 ## v16 · o que mudou em relação à v15 (etapa 2 com os materiais reais)
 

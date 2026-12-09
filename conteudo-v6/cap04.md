@@ -10,6 +10,7 @@ tempo: 5 min
 
 === galeria | Na prateleira, junto do produto
 @layout filme
+@desenvolvimento
 @inicio 1
 @lead Todo material chama a atenção, cada um de um jeito. Longe do produto, nenhum funciona.
 v6-mpdv-wobbler 80% 50% | **Wobbler** · Placa presa na borda da prateleira, que balança e puxa o olhar. Vai na ponta do bloco, sem tampar caixa nem preço.
@@ -18,6 +19,7 @@ v6-mpdv-gargaleira 45% 50% | **Gargaleira** · Peça pendurada no gargalo do fra
 
 === galeria | Na ponta, na parede e no chão
 @layout filme
+@desenvolvimento
 @inicio 4
 @lead Material guardado estraga. Chegou na loja, vai para o lugar dele.
 v6-mpdv-cubo 62% 50% | **Cubo** · Caixa impressa que dá volume ao ponto. Vai na ponta de gôndola ou num ponto extra, quando tem pouco produto.
@@ -26,6 +28,7 @@ v6-mpdv-totem 50% 50% | **Totem** · Peça de chão com cerca de 1,60 m. Vai na 
 
 === galeria | No balcão, onde o tutor para
 @layout filme
+@desenvolvimento
 @inicio 7
 @lead No balcão o tutor pergunta, decide e paga. É a hora da abordagem.
 v6-mpdv-display-balcao 50% 50% | **Display de balcão** · Expositor pequeno com o produto à mão, no balcão ou na prateleira. Só funciona abastecido.
@@ -33,7 +36,7 @@ v6-mpdv-display-campanha 50% 50% | **Display de campanha** · Peça da campanha 
 v6-mpdv-folheto 50% 50% | **Folheto** · Para o tutor levar para casa, com mais informação do produto. Entregue na abordagem ou deixe no balcão.
 
 === validar
-As fotos desta etapa usam as peças que a Ourofino mandou em 08/12 (wobbler WellPet, faixa EnziClim, gargaleira e cubo Herbalvet T.A., cartaz Top Dog, display roxo, display "O melhor ataque é a defesa", folheto e totem WellPet). Confirmar os nomes que o time usa para cada peça. Stopper, clip strip, orelha de monitor, tag de preço, adesivo, móbile e triedro entram no guia quando houver foto da peça. As molduras de Top Dog e Linha Bris ficaram de fora até a gente entender como o time usa.
+As fotos das nove peças estão em desenvolvimento, com os materiais que a Ourofino mandou em 08/12 (wobbler WellPet, faixa EnziClim, gargaleira e cubo Herbalvet T.A., cartaz Top Dog, display roxo, display "O melhor ataque é a defesa", folheto e totem WellPet). Por enquanto, confirmar o nome e a explicação de cada peça. Stopper, clip strip, orelha de monitor, tag de preço, adesivo, móbile e triedro entram no guia quando houver foto da peça. As molduras de Top Dog e Linha Bris ficaram de fora até a gente entender como o time usa.
 
 === figura | No pet shop com clínica: o caminho do tutor
 @layout planta_clinica
