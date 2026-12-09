@@ -25,6 +25,17 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-04 | v12 | `2026-12-04_v12/` | `v12` | Terceira rodada da etapa 1 v2: pré-capa com os animais só no rodapé, capa de volta como na v10, faixa de animais da p. 3 até embaixo, gato no lugar do selo da Pílula na p. 4 e produto Ourofino real nas fotos do caminho do produto. |
 | 2026-12-08 | v13 | `2026-12-08_v13/` | `v13` | Etapa 1 com os materiais oficiais enviados pela Ourofino em 08/12: scripts PRO Trade dos dois tipos de dia, página nova do dia de abordagem, chegada alinhada ao treinamento, relatório com os oito questionários do aplicativo e os materiais de PDV reais no kit. |
 | 2026-12-09 | v14 | `2026-12-09_v14/` | `v14` | Etapa 1 com o vocabulário do treinamento PRO Trade de junho: definição de trade da Ourofino, sell-in, sell-out e sell-out efetivo, lojas foco do trade, o nome PRO Trade nos scripts e ajustes finos da visita. |
+| 2026-12-09 | v15 | `2026-12-09_v15/` | `v15` | O guia e as apresentações só abrem deitados: no celular em pé aparece o aviso para virar o celular. A leitura na vertical saiu. |
+
+## v15 · o que mudou em relação à v14 (leitura só com o celular deitado)
+
+Pedido da 75 LAB em 09/12: não oferecer a leitura na vertical no celular.
+
+- `tools/deck/deck.js`: o motor abre sempre deitado (palco 1600x900 escalado). No celular em pé (toque e tela menor que 600 px), aparece um aviso em tela cheia: "Vire o celular", com o desenho do celular girando e a dica do bloqueio de rotação. Tablet em pé e janela estreita no computador mostram a página inteira reduzida.
+- A altura da barra de baixo é medida na hora; com o celular deitado (altura até 500 px) a barra fica com 48 px e as setas continuam visíveis.
+- As apresentações das etapas usam o mesmo motor e seguem a mesma regra.
+- "Como acessar o guia": "Deite o celular: o guia abre uma página por vez, como no computador."
+- As regras de CSS do modo `.retrato` continuam nos arquivos, mas o motor não liga mais esse modo.
 
 ## v14 · o que mudou em relação à v13 (etapa 1, análise dos materiais de 08/12)
 

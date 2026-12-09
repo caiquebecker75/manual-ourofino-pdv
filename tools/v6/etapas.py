@@ -277,9 +277,8 @@ def apresentacao(e, guia, n_tot):
     head = head.replace("<body>", '<body class="apresentacao">', 1)
     if 'class="apresentacao"' not in head: sys.exit("não achei <body> no index.html")
     js = open(os.path.join(R, "tools", "deck", "deck.js"), encoding="utf-8").read()
-    for a, b in [("pais = r >= 1.05 && innerWidth >= 760", "pais = true"),
-                 ("livreH = innerHeight - 64", "livreH = innerHeight"),
-                 ("if (p) p.textContent = i + 1;", 'if (p) p.textContent = s.getAttribute("data-pg") || "";'),
+    # desde a v14 o motor já abre sempre deitado e mede a barra de baixo (a apresentação não tem barra)
+    for a, b in [("if (p) p.textContent = i + 1;", 'if (p) p.textContent = s.getAttribute("data-pg") || "";'),
                  ('guarda("ourofino-v5-slide", String(i));', "")]:
         if a not in js: sys.exit(f"o motor mudou: não achei {a!r}")
         js = js.replace(a, b, 1)

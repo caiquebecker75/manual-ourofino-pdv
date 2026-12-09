@@ -58,6 +58,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 @media (max-width:760px){
   .nav{gap:4px;padding:0 8px}
-  .nav-logo,.nav-cap,.seta-bt{display:none!important}
+  .nav-logo,.nav-cap{display:none!important}
   .nav-cont{flex:1;text-align:center}
 }
+/* celular deitado: barra mais baixa para sobrar tela para a página */
+@media (max-height:500px){
+  .nav{height:48px}.prog{bottom:48px}.paisagem .rolo{bottom:48px}
+  .nav button{height:38px;min-width:38px;padding:0 10px}
+}
+
+/* v14: celular em pé mostra só o aviso para virar */
+.vire{display:none}
+.vire-cel .vire{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:32px;text-align:center;background:#072047;color:#fff}
+.vire-cel .rolo,.vire-cel .nav,.vire-cel .prog,.vire-cel .pr-ctl{visibility:hidden}
+.vire svg{width:128px;height:128px;margin-bottom:6px;overflow:visible}
+.vire-tel rect{fill:none;stroke:#fff;stroke-width:5}.vire-tel circle{fill:#10AD31}
+.vire-seta{fill:none;stroke:#10AD31;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.vire-tel{transform-box:view-box;transform-origin:60px 54px;animation:vireGira 2.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes vireGira{0%,22%{transform:rotate(0)}50%,82%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+.vire b{font:400 34px/1.1 var(--f-tit,Georgia,serif)}
+.vire p{margin:0;max-width:290px;font:400 17px/1.5 var(--f-txt,sans-serif);opacity:.92}
+.vire small{max-width:270px;font:400 13.5px/1.45 var(--f-txt,sans-serif);opacity:.68}
+@media (prefers-reduced-motion:reduce){.vire-tel{animation:none;transform:rotate(-90deg)}}

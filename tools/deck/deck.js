@@ -1,6 +1,6 @@
 /* Guia Ourofino · motor de slides
-   paisagem (computador/tablet deitado): palco 1600x900 escalado, um slide por vez
-   retrato (celular): slides em tela cheia, rolagem com encaixe vertical */
+   sempre paisagem: palco 1600x900 escalado, um slide por vez (computador, tablet e celular deitado)
+   v14: no celular em pé não existe mais a leitura na vertical; aparece só o aviso para virar o celular */
 (function () {
   var d = document, de = d.documentElement, b = d.body;
   function $$(s, r) { return Array.prototype.slice.call((r || d).querySelectorAll(s)); }
@@ -13,13 +13,21 @@
   var W = 1600, H = 900;
   slides.forEach(function (s, i) { var p = s.querySelector("[data-pagina]"); if (p) p.textContent = i + 1; });
 
+  /* celular (toque e tela pequena): em pé, mostra o aviso para virar */
+  var tel = !!(window.matchMedia && matchMedia("(pointer: coarse)").matches) && Math.min(screen.width, screen.height) < 600;
+  var vire = d.createElement("div"); vire.className = "vire"; vire.setAttribute("role", "alert");
+  vire.innerHTML = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="vire-tel"><rect x="38" y="14" width="44" height="80" rx="9"/><circle cx="60" cy="82" r="3.5"/></g>'
+    + '<path class="vire-seta" d="M24 92 A48 48 0 0 0 58 116"/><path class="vire-seta" d="M50 108 L58 116 L48 120"/></svg>'
+    + '<b>Vire o celular</b><p>O guia foi feito para ser lido com o celular deitado.</p>'
+    + '<small>Se a tela não girar, desligue o bloqueio de rotação do celular.</small>';
+  b.appendChild(vire);
+  function navH() { var n = d.querySelector(".nav"); return n && n.offsetHeight ? n.offsetHeight : 0; }
   function modo() {
-    var r = innerWidth / innerHeight, pais = r >= 1.05 && innerWidth >= 760;
+    var r = innerWidth / innerHeight, pais = true;
     de.classList.toggle("paisagem", pais); de.classList.toggle("retrato", !pais);
-    if (pais) {
-      var top = 0, livreH = innerHeight - 64, esc = Math.min(innerWidth / W, livreH / H);
-      de.style.setProperty("--esc", esc.toFixed(4));
-    }
+    de.classList.toggle("vire-cel", tel && r < 1);
+    var livreH = innerHeight - navH(), esc = Math.min(innerWidth / W, livreH / H);
+    de.style.setProperty("--esc", esc.toFixed(4));
     return pais;
   }
 
@@ -81,6 +89,7 @@
   }
   addEventListener("hashchange", doHash);
   addEventListener("resize", function () { var era = de.classList.contains("paisagem"); var e = modo(); if (era !== e) ir(atual); });
+  addEventListener("orientationchange", function () { setTimeout(modo, 250); });
   /* texto que não cabe no slide diminui até caber (só no palco) */
   function ajusta() {
     var pais = de.classList.contains("paisagem");

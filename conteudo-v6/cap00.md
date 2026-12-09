@@ -25,7 +25,7 @@ Texto provisório. A versão final desta página será escrita quando o guia est
 
 === cards | Como acessar o guia
 @layout legenda
-**No celular, na loja** · Deite o celular para ver uma página por vez ou role a tela na vertical. Use o Índice para pular direto ao assunto.
+**No celular, na loja** · Deite o celular: o guia abre uma página por vez, como no computador. Use o Índice para pular direto ao assunto.
 **No treinamento** · Passe do começo ao fim. Cada capítulo abre com uma capa e cabe numa conversa curta.
 **Em papel** · O botão PDF gera um arquivo com uma página por slide, para imprimir ou mandar pelo WhatsApp.
 **Pílula de Trade** · A faixa com o selo da Pílula de Trade traz uma dica rápida, no mesmo formato das pílulas que o time já recebe.
