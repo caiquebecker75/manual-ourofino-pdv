@@ -1872,3 +1872,12 @@
 @media screen{.retrato .L-dia-inteiro .di-q{display:contents}
 .retrato .L-dia-inteiro .di-q .h2{order:1}.retrato .L-dia-inteiro .di-lead{order:2}.retrato .L-dia-inteiro .di-linha{order:3}
 .retrato .L-dia-inteiro .di-extra{order:4;margin-bottom:18px}.retrato .L-dia-inteiro .di-sf{order:5}}
+
+/* v14 · caminho do produto com as três vendas do treinamento PRO Trade */
+.c-ef{stroke:var(--navy);color:var(--navy)}
+.cm-pil.c-ef{background:var(--navy);color:#fff;box-shadow:none}
+.cm-defs{grid-template-columns:1fr 1fr 1fr;gap:22px}
+.cm-defs p{font-size:17px;padding:14px 20px}
+.cm-defs p.c-ef{box-shadow:inset 6px 0 0 var(--navy)}
+.retrato .lv .cm-defs{grid-template-columns:1fr!important}
+.L-caminho .cm-cab{width:1000px}

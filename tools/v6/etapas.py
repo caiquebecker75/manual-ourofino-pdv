@@ -31,7 +31,8 @@ ETAPAS = [
          versoes=[("v1", "2026-12-04", "apresentacao/etapa-1/v1/"), ("v2", "2026-12-11", "apresentacao/etapa-1/")],
          conferir=["Se a pré-capa, a capa e o objetivo do guia estão no tom institucional da Ourofino.",
                    "Se a ordem nova faz sentido: primeiro o que é trade, depois a visita.",
-                   "Se o kit, os dois tipos de dia e o passo a passo batem com o que o time faz hoje.",
+                   "Se a definição de trade e as palavras sell-in, sell-out e sell-out efetivo estão como no treinamento PRO Trade.",
+                   "Se o kit, os dois tipos de dia e os scripts PRO Trade batem com o que o time faz hoje.",
                    "Se o relatório da visita cobre os blocos que vocês pedem."],
          # 08/12: chegaram os scripts PRO Trade, os questionários, as fotos dos materiais de PDV e os vídeos de treinamento
          precisa=[("2026-12-08", "Fotos da mochila e da camiseta do kit"),

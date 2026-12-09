@@ -24,6 +24,18 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-04 | v11 | `2026-12-04_v11/` | `v11` | Segunda rodada de ajustes da etapa 1: capa centrada com o logo em destaque, selo da Pílula de Trade recortado de novo, capas de capítulo mais limpas, dado brasileiro no slide 7, caminho do produto com a venda direta, kit em packshot, chegada só com balões, relatório com produtos Ourofino e o app de exemplo. Continua sendo a etapa 1 v2. |
 | 2026-12-04 | v12 | `2026-12-04_v12/` | `v12` | Terceira rodada da etapa 1 v2: pré-capa com os animais só no rodapé, capa de volta como na v10, faixa de animais da p. 3 até embaixo, gato no lugar do selo da Pílula na p. 4 e produto Ourofino real nas fotos do caminho do produto. |
 | 2026-12-08 | v13 | `2026-12-08_v13/` | `v13` | Etapa 1 com os materiais oficiais enviados pela Ourofino em 08/12: scripts PRO Trade dos dois tipos de dia, página nova do dia de abordagem, chegada alinhada ao treinamento, relatório com os oito questionários do aplicativo e os materiais de PDV reais no kit. |
+| 2026-12-09 | v14 | `2026-12-09_v14/` | `v14` | Etapa 1 com o vocabulário do treinamento PRO Trade de junho: definição de trade da Ourofino, sell-in, sell-out e sell-out efetivo, lojas foco do trade, o nome PRO Trade nos scripts e ajustes finos da visita. |
+
+## v14 · o que mudou em relação à v13 (etapa 1, análise dos materiais de 08/12)
+
+Fonte: os três vídeos do treinamento PRO Trade de junho e os scripts oficiais. Na reunião de 04/12, a Ourofino indicou esses vídeos como a fonte do que é trade para ela, dos canais e do sell-in e sell-out.
+
+- Capa do cap. 1: "Para a Ourofino, trade marketing é transformar a estratégia em ação de venda", a definição do treinamento.
+- Caminho do produto: canal direto e canal indireto; três vendas com os nomes do treinamento (sell-in da Ourofino para o distribuidor ou a loja, sell-out do distribuidor para a loja, sell-out efetivo da loja para o tutor); o promotor como elo entre a Ourofino e o tutor; uma linha sobre o PRO Trade.
+- Álbum do trade: os cards de sell-in e sell-out seguem o treinamento, o card de giro virou sell-out efetivo e o card de PDV diz as lojas foco do trade (pet shop, pet shop com clínica e agropecuária).
+- Visita: os dois passo a passo se chamam "o script PRO Trade"; o check-out pede a foto de como ficou; o produto foco não exclui os outros; a dúvida maior do balconista vira treinamento agendado para o dia de abordagem; a apresentação diz "agência ou distribuidora".
+- Relatório: o lembrete diz que a Ourofino decide campanhas e materiais com o que o promotor registra.
+- Apresentação da etapa 1: item novo para conferir a definição de trade e os nomes das vendas.
 
 ## v13 · o que mudou em relação à v12 (etapa 1, materiais oficiais de 08/12)
 

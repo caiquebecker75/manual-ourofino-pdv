@@ -9,3 +9,6 @@ assets/produtos/raw/
 assets/ia/cache/
 assets/ia/log.jsonl
 assets/ia/
+
+# documentos internos da 75 LAB (de/para de reunião etc.): não vão para o site público
+interno/

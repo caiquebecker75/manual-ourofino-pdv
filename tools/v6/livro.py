@@ -155,7 +155,7 @@ def capa_guia():
             f'<p>Da preparação da visita ao PDV ideal.</p>'
             f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Versão 13 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
+            f'<span class="cg-ver">Versão 14 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -1123,7 +1123,7 @@ def L_impulso(x):
     return pagina(x, "L-impulso", inner, "navy")
 
 def L_caminho(x):
-    """o caminho do produto em quatro fotos ligadas por linhas: a loja compra da Ourofino direto ou do distribuidor; o tutor compra da loja"""
+    """o caminho do produto em quatro fotos ligadas por linhas: sell-in (Ourofino vende), sell-out (distribuidor vende para a loja), sell-out efetivo (loja vende para o tutor)"""
     mk = x["mk"]
     nos = [("v6-cam-fabrica", "Ourofino", "fabrica e vende"), ("v6-cam-distribuidor", "Distribuidor", "compra, guarda e revende"),
            ("v6-cam-loja", "Loja", "expõe e vende"), ("v6-cam-casa", "Tutor", "leva para casa")]
@@ -1134,14 +1134,16 @@ def L_caminho(x):
         return f'<path class="cm-ln {cls}" d="M{x0 + R + 10} {Y} H{x1 - R - 16}"/><path class="cm-pt {cls}" d="M{x1 - R - 20} {Y - 9} L{x1 - R - 6} {Y} L{x1 - R - 20} {Y + 9}"/>'
     arco = f'M{xs[0]} {Y - R - 10} C{xs[0] + 60} {Y - 250}, {xs[2] - 60} {Y - 250}, {xs[2]} {Y - R - 14}'
     svg = (f'<svg class="cm-svg z" viewBox="0 0 1600 900" aria-hidden="true">'
-           f'{seta(xs[0], xs[1], "c-cinza")}{seta(xs[1], xs[2], "c-in")}{seta(xs[2], xs[3], "c-out")}'
+           f'{seta(xs[0], xs[1], "c-in")}{seta(xs[1], xs[2], "c-out")}{seta(xs[2], xs[3], "c-ef")}'
            f'<path class="cm-ln c-in cm-arco" d="{arco}"/><path class="cm-pt c-in" d="M{xs[2] - 14} {Y - R - 30} L{xs[2]} {Y - R - 12} L{xs[2] + 8} {Y - R - 34}"/></svg>')
-    pil = (f'<span class="cm-pil c-cinza z" style="left:{(xs[0] + xs[1]) // 2}px;top:{Y - 44}px">vende</span>'
-           f'<span class="cm-pil c-in z" style="left:{(xs[1] + xs[2]) // 2}px;top:{Y - 44}px">sell-in</span>'
-           f'<span class="cm-pil c-out z" style="left:{(xs[2] + xs[3]) // 2}px;top:{Y - 44}px">sell-out</span>'
-           f'<span class="cm-pil c-in cm-pil-arco z" style="left:{(xs[0] + xs[2]) // 2}px;top:{Y - 214}px">venda direta · sell-in</span>')
-    defs = (f'<div class="cm-defs z"><p class="c-in"><b>Sell-in</b> é a venda <em>para a loja</em>, feita pela Ourofino ou pelo distribuidor. O produto entra.</p>'
-            f'<p class="c-out"><b>Sell-out</b> é a venda <em>da loja para o tutor</em>. O produto sai.</p></div>')
+    # v14: os nomes das vendas seguem o treinamento PRO Trade (sell-in, sell-out e sell-out efetivo)
+    pil = (f'<span class="cm-pil c-in z" style="left:{(xs[0] + xs[1]) // 2}px;top:{Y - 44}px">sell-in</span>'
+           f'<span class="cm-pil c-out z" style="left:{(xs[1] + xs[2]) // 2}px;top:{Y - 44}px">sell-out</span>'
+           f'<span class="cm-pil c-ef z" style="left:{(xs[2] + xs[3]) // 2}px;top:{Y - 44}px">sell-out efetivo</span>'
+           f'<span class="cm-pil c-in cm-pil-arco z" style="left:{(xs[0] + xs[2]) // 2}px;top:{Y - 214}px">canal direto · sell-in</span>')
+    defs = (f'<div class="cm-defs z"><p class="c-in"><b>Sell-in</b> é a venda <em>da Ourofino</em> para o distribuidor ou direto para a loja.</p>'
+            f'<p class="c-out"><b>Sell-out</b> é a venda <em>do distribuidor para a loja</em>. O produto entra na loja.</p>'
+            f'<p class="c-ef"><b>Sell-out efetivo</b> é a venda <em>da loja para o tutor</em>: o giro. O produto sai.</p></div>')
     inner = (f'<div class="cm-cab z">{h2(x["titulo"])}<div class="cm-txt">{B.md(x["corpo"])}</div></div>'
              f'{post_it(mk, "na-pratica", "Na prática", "post cm-post z")}{svg}{pil}<ol class="cm-nos z">{bolas}</ol>{defs}')
     return pagina(x, "L-caminho", inner)

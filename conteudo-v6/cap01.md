@@ -3,7 +3,7 @@ cap: 1
 parte: O trabalho
 titulo: O que é trade marketing
 manuscrito: o que é trade
-abertura: Trade marketing é o trabalho que faz o produto ser encontrado e escolhido dentro da loja.
+abertura: Para a Ourofino, trade marketing é transformar a estratégia em ação de venda.
 publico: Todos
 tempo: 4 min
 ---
@@ -32,24 +32,24 @@ Dados brasileiros no lugar do estudo dos Estados Unidos. O 41% vem da pesquisa d
 
 === figura | O caminho do produto até a casa do tutor
 @layout caminho
-A Ourofino fabrica o produto. Ele chega à loja por dois caminhos: a Ourofino vende direto para a loja, ou vende para um distribuidor, que revende para a loja.
-A loja só compra de novo quando o produto sai da prateleira. O seu trabalho é ajudar o produto a sair.
+A Ourofino fabrica o produto. Ele chega à loja por dois caminhos: no canal direto, a Ourofino vende para a loja; no canal indireto, vende para um distribuidor, que revende para a loja.
+A loja só compra de novo quando o produto sai da prateleira. Você é o elo entre a Ourofino e o tutor: o seu trabalho é ajudar o produto a sair. O PRO Trade é o jeito Ourofino de fazer isso em cada visita.
 @na-pratica Dez caixas de Top Dog paradas na prateleira de baixo: a loja comprou, mas não vendeu. O seu trabalho é fazer esse produto aparecer.
 
 === cards | As palavras do trade que você vai ouvir
 @layout album
-**Sell-in** _do inglês, "vender para dentro"_ · A venda para a loja, feita pela Ourofino direto ou pelo distribuidor. É o produto entrando na loja.
-**Sell-out** _do inglês, "vender para fora"_ · A venda da loja para o tutor. É o produto saindo da prateleira.
-**Giro** _a velocidade da venda_ · Quanto tempo o produto leva para sair da prateleira. Giro alto: vende rápido e pede reposição.
+**Sell-in** _do inglês, "vender para dentro"_ · A venda da Ourofino para o distribuidor ou direto para a loja.
+**Sell-out** _do inglês, "vender para fora"_ · A venda do distribuidor para a loja. É o produto entrando na loja.
+**Sell-out efetivo** _o giro_ · A venda da loja para o tutor, o sell-through. Giro alto: vende rápido e pede reposição.
 **Mix** _a variedade_ · Os produtos Ourofino que a loja tem para vender. Anote o que tem, o que parou de comprar e o que nunca teve.
 **Ruptura** _a falta_ · O espaço vazio onde o produto deveria estar. O tutor não acha e leva outro.
-**PDV** _ponto de venda_ · Qualquer lugar onde o tutor compra: pet shop, agropecuária, clínica. Material de PDV é o que sinaliza o produto ali.
+**PDV** _ponto de venda_ · Onde o tutor compra. O trade trabalha pet shop, pet shop com clínica e agropecuária. Material de PDV é o que sinaliza o produto ali.
+@icone fabrica
 @icone caminhao
 @icone carrinho
-@icone grafico
 @icone caixa
 @icone alerta
 @icone loja
 
 === validar
-Confirmar os nomes das vendas. No material PRO Trade de 08/12, a Ourofino separa três: sell-in (da indústria para o distribuidor ou o cliente direto), sell-out (do distribuidor para a loja) e sell-out efetivo ou sell-through (da loja para o tutor). Estas páginas usam a forma mais comum no varejo: sell-in é a venda para a loja e sell-out é a venda da loja para o tutor. Se o time de campo usa a forma do PRO Trade, ajustamos esta página e o caminho do produto.
+Nomes das vendas alinhados ao treinamento PRO Trade de junho (vídeos enviados em 08/12): sell-in é a venda da Ourofino para o distribuidor ou o cliente direto, sell-out é a venda do distribuidor para a loja e sell-out efetivo, ou sell-through, é a venda da loja para o tutor, o giro. O card de PDV segue a segmentação do treinamento: o trade trabalha pet shop, pet shop com clínica e agropecuária; clínica e hospital ficam com o time de Demanda.
