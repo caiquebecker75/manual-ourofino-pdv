@@ -3,7 +3,7 @@ cap: 3
 parte: Na gôndola
 titulo: O básico da gôndola
 manuscrito: na gôndola
-abertura: O básico é a gôndola com produto, limpa, de frente e na validade. Vem antes de qualquer material.
+abertura: O básico é a gôndola com produto, limpa, de frente e na validade.
 publico: Promotor, vendedor do distribuidor e balconista
 tempo: 7 min
 ---
@@ -32,7 +32,7 @@ A maior parte das faltas nasce dentro da loja: pedido mal calculado ou caixa esq
 @icone folha
 @icone olho
 @icone calendario
-@dica Faça antes de qualquer material: o tutor vê a prateleira primeiro. Siga a ordem: se o tempo acabar, o principal já está feito.
+@dica Faça o básico antes de qualquer material: o tutor vê a prateleira primeiro.
 
 === figura | FIFO: a validade mais curta vai na frente
 @layout diagrama_lateral
@@ -45,19 +45,19 @@ Se a caixa nova fica na frente, a antiga vai para o fundo e vence lá. Produto v
 @layout diagrama_dado
 @numero 28% | mais vezes a marca foi notada com o dobro de frentes
 @fig D-BLOCAGEM
-**Frente** é cada caixa virada para o corredor, com o nome à vista. **Blocagem** é juntar as caixas da mesma linha de produto num bloco só, de cima para baixo, em vez de espalhar caixas pela gôndola.
+**Frente** é cada caixa virada para o corredor, com o nome à vista. **Blocagem** é juntar as caixas da mesma linha de produto num bloco só, em vez de espalhar caixas pela gôndola. Todas as apresentações entram no bloco, cada uma com a sua frente.
 Um bloco é mais fácil de achar do que cinco caixas soltas. Num teste que rastreou o olhar dos compradores, com o dobro de frentes a marca foi notada 28% mais vezes.
 @fonte Chandon, Hutchinson, Bradlow e Young, "Does In-Store Marketing Work?", Journal of Marketing, 2009.
 
-=== figura | As três alturas da gôndola
+=== figura | A zona mágica da gôndola
 @layout alturas
 @fig F-GONDOLA-ZONAS
-O olhar do tutor cai primeiro na faixa entre o peito e os olhos, de 1,20 m a 1,60 m do chão. É a zona quente: ali ficam o que mais sai e a campanha do momento.
-Acima dela, a prateleira ainda é vista. Abaixo de 0,80 m, o tutor precisa se abaixar para ver. Num teste com 348 compradores, a marca nas duas prateleiras de cima foi escolhida 12% mais vezes do que nas duas de baixo.
+A faixa de 1,30 m a 1,70 m do chão é a zona mágica, na linha dos olhos: é onde o olhar do tutor cai primeiro. Ali ficam o que mais sai e a campanha do momento.
+Fora dela, use o material de PDV para chamar o olhar. Num teste com 348 compradores, a marca nas duas prateleiras de cima foi escolhida 12% mais vezes do que nas duas de baixo.
 @fonte Chandon, Hutchinson, Bradlow e Young, "Does In-Store Marketing Work?", Journal of Marketing, 2009.
 
 === validar
-As alturas (1,20 m a 1,60 m e 0,80 m) são referência de mercado para gôndola de varejo. Confirmar se a Ourofino usa outra medida no material oficial.
+A zona mágica de 1,30 m a 1,70 m é a medida do treinamento PRO Trade (PDV Master). As faixas de 0,80 m são referência de mercado.
 
 === figura | A mesma gôndola antes e depois da visita
 @layout comparador_cheio

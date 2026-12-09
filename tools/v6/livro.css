@@ -1881,3 +1881,10 @@
 .cm-defs p.c-ef{box-shadow:inset 6px 0 0 var(--navy)}
 .retrato .lv .cm-defs{grid-template-columns:1fr!important}
 .L-caminho .cm-cab{width:1000px}
+
+/* v16 · galerias de MPDV com as peças reais: linha ao lado do título e tira com 4 ou 5 fotos */
+.fm-cab2{display:grid;grid-template-columns:auto 1fr;column-gap:64px;align-items:end;width:1408px}
+.fm-lead{margin:0 0 6px;font-size:20px;max-width:44ch}
+.retrato .fm-cab2{display:block}
+/* v16 · número da foto num selo navy: em foto clara o número branco sumia */
+.fm-n{left:0;top:0;padding:9px 14px 7px;background:var(--navy);border-radius:0 0 14px 0;text-shadow:none;font-size:24px}

@@ -155,7 +155,7 @@ def capa_guia():
             f'<p>Da preparação da visita ao PDV ideal.</p>'
             f'<div class="cg-bts"><a class="bt" href="#cap00">Começar {icone("seta")}</a><a class="bt claro" href="#sumario">Sumário</a>'
             f'<button type="button" class="bt claro" data-pdf>Baixar PDF</button></div>'
-            f'<span class="cg-ver">Versão 15 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
+            f'<span class="cg-ver">Versão 16 · dezembro de 2026 · em validação com a Ourofino</span></div></section>')
 
 def prefacio(m):
     """capa da abertura: o nome da Serafina gigante, ela na frente das letras"""
@@ -338,12 +338,13 @@ def L_diagrama_dado(x):
 
 def L_alturas(x):
     mk = x["mk"]; fid = mk["fig"][0].split()[0]
-    faixas = [("alta", "acima de 1,60 m", "vista, mas pede esforço", 140, 250), ("quente", "1,20 m a 1,60 m", "onde o olhar cai primeiro", 250, 430),
-              ("media", "0,80 m a 1,20 m", "ao alcance da mão", 430, 590), ("baixa", "abaixo de 0,80 m", "o tutor precisa se abaixar", 590, 800)]
+    # zona mágica de 1,30 m a 1,70 m: medida do treinamento PRO Trade (PDV Master, junho de 2026)
+    faixas = [("alta", "acima de 1,70 m", "vista, mas pede esforço", 140, 230), ("quente", "1,30 m a 1,70 m", "zona mágica, na linha dos olhos", 230, 410),
+              ("media", "0,80 m a 1,30 m", "ao alcance da mão", 410, 590), ("baixa", "abaixo de 0,80 m", "o tutor precisa se abaixar", 590, 800)]
     fx = "".join(f'<div class="al-fx {c}" style="top:{a}px;height:{b - a}px"><b>{t}</b><small>{s}</small></div>' for c, t, s, a, b in faixas)
     inner = (f'<div class="al-q z">{kick("as três alturas")}{h2(x["titulo"])}{txt(x["corpo"])}{fonte(mk)}</div>'
              f'<div class="al-regua z" aria-hidden="true">{fx}<span class="al-chao">chão</span></div>'
-             f'<figure class="al-f z zf">{ft(fid, "ft", "50% 50%", "Gôndola com as três alturas")}</figure>')
+             f'<figure class="al-f z zf">{ft(fid, "ft", "50% 50%", "Gôndola com a zona mágica")}</figure>')
     return pagina(x, "L-alturas", inner)
 
 def L_comparador_cheio(x):
@@ -364,14 +365,18 @@ def L_catalogo(x):
     return pagina(x, "L-catalogo", inner)
 
 def L_filme(x):
-    its = ""; caps = ""
-    for i, l in enumerate([l for l in x["corpo"] if "|" in l]):
+    """tira de fotos com legenda embaixo; @inicio N numera a partir de N, @lead põe uma linha ao lado do título"""
+    mk = x["mk"]; ini = int(mk["inicio"][0]) if mk.get("inicio") else 7
+    linhas = [l for l in x["corpo"] if "|" in l]; n = len(linhas); its = ""; caps = ""
+    for i, l in enumerate(linhas):
         esq, _, d = l.partition("|"); pp = esq.split(); fid = pp[0]; pos = " ".join(pp[1:]) or "50% 50%"
         mm = re.match(r"\s*\*\*(.+?)\*\*\s*·\s*(.*)", d)
-        its += f'<div class="fm-q"><span class="fm-n">{i + 7}</span>{ft(fid, "ft", pos, mm.group(1))}</div>'
+        its += f'<div class="fm-q"><span class="fm-n">{i + ini}</span>{ft(fid, "ft", pos, mm.group(1))}</div>'
         caps += f'<li><b>{inl(mm.group(1))}</b><p>{inl(mm.group(2))}</p></li>'
-    inner = (f'<div class="fm-cab z">{kick("fora da prateleira")}{h2(x["titulo"])}</div>'
-             f'<div class="fm-tira z zf">{its}</div><ol class="fm-l z">{caps}</ol>')
+    lead = f'<p class="lead fm-lead">{inl(mk["lead"][0])}</p>' if mk.get("lead") else ""
+    col = f' style="grid-template-columns:repeat({n},1fr)"' if n != 5 else ""
+    inner = (f'<div class="fm-cab z{" fm-cab2" if lead else ""}">{kick("fora da prateleira")}{h2(x["titulo"])}{lead}</div>'
+             f'<div class="fm-tira z zf"{col}>{its}</div><ol class="fm-l z"{col}>{caps}</ol>')
     return pagina(x, "L-filme", inner)
 
 def L_erro(x):

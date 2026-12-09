@@ -26,6 +26,17 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-08 | v13 | `2026-12-08_v13/` | `v13` | Etapa 1 com os materiais oficiais enviados pela Ourofino em 08/12: scripts PRO Trade dos dois tipos de dia, página nova do dia de abordagem, chegada alinhada ao treinamento, relatório com os oito questionários do aplicativo e os materiais de PDV reais no kit. |
 | 2026-12-09 | v14 | `2026-12-09_v14/` | `v14` | Etapa 1 com o vocabulário do treinamento PRO Trade de junho: definição de trade da Ourofino, sell-in, sell-out e sell-out efetivo, lojas foco do trade, o nome PRO Trade nos scripts e ajustes finos da visita. |
 | 2026-12-09 | v15 | `2026-12-09_v15/` | `v15` | O guia e as apresentações só abrem deitados: no celular em pé aparece o aviso para virar o celular. A leitura na vertical saiu. |
+| 2026-12-09 | v16 | `2026-12-09_v16/` | `v16` | Etapa 2 com os materiais de PDV reais da Ourofino: nove fotos de loja montadas com as peças enviadas em 08/12, zona mágica de 1,30 m a 1,70 m do PDV Master, pet shop com clínica e sem a página do wobbler na porta do consultório. |
+
+## v16 · o que mudou em relação à v15 (etapa 2 com os materiais reais)
+
+Pedido da 75 LAB em 09/12: usar na etapa 2 os materiais de PDV que a Ourofino mandou em 08/12, em fotomontagem mostrando como cada peça funciona na loja, e tirar a página que falava só do wobbler.
+
+- Cap. 4: as duas galerias com renders viraram três páginas com nove fotos de loja, uma por peça real: wobbler WellPet, faixa de gôndola EnziClim, gargaleira Herbalvet T.A. (na prateleira); cubo Herbalvet T.A. na ponta de gôndola, cartaz Top Dog, totem WellPet (na ponta, na parede e no chão); display de balcão roxo, display de campanha "O melhor ataque é a defesa", folheto WellPet (no balcão).
+- Como as fotos são feitas: o ChatGPT monta a cena da loja com a peça real como referência (`tools/v6/mpdv_cenas.py`) e depois a arte original de cada peça é colada por cima, no mesmo lugar e com a luz da cena (`tools/v6/mpdv_monta.py`, pontos em comum com SIFT). O display de campanha e o totem entram inteiros sobre uma cena vazia. Logo e texto das peças são os originais.
+- Cap. 4: saiu a página "O wobbler na porta do consultório". A página da clínica virou "No pet shop com clínica" (o trade trabalha pet shop, pet shop com clínica e agropecuária). Stopper, clip strip, testeira, ilha e adesivo saíram da galeria até haver foto da peça real.
+- Cap. 3: "A zona mágica da gôndola", de 1,30 m a 1,70 m, como no treinamento PDV Master; a blocagem pede todas as apresentações com frente; a Pílula do básico não fala mais em ordem nem em tempo.
+- Capas dos caps. 3 e 4 com uma linha de texto.
 
 ## v15 · o que mudou em relação à v14 (leitura só com o celular deitado)
 
