@@ -25,7 +25,7 @@ HOJE = dt.date.today()
 ETAPAS = [
     # reunião de 04/12: touchpoint passa para sexta, das 8h30 às 10h; recesso da Ourofino de 18/12 a 11/01; checks em 12/01 e 15/01;
     # "o que é trade" vira o capítulo 1 e a visita o capítulo 2. A etapa 1 foi apresentada em 04/12 (v1) e volta ajustada em 11/12 (v2).
-    dict(n=1, nome="Abertura, trade e a visita", caps=["00", "01", "02"], cor="#10AD31", tinta="#072047",
+    dict(n=1, nome="Abertura, trade e a visita", caps=["00", "01", "02"], cor="#10AD31", tinta="#072047", congelada=True,   # travada em 14/12: é a v3 enviada, com o sumário de doze capítulos; a v20 do guia tem treze
          envio="2026-12-04", retorno="2026-12-04", check="2026-12-11", apresentacao=True,
          nota_retorno="retorno dado nas reuniões de 04/12 e 11/12", situacao="v3 com os ajustes de 11/12 e 14/12",
          versoes=[("v1", "2026-12-04", "apresentacao/etapa-1/v1/"), ("v2", "2026-12-11", "apresentacao/etapa-1/v2/"), ("v3", "2026-12-14", "apresentacao/etapa-1/")],
@@ -39,17 +39,20 @@ ETAPAS = [
          # 14/12: chegaram as fotos do PDV montado, que entraram no caminho do produto e no registro da visita, e a foto da mochila
          precisa=[("2026-12-16", "Foto oficial da camiseta"),
                   ("2026-12-16", "Logo da Pílula de Trade em vetor")]),
-    dict(n=2, nome="O básico e os materiais", caps=["04", "09"], cor="#007CC1", tinta="#fff", congelada=True, situacao="em revisão na Ourofino",   # travada em 14/12: a Ourofino revisa a versão enviada em 11/12; tirar o congelada quando o retorno entrar
+    # 14/12: retorno da Ourofino por e-mail; capítulo novo da jornada do shopper (4), MPDV (5) e gôndola (10) refeitos com produtos reais
+    dict(n=2, nome="Jornada, materiais e gôndola", caps=["04", "05", "10"], cor="#007CC1", tinta="#fff", situacao="v2 com os ajustes de 14/12",
          envio="2026-12-11", retorno="2026-12-16", check="2027-01-12", apresentacao=True,
-         nota_retorno="antes do recesso, que vai de 18/12 a 11/01. As páginas seguem a ordem enviada em 11/12",
-         versoes=[("v1", "2026-12-11", "apresentacao/etapa-2/")],
+         nota_retorno="antes do recesso, que vai de 18/12 a 11/01",
+         versoes=[("v1", "2026-12-11", "apresentacao/etapa-2/v1/"), ("v2", "2026-12-14", "apresentacao/etapa-2/")],
          # 09/12: fotos de loja montadas com as peças reais que a Ourofino mandou em 08/12; zona mágica do PDV Master
-         conferir=["Se o básico da gôndola (os 4 itens, FIFO, frente, blocagem e a zona mágica) é o que vocês pedem na loja.",
-                   "Se o nome e a explicação de cada material de PDV batem com o que o time usa. As fotos estão em desenvolvimento.",
-                   "Se o pet shop com clínica está bem retratado: onde entra material e onde não entra."],
-         precisa=[("2026-12-16", "Como o time usa as molduras de Top Dog e Linha Bris"),
-                  ("2026-12-16", "Fotos do stopper, do clip strip e das peças das próximas campanhas")]),
-    dict(n=3, nome="Na loja toda e as pessoas", caps=["03", "05", "06"], cor="#20D5F2", tinta="#072047",
+         conferir=["Se os textos da gôndola (ruptura, quatro pontos básicos, FIFO, frenteamento, blocagem e zona mágica) estão no tom que vocês pediram.",
+                   "Se a categorização e o posicionamento dentro da categoria seguem a orientação da Ourofino.",
+                   "Se o nome, o objetivo e a principal aplicação de cada uma das 19 peças de MPDV batem com o que o time usa.",
+                   "Se os mapas de calor, os agentes de conversão e os níveis de decisão representam bem o estudo de jornadas."],
+         precisa=[("2026-12-16", "Mockups dos produtos e referências complementares"),
+                  ("2026-12-16", "Posição do bloco Ourofino em relação ao principal concorrente"),
+                  ("2026-12-16", "Fotos das peças de MPDV que ainda estão ilustradas")]),
+    dict(n=3, nome="Na loja toda e as pessoas", caps=["03", "06", "07"], cor="#20D5F2", tinta="#072047",
          envio="2027-01-12", retorno="2027-01-14", check="2027-01-15",
          conferir=["Se a diferença entre cross merchandising e cross sell ficou clara.",
                    "Se os pares de cross que aparecem podem ser usados.",
@@ -57,7 +60,7 @@ ETAPAS = [
                    "Se o tom de relacionamento e quem decide batem com cada tipo de loja."],
          precisa=[("2027-01-12", "Pares de cross que podem e que não podem"),
                   ("2027-01-12", "Matriz de quem decide em cada tipo de loja")]),
-    dict(n=4, nome="O produto", caps=["07", "08"], cor="#072047", tinta="#fff",
+    dict(n=4, nome="O produto", caps=["08", "09"], cor="#072047", tinta="#fff",
          envio="2027-01-15", retorno="2027-01-20", check="2027-01-22",
          conferir=["Se o custo-benefício e as vantagens de cada produto usam as palavras que a Ourofino aprova.",
                    "Se os produtos foco são esses, e nesta ordem.",
@@ -65,7 +68,7 @@ ETAPAS = [
                    "Se o que pode e o que não pode dizer cobre as dúvidas do balcão."],
          precisa=[("2027-01-12", "Lista oficial dos produtos foco"),
                   ("2027-01-12", "Aprovação do regulatório para os medicamentos")]),
-    dict(n=5, nome="Prateleira ideal e fechamento", caps=["10", "FIM"], cor="#0A7F23", tinta="#fff",
+    dict(n=5, nome="Prateleira ideal e fechamento", caps=["11", "FIM"], cor="#0A7F23", tinta="#fff",
          envio="2027-01-22", retorno="2027-01-27", check="2027-01-29",
          conferir=["Se a prateleira ideal segue a referência de vocês.",
                    "Se as cinco regras da prateleira valem para petshop e para clínica.",

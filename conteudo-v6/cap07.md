@@ -1,26 +1,37 @@
 ---
 cap: 7
-parte: O produto
-titulo: Produtos Foco
-abertura: Os produtos foco ganham mais atenção em cada visita. Aqui você vê o que cada um é, onde fica e como falar dele.
+parte: Na loja toda
+titulo: Cross merchandising e cross sell
+manuscrito: cruzar
+abertura: Cross quer dizer cruzar: levar o produto até o Responsável Pet que precisa dele, em outra área da loja.
 publico: Promotor, vendedor do distribuidor e balconista
-tempo: 4 min
+tempo: 5 min
 ---
 
-=== produtos | Prevenção e proteção
-@layout produtos4
-P-WELLPET | **WellPet** | Cães | Comprimido palatável contra pulga e carrapato, com até 45 dias de proteção. Fica na farmácia, com os antiparasitários de cão. | "É um comprimido que o cão aceita como petisco e que protege por até 45 dias."
-P-BANNI3 | **Banni 3** | Gatos | Spot on, líquido pingado na pele da nuca, contra vermes redondos e chatos, pulgas, piolhos e sarnas. Fica na farmácia, na área de gato. | "Para gato que não aceita comprimido: aplica na nuca e junta várias proteções num produto só."
-P-TOPDOG | **Top Dog** | Cães | Vermífugo em comprimido palatável, contra vermes redondos e chatos e indicado também para giardíase. Fica com os vermífugos de cão. | "Tem sabor que o cão gosta e também é indicado para giárdia."
-P-LEEVRE | **Leevre** | Cães | Coleira que auxilia no controle de pulga e carrapato e na repelência ao mosquito transmissor da leishmaniose. Em dois tamanhos, por porte. | "Ajuda no controle de pulga e carrapato e também a repelir o mosquito da leishmaniose."
+=== cards | Dois tipos de cross e como achar o seu
+@layout cruzar
+@foto v6-gato-racao
+@legenda Quem compra areia tem gato em casa: o lugar certo para lembrar do Banni 3.
+**Cross merchandising** · Material de um produto em outra área da loja, onde está quem precisa dele. Wobbler do Banni 3 na ração de gato, apontando para o balcão.
+**Cross sell** · Venda de um produto junto com outro, pela conversa ou pela exposição. Quem leva o vermífugo Top Dog ouve falar do Herbalvet T.A. para o ambiente.
+**Como achar o cross** · Pare numa área da loja e pergunte: o que as pessoas procuram aqui? Do que mais elas vão precisar? A resposta aponta o produto.
+**O teste da frase** · Explique o par numa frase curta. "Quem compra areia tem gato em casa" passa no teste. Se você precisar de duas frases, o cross é fraco.
+@icone mapa
+@icone conversa
+@icone lupa
+@icone balao
+@frase Quem compra [areia] tem [gato] em casa.
 
-=== validar
-"Produtos heróis" virou "Produtos foco", e os 10 de cada categoria saíram do guia, como pedido em 11/12. Falta a Ourofino confirmar a lista dos produtos foco e as frases de balcão de cada um.
+=== figura | O mapa dos cruzamentos
+@layout mapa
+@fig D-CROSS-MAPA
+Cada seta sai de uma área da loja e chega ao produto de que o Responsável Pet vai precisar. O material vai na área de origem. O produto continua no lugar dele, na farmácia ou na higiene, com estoque e preço.
+Produto perto de produto que combina vende mais. Em supermercados dos Estados Unidos, salgadinho e refrigerante expostos frente a frente no corredor venderam mais de 9% a mais por semana.
+@fonte Bezawada, Balachander, Kannan e Shankar, "Cross-Category Effects of Aisle and Display Placements", Journal of Marketing, 2009.
 
-=== produtos | Desinfecção e suplemento
-@layout produtos_linhas
-@foto v6-filhote-tapete
-@legenda Filhote aprendendo a usar o tapete: a hora do EnziClim.
-P-HERBALVET | **Herbalvet T.A.** | Ambiente | Desinfetante bactericida, fungicida, protozoaricida e viricida, desodorizante, biodegradável e não corrosivo. Fica na higiene do ambiente. | "Desinfeta e tira o cheiro do canto do pet, e é usado em clínicas veterinárias."
-P-ENZICLIM | **EnziClim** | Ambiente | Microrganismos vivos que agem contra odor e mancha de urina, fezes e vômito. Fica lado a lado com o Herbalvet T.A. | "Para filhote aprendendo a usar o tapete: age no cheiro e na mancha do xixi fora do lugar."
-P-PLENIPIL | **Plenipil** | Cães | Tablete mastigável com ômega 3 (EPA e DHA), vitamina A, biotina e selênio, para pele e pelo. Fica com os suplementos de cão. | "O cão come como petisco, com ômega 3 e outros nutrientes para a pele e o pelo."
+=== figura | O erro do carnaval
+@layout foto_painel
+@fig F-ERRO-CARNAVAL
+Carnaval é quando a vontade de fazer cross espalha material sem lógica pela loja: antipulga de cão na ração de gato, wobbler de suplemento na área de brinquedo, três peças disputando a mesma prateleira.
+O Responsável Pet não entende o que cada peça quer dizer, e o material vira ruído. Antes de instalar, faça o teste da frase. Se o par não se explica numa frase, ou se a espécie não bate, o material volta para a caixa.
+@lembre Material de cão nunca vai para a área de gato, e o de gato nunca vai para a área de cão.

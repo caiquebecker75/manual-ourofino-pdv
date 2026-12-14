@@ -43,28 +43,28 @@ def visita():
     return "".join(h)
 
 def fifo():
-    """FIFO animado: o tutor leva a caixa da frente, as outras andam e o lote novo entra por trás"""
+    """FIFO animado: o Responsável Pet leva o da frente, os outros avançam e o novo lote entra atrás"""
     caixas = [("03/2027", VERDE), ("05/2027", "#5BC06E"), ("08/2027", "#9AD7A6"), ("11/2027", "#D3EDD8"), ("02/2028", "#EAF6EC")]
     w, hh = 760, 300
-    s = [f'<svg class="dg-svg dg-fifo-anim" viewBox="0 0 {w} {hh}" role="img" aria-label="FIFO: o produto que vence antes fica na frente e sai primeiro; o lote novo entra por trás">']
+    s = [f'<svg class="dg-svg dg-fifo-anim" viewBox="0 -56 {w} 342" role="img" aria-label="FIFO: o produto que vence antes fica na frente e sai primeiro; o novo lote entra atrás">']
     s.append(f'<rect x="60" y="196" width="640" height="10" rx="2" fill="{NAVY}"/>')
     s.append(f'<rect x="60" y="206" width="640" height="26" fill="#EEF0F3" stroke="{LINHA}"/>')
     s.append(f'<text x="64" y="224" font-size="12" fill="{CINZA}" font-family="Poppins, sans-serif">FRENTE · corredor</text>')
     s.append(f'<text x="696" y="224" font-size="12" fill="{CINZA}" text-anchor="end" font-family="Poppins, sans-serif">FUNDO</text>')
-    s.append(f'<text x="139" y="70" font-size="14" font-weight="700" text-anchor="middle" fill="{VERDE}" font-family="Poppins, sans-serif">vence primeiro</text>')
-    s.append(f'<text x="589" y="70" font-size="14" font-weight="700" text-anchor="middle" fill="{NAVY}" font-family="Poppins, sans-serif">lote novo</text>')
+    s.append(f'<text x="139" y="-30" font-size="16" font-weight="700" text-anchor="middle" fill="{VERDE}" font-family="Poppins, sans-serif">vence primeiro</text>')
+    s.append(f'<text x="589" y="-30" font-size="16" font-weight="700" text-anchor="middle" fill="{NAVY}" font-family="Poppins, sans-serif">novo lote</text>')
     for i, (d, c) in enumerate(caixas):
         x = 80 + min(i, 3) * 150
         s.append(f'<g class="ff-b ff-b{i + 1}">')
-        s.append(f'<rect x="{x}" y="86" width="118" height="110" rx="6" fill="{c}" stroke="{NAVY}" stroke-width="1.6"/>')
-        s.append(f'<rect x="{x + 16}" y="120" width="86" height="34" rx="4" fill="#fff" stroke="{NAVY}" stroke-width="1.2"/>')
-        s.append(f'<text x="{x + 59}" y="134" font-size="10" text-anchor="middle" fill="{CINZA}" font-family="Poppins, sans-serif">VALIDADE</text>')
-        s.append(f'<text x="{x + 59}" y="149" font-size="14" font-weight="600" text-anchor="middle" fill="{NAVY}" font-family="Poppins, sans-serif">{d}</text>')
+        s.append(f'<rect x="{x}" y="6" width="118" height="190" rx="6" fill="{c}" stroke="{NAVY}" stroke-width="1.6"/>')
+        s.append(f'<rect x="{x + 16}" y="84" width="86" height="40" rx="4" fill="#fff" stroke="{NAVY}" stroke-width="1.2"/>')
+        s.append(f'<text x="{x + 59}" y="100" font-size="11" text-anchor="middle" fill="{CINZA}" font-family="Poppins, sans-serif">VALIDADE</text>')
+        s.append(f'<text x="{x + 59}" y="117" font-size="15" font-weight="600" text-anchor="middle" fill="{NAVY}" font-family="Poppins, sans-serif">{d}</text>')
         s.append('</g>')
-    s.append(f'<g class="ff-sai"><path d="M66 140 h-40" stroke="{VERDE}" stroke-width="2.4" marker-end="url(#pontav)"/></g>')
-    s.append(f'<g class="ff-entra"><path d="M748 140 h-40" stroke="{NAVY}" stroke-width="2" marker-end="url(#ponta)"/></g>')
-    s.append(f'<text class="ff-t1" x="20" y="270" font-size="15" fill="{VERDE}" font-weight="700" font-family="Poppins, sans-serif">← o cliente leva a da frente</text>')
-    s.append(f'<text class="ff-t2" x="740" y="270" font-size="15" fill="{NAVY}" font-weight="700" text-anchor="end" font-family="Poppins, sans-serif">o lote novo entra por trás ←</text>')
+    s.append(f'<g class="ff-sai"><path d="M66 101 h-40" stroke="{VERDE}" stroke-width="2.4" marker-end="url(#pontav)"/></g>')
+    s.append(f'<g class="ff-entra"><path d="M748 101 h-40" stroke="{NAVY}" stroke-width="2" marker-end="url(#ponta)"/></g>')
+    s.append(f'<text class="ff-t1" x="20" y="270" font-size="15" fill="{VERDE}" font-weight="700" font-family="Poppins, sans-serif">← o Responsável Pet leva o da frente</text>')
+    s.append(f'<text class="ff-t2" x="740" y="270" font-size="15" fill="{NAVY}" font-weight="700" text-anchor="end" font-family="Poppins, sans-serif">o novo lote entra atrás ←</text>')
     s.append(f'<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{NAVY}"/></marker>'
              f'<marker id="pontav" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{VERDE}"/></marker></defs>')
     s.append('</svg>')

@@ -12,3 +12,6 @@ assets/ia/
 
 # documentos internos da 75 LAB (de/para de reunião etc.): não vão para o site público
 interno/
+
+# frentes das embalagens reais (geradas por tools/v6/frentes.py)
+assets/frentes/

@@ -6,6 +6,7 @@ import html, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(AQUI))
 sys.path.insert(0, os.path.join(ROOT, "tools", "deck")); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build_deck as B
+import gondola as G
 from icones import icone, I as ICONES, CSS as CSS_ICONES
 
 C = os.path.join(ROOT, "conteudo-v6"); IMG = "assets/img/"; V6 = "assets/img/v6/"
@@ -42,17 +43,17 @@ def sera(pose, cls="sera"):
     return B.recorte("serafina-" + pose, cls, "Serafina")
 
 # ------------------------------------------------------------------ peças comuns
-VERSAO = "19"
-ULT = 10   # último capítulo numerado
-FIM = 11   # fechamento (fechamento.md)
+VERSAO = "20"
+ULT = 11   # último capítulo numerado
+FIM = 12   # fechamento (fechamento.md)
 CAPS = {}
 
-FECHO = {"quiz": (FIM + 1, "Teste final")}   # o teste é o capítulo 12; checklist e considerações são o 11
-FECHO_11 = (FIM, "Checklist e considerações finais")
+FECHO = {"quiz": (FIM + 1, "Teste final")}   # o teste é o capítulo 13; checklist e considerações são o 12
+FECHO_PEN = (FIM, "Checklist e considerações finais")
 
 def rh(n, claro=False, tipo=""):
     m = CAPS.get(n, {}); t = m.get("titulo", "")
-    if n == FIM: num, t = FECHO.get(tipo, FECHO_11); dir_ = f"{num} · {esc(t)}"
+    if n == FIM: num, t = FECHO.get(tipo, FECHO_PEN); dir_ = f"{num} · {esc(t)}"
     else: dir_ = f"{n} · {esc(t)}" if 1 <= n <= ULT else esc(t)
     return f'<header class="rh"><span>Guia de execução no PDV</span><span>{dir_}</span></header>'
 
@@ -117,7 +118,7 @@ def validar(notas):
     return B.validar_html(notas)
 
 def pagina(x, cls, inner, tema="papel", sem_rh=False):
-    n = x["n"]; nome = "%d. %s" % FECHO_11 if n == FIM else B.cap_nome(CAPS[n])
+    n = x["n"]; nome = "%d. %s" % FECHO_PEN if n == FIM else B.cap_nome(CAPS[n])
     return (f'<section class="slide lv {cls} t-{tema}" id="{x["sid"]}" data-cap="{n:02d}" data-cap-nome="{esc(nome)}">'
             f'{"" if sem_rh else rh(n)}{inner}{folio()}{validar(x["notas"])}</section>')
 
@@ -127,13 +128,14 @@ CAPAS = {
     1: dict(foto="v6-c02", pos="100% 50%", painel="dir", tema="papel"),
     2: dict(foto="v6-c01", pos="6% 50%", painel="dir", tema="navy"),
     3: dict(foto="v6-c07", pos="84% 50%", painel="esq", tema="navy"),
-    4: dict(foto="v6-c04", pos="96% 50%", painel="dir", tema="papel"),
-    5: dict(foto="v6-c06", pos="96% 70%", painel="dir", tema="papel"),
-    6: dict(foto="v6-c05", pos="94% 50%", painel="esq", tema="verde"),
-    7: dict(foto="v6-c-portfolio", pos="90% 50%", painel="esq", tema="azul"),
-    8: dict(foto="v6-c08", pos="76% 50%", painel="dir", tema="papel"),
-    9: dict(foto="v6-c03", pos="92% 50%", painel="esq", tema="navy"),
-    10: dict(foto="v6-c09", pos="88% 50%", painel="dir", tema="navy"),
+    4: dict(foto="v6-cao-passeio", pos="50% 30%", painel="dir", tema="azul"),   # capítulo novo, pedido em 14/12
+    5: dict(foto="v6-c04", pos="96% 50%", painel="dir", tema="papel"),
+    6: dict(foto="v6-c06", pos="96% 70%", painel="dir", tema="papel"),
+    7: dict(foto="v6-c05", pos="94% 50%", painel="esq", tema="verde"),
+    8: dict(foto="v6-c-portfolio", pos="90% 50%", painel="esq", tema="azul"),
+    9: dict(foto="v6-c08", pos="76% 50%", painel="dir", tema="papel"),
+    10: dict(foto="v6-c03b", pos="50% 50%", painel="esq", tema="navy"),
+    11: dict(foto="v6-c09", pos="88% 50%", painel="dir", tema="navy"),
 }
 
 def capa_cap(m, toc=()):
@@ -313,18 +315,6 @@ def L_dicionario(x):
              f'<dl class="dc-l z">{ents}</dl>')
     return pagina(x, "L-dicionario", inner)
 
-def L_waffle(x):
-    mk = x["mk"]; partes = [(int(p.split("|")[0]), p.split("|")[1].strip()) for p in mk["parte"]]
-    cores = ["#072047", "#007CC1", "#20D5F2", "#C9CED6", "#10AD31"]
-    cel = ""; cum = 0; legs = ""
-    for i, (v, t) in enumerate(partes):
-        cel += "".join(f'<i style="background:{cores[i]};--n:{cum + j}"></i>' for j in range(v))
-        legs += f'<li style="left:{cum}%;width:{max(v, 11)}%"><b style="color:{cores[i] if i not in (2, 3) else "#072047"}">{v}</b><span>{esc(t)}</span></li>'
-        cum += v
-    inner = (f'<div class="wf-cab z">{kick("o custo da falta")}{h2(x["titulo"])}</div><div class="wf-txt z">{txt(x["corpo"])}{fonte(mk)}</div>'
-             f'<p class="wf-d z">{inl(mk["dado"][0])}<sup>1</sup></p><div class="wf-g z" aria-hidden="true">{cel}</div><ol class="wf-leg z">{legs}</ol>')
-    return pagina(x, "L-waffle", inner)
-
 def L_quatro(x):
     mk = x["mk"]; it = itens(x["corpo"]); I = ics(mk)
     it = [(re.sub(r"^\d+\.\s*", "", t), d) for t, d in it]
@@ -332,12 +322,6 @@ def L_quatro(x):
     inner = (f'<figure class="qt-f z zf">{ft(mk["foto"][0], "ft", "50% 50%", "Mãos alinhando caixas na prateleira")}</figure>'
              f'<div class="qt-cab z">{kick("na gôndola")}{h2(x["titulo"])}{nota_sf(mk, "sf-nota qt-sf")}</div><ol class="qt-l z">{lis}</ol>')
     return pagina(x, "L-quatro", inner, sem_rh=True)
-
-def L_diagrama_lateral(x):
-    mk = x["mk"]; fid = mk["fig"][0].split()[0]
-    inner = (f'<div class="dl-q z">{kick("validade")}{h2(x["titulo"])}{txt(x["corpo"])}{fonte(mk)}</div>'
-             f'<figure class="dl-f z"><div class="dg-caixa">{B.diagrama(fid)}</div><p class="leg"><b>Fig. {x["n"]}.{x["k"]}</b> Ao repor, a caixa que vence antes vai para a frente.</p></figure>')
-    return pagina(x, "L-diagrama-lateral", inner, "n1")
 
 def L_diagrama_dado(x):
     mk = x["mk"]; fid = mk["fig"][0].split()[0]; nn, nt = [s.strip() for s in mk["numero"][0].split("|")]
@@ -546,7 +530,7 @@ def L_reuso(x, tipo):
     """checklist e teste: aproveita a marcação da v5 e troca o cabeçalho"""
     s = B.slide(CAPS[x["n"]], x["k"], tipo, x["titulo"], x["linhas"], x["notas"])
     s = re.sub(r'<header class="cab">.*?</footer>', rh(x["n"], tipo=tipo) + folio(), s, count=1, flags=re.S)
-    s = re.sub(r'data-cap-nome="[^"]*"', 'data-cap-nome="%d. %s"' % FECHO.get(tipo, FECHO_11), s, count=1)
+    s = re.sub(r'data-cap-nome="[^"]*"', 'data-cap-nome="%d. %s"' % FECHO.get(tipo, FECHO_PEN), s, count=1)
     s = s.replace('class="slide s-', 'class="slide lv L-' + tipo + ' s-', 1).replace(f'id="cap{x["n"]:02d}-{x["k"]}"', f'id="{x["sid"]}"', 1)
     s = re.sub(r'<div class="ts-sera[^"]*">.*?</div>', "", s, flags=re.S)   # sem a personagem (reunião de 04/12)
     return s
@@ -656,7 +640,7 @@ def pk_img(f, cls="fx-pk"):
 
 def selos(f):
     s = ""
-    if "heroi" in f["flags"]: s += '<span class="fx-heroi" title="Produto herói, capítulo 8">herói</span>'
+    if "heroi" in f["flags"]: s += '<span class="fx-heroi" title="Produto foco, capítulo 9">herói</span>'
     if "receita" in f["flags"]: s += '<span class="fx-rx" title="Medicamento: sai com orientação do veterinário">com receita</span>'
     return s
 
@@ -693,7 +677,7 @@ def L_fichas_guia(x):
         cats.append(f'<li><a href="#{alvo}"><span class="fg-k">{int(n):02d}</span><span class="fg-t">{esc(nome)}</span><i class="sm-dots"></i><span class="sm-p">{{{{PG:{alvo}}}}}</span></a></li>')
     inner = (f'<div class="fg-q z">{kick("antes das fichas")}{h2(x["titulo"])}{txt(x["corpo"])}'
              f'<ol class="fg-cats">{"".join(cats)}</ol>'
-             f'<p class="fg-selos"><span class="fx-heroi">herói</span> produto do capítulo 8 <span class="fx-rx">com receita</span> medicamento: sai com orientação do veterinário</p></div>'
+             f'<p class="fg-selos"><span class="fx-heroi">herói</span> produto do capítulo 9 <span class="fx-rx">com receita</span> medicamento: sai com orientação do veterinário</p></div>'
              f'<div class="fg-ex z">{ex_html}</div>')
     return pagina(x, "L-fichas-guia", inner)
 
@@ -1026,7 +1010,7 @@ def prateleira_svg():
             cxs(80, 490, [az, az, az, cz, cz]) + cxs(340, 490, [az, az, cz, cz]) +
             cxs(80, 630, [az, cz], hs=(60, 56)) + cxs(340, 630, [cz], hs=(58,)))
     return (f'<svg class="pi-svg" viewBox="0 0 640 720" aria-hidden="true">'
-            f'<rect x="60" y="232" width="566" height="118" rx="4" fill="#FFF1BF"/><text x="610" y="302" text-anchor="middle" class="pi-zq" transform="rotate(-90 610 302)">zona quente</text>'
+            f'<rect x="60" y="232" width="566" height="118" rx="4" fill="#FFF1BF"/><text x="610" y="302" text-anchor="middle" class="pi-zq" transform="rotate(-90 610 302)">zona mágica</text>'
             f'<rect x="56" y="90" width="12" height="570" rx="3" fill="#C9D1DB"/><rect x="572" y="90" width="12" height="570" rx="3" fill="#C9D1DB"/>'
             f'<rect x="196" y="28" width="248" height="46" rx="8" fill="{nv}"/><text x="320" y="59" text-anchor="middle" class="pi-tt">farmácia</text>'
             f'{prod}' + "".join(f'<rect x="56" y="{y}" width="528" height="14" rx="3" fill="#9AA4B2"/>' for y in prats) +
@@ -1241,6 +1225,356 @@ def L_jornadas(x):
                 f'<span class="jn-entra">{icone("loja")}entrada na loja</span><span class="jn-centro">o centro do dia</span><ol>{casas}</ol>'
                 f'<p class="jn-fim">{icone("estrela")}<span><small>resultado do dia</small>{inl(fim)}</span></p></div></div>')
     return pagina(x, "L-jornadas", f'<div class="jn-t z">{h2(x["titulo"])}</div>{painel(1)}{painel(2)}')
+
+# ================================================================== etapa 2 refeita em 14/12 (gôndola, MPDV e jornada do shopper)
+# as gôndolas são montadas com as embalagens reais (gondola.py); concorrente é sempre embalagem branca
+FT = G.FONTE
+
+def rodape(mk, marca=""):
+    """fonte do dado no pé da página, pequena, ao lado do número da página"""
+    return f'<p class="nf nf-rod z">{marca and f"<sup>{marca}</sup> "}Fonte: {inl(mk["fonte"][0])}</p>' if mk.get("fonte") else ""
+
+def partes3(corpo):
+    """linhas **Nome** · a · b · c  ->  [(nome, [a, b, c])]"""
+    out = []
+    for l in corpo:
+        mm = re.match(r"\*\*(.+?)\*\*\s*·\s*(.*)", l.strip())
+        if mm: out.append((mm.group(1), [p.strip() for p in mm.group(2).split(" · ")]))
+    return out
+
+def prosa(corpo):
+    return [l for l in corpo if l.strip() and not l.strip().startswith(("**", "+", "-", "|"))]
+
+def L_waffle(x):
+    mk = x["mk"]; partes = [(int(p.split("|")[0]), p.split("|")[1].strip()) for p in mk["parte"]]
+    cores = ["#072047", "#007CC1", "#20D5F2", "#C9CED6", "#10AD31"]
+    cel = ""; cum = 0; legs = ""
+    for i, (v, t) in enumerate(partes):
+        cel += "".join(f'<i style="background:{cores[i]};--n:{cum + j}"></i>' for j in range(v))
+        legs += f'<li style="left:{cum}%;width:{max(v, 11)}%"><b style="color:{cores[i] if i not in (2, 3) else "#072047"}">{v}</b><span>{esc(t)}</span></li>'
+        cum += v
+    inner = (f'<div class="wf-cab z">{h2(x["titulo"])}<p class="wf-con">{inl(mk["conceito"][0])}</p></div>'
+             f'<div class="wf-txt z">{txt(x["corpo"])}{nota_sf(mk, "wf-pil")}</div>'
+             f'<p class="wf-d z">{inl(mk["dado"][0])}<sup>1</sup></p><div class="wf-g z" aria-hidden="true">{cel}</div><ol class="wf-leg z">{legs}</ol>{rodape(mk, "1")}')
+    return pagina(x, "L-waffle", inner)
+
+def L_quatro_pontos(x):
+    """uma prateleira corrida com produtos reais; cada trecho mostra um dos quatro pontos, com o texto embaixo, fora da imagem"""
+    mk = x["mk"]; it = itens(x["corpo"]); e = 9; w = 1408 / e / 4; H = 25
+    trechos = [("wellpet-a wellpet-d wellpet-c wellpet-b", 1.36), ("bris-shampoo bris-spray bris-serum dermotrat", 1.2), ("topdog-a^2 topdog-b^2", 1.42), ("plenipil-snacks uree longil", 1.5)]
+    s = f'<rect width="1408" height="{H * e}" fill="#E9EEF3"/>'
+    for j, (t, k) in enumerate(trechos): s += G.prateleira(j * w, H, w, t, e, k, folga=1.0)[0]
+    s += "".join(f'<path d="M{j * 352} 0 V{(H + 3.2) * e}" stroke="#fff" stroke-width="10"/>' for j in (1, 2, 3))
+    cores = ["#10AD31", "#007CC1", "#0BA9C4", "#072047"]
+    lis = "".join(f'<li style="--c:{cores[i]};--i:{i}"><span>{i + 1}</span><b>{inl(t)}</b><p>{inl(d)}</p></li>' for i, (t, d) in enumerate(it))
+    inner = (f'<div class="qp-cab z">{h2(x["titulo"])}</div>{nota_sf(mk, "qp-pil z")}'
+             f'<figure class="qp-f z">{G.svg(1408, (H + 3.2) * e, s, "Prateleira com WellPet, Linha Bris, Top Dog e suplementos, todos de frente para o corredor")}</figure><ol class="qp-l z">{lis}</ol>')
+    return pagina(x, "L-quatro-pontos", inner)
+
+def L_diagrama_lateral(x):
+    mk = x["mk"]; fid = mk["fig"][0].split()[0]
+    ps = [[y.strip() for y in p.split("|", 1)] for p in mk.get("passo", [])]
+    passos = "".join(f'<li><span>{i + 1}</span><p><b>{inl(a)}</b> {inl(b)}</p></li>' for i, (a, b) in enumerate(ps))
+    inner = (f'<div class="dl-q z">{h2(x["titulo"])}{txt(x["corpo"])}{nota_sf(mk)}</div>'
+             f'<figure class="dl-f z"><div class="dg-caixa">{B.diagrama(fid)}</div><ol class="dl-p">{passos}</ol></figure>')
+    return pagina(x, "L-diagrama-lateral", inner, "n1")
+
+def L_dois_conceitos(x):
+    """frenteamento e blocagem em dois quadros, cada um com o errado e o certo desenhados com produto real"""
+    mk = x["mk"]; it = itens(x["corpo"]); e = 8; W = 664
+    pts = {}
+    for l in x["corpo"]:
+        if l.strip().startswith("+"):
+            a, b = [y.strip() for y in l.strip()[1:].split("|", 1)]; pts.setdefault(a, []).append(b)
+    def cena(a, b, ka, kb, wa, rot):
+        w = W / e; wb = w - wa - 2
+        s = f'<rect width="{wa * e}" height="216" fill="#EDF0F4"/><rect x="{(wa + 2) * e}" width="{wb * e}" height="216" fill="#E2F4E6"/>'
+        s += G.prateleira(0, 27, wa, a, e, ka, tag=False, trilho=2.4)[0] + G.prateleira(wa + 2, 27, wb, b, e, kb, tag=False, trilho=2.4)[0]
+        mk_ = lambda cx, cor, d: f'<circle cx="{cx}" cy="28" r="17" fill="{cor}"/><path d="{d}" transform="translate({cx} 28)" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        s += mk_(28, "#C2392D", "M-6 -6 L6 6 M6 -6 L-6 6") + mk_((wa + 2) * e + 28, "#10AD31", "M-8 0 L-2 6 L8 -6")
+        return G.svg(W, 236, s, rot)
+    c1 = cena("banni! banni3-a! banni3-b! banni! banni3-a!", "banni banni3-a banni3-b", 1.12, 1.36, 30, "À esquerda, embalagens de lado; à direita, as mesmas embalagens com a identificação voltada para o corredor")
+    c2 = cena("wellpet-a conc:A:6x12 topdog-b wellpet-c", "wellpet-a wellpet-d wellpet-c wellpet-b wellpet-e", 1.1, 1.24, 37, "À esquerda, linhas misturadas com o concorrente; à direita, o WellPet agrupado em um único bloco")
+    cs = "".join(f'<article class="dc-c" style="--i:{j}"><figure>{[c1, c2][j]}</figure><div class="dc-t"><h3>{inl(t)}</h3><p>{inl(d)}</p><ul>' + "".join(f'<li>{icone("certo")}<span>{inl(b)}</span></li>' for b in pts.get(t, [])) + "</ul></div></article>"
+                 for j, (t, d) in enumerate(it))
+    inner = f'<div class="dc-cab z">{h2(x["titulo"])}</div><div class="dc-g z">{cs}</div>{nota_sf(mk, "dc-pil z")}'
+    return pagina(x, "L-dois-conceitos", inner)
+
+def L_blocagens(x):
+    mk = x["mk"]; it = itens(x["corpo"]); e = 4.7; w = 84; n = 4; vao = 27; topo = 4; alt = topo + n * vao + 8
+    vert = ["wellpet-a wellpet-d wellpet-c // topdog-a^2 topdog-a^2 // plenipil-snacks uree", "wellpet-c wellpet-b wellpet-e // topdog-b^2 topdog-b^2 // longil seren-snacks",
+            "wellpet-e wellpet-a wellpet-d // topdog-c^2 topdog-c^2 // imunees kardio", "wellpet-b wellpet-c wellpet-a // topdog-a^2 topdog-b^2 // uree plenipil-snacks"]
+    hor = ["wellpet-a*2 wellpet-d*2 wellpet-c*2 wellpet-b*2 wellpet-e", "plenipil-snacks uree longil seren-snacks imunees kardio plenipil-snacks", "banni banni3-a banni3-b banni banni3-a", "topdog-a^2 topdog-a^2 topdog-b^2 topdog-c^2"]
+    def gond(linhas, k, rot, colunas):
+        s = G.movel(1.6, 0, w, alt, e, pe=8, topo=topo)
+        if colunas:
+            for j, c in enumerate(("#FCE4EF", "#FDF0D8", "#DFF5F4")): s += f'<rect x="{(1.6 + j * w / 3) * e:.1f}" y="{topo * e}" width="{w / 3 * e:.1f}" height="{(alt - topo - 8) * e}" fill="{c}"/>'
+        else:
+            for j, c in enumerate(("#FCE4EF", "#DFF5F4", "#EAE6F6", "#FDF0D8")): s += f'<rect x="{1.6 * e}" y="{(topo + j * vao) * e}" width="{w * e}" height="{vao * e}" fill="{c}"/>'
+        for r, l in enumerate(linhas):
+            y = topo + (r + 1) * vao - 3
+            if colunas:
+                for j, t in enumerate(l.split(" // ")): s += G.prateleira(1.6 + j * w / 3, y, w / 3, t, e, [1.28, .97, 1.5][j], tag=False, trilho=3)[0]
+            else: s += G.prateleira(1.6, y, w, l, e, k[r], tag=False, trilho=3)[0]
+        return G.svg((w + 3.2) * e, alt * e, s, rot)
+    g = [gond(vert, None, "Gôndola com três linhas em colunas: WellPet, Top Dog e suplementos", True),
+         gond(hor, [1.38, 1.32, 1.42, 1.4], "Gôndola com uma linha por prateleira: WellPet, suplementos, Banni e Top Dog", False)]
+    cs = "".join(f'<article class="bl-c" style="--i:{j}"><figure>{g[j]}</figure><div><h3>{inl(t)}</h3><p>{inl(d)}</p><p class="bl-qd"><b>Quando usar</b>{inl(mk["quando"][j])}</p></div></article>' for j, (t, d) in enumerate(it))
+    nn, nt = [s.strip() for s in mk["numero"][0].split("|")]
+    inner = (f'<div class="bl-cab z">{h2(x["titulo"])}</div><p class="bl-n z"><b>{esc(nn)}</b><span>{esc(nt)}<sup>1</sup></span></p><div class="bl-g z">{cs}</div>{rodape(mk, "1")}')
+    return pagina(x, "L-blocagens", inner)
+
+def pessoa_svg(x, chao, e, cor="#072047"):
+    """silhueta de costas, 1,72 m, diante da gôndola"""
+    t = lambda a, b: f"{x + a * e:.1f} {chao - b * e:.1f}"
+    braco = lambda s: f'<path d="M{t(s * 17, 139)} C{t(s * 21, 126)} {t(s * 22, 112)} {t(s * 21, 82)}" fill="none" stroke="{cor}" stroke-width="{7.4 * e:.1f}" stroke-linecap="round"/>'
+    perna = lambda s: f'<path d="M{t(s * 7.6, 84)} L{t(s * 8, 7)}" fill="none" stroke="{cor}" stroke-width="{12 * e:.1f}" stroke-linecap="butt"/><path d="M{t(s * 2, 0)} H{x + s * 15 * e:.1f} C{t(s * 15, 5)} {t(s * 13, 8)} {t(s * 9, 8)} H{x + s * 2 * e:.1f} Z" fill="{cor}"/>'
+    return (f'<g><ellipse cx="{x:.1f}" cy="{chao - 160.5 * e:.1f}" rx="{8.6 * e:.1f}" ry="{11 * e:.1f}" fill="{cor}"/><path d="M{t(-4.2, 152)} H{x + 4.2 * e:.1f} V{chao - 143 * e:.1f} H{x - 4.2 * e:.1f} Z" fill="{cor}"/>'
+            f'<path d="M{t(-4, 147)} C{t(-9, 145)} {t(-20, 144)} {t(-20.5, 136)} L{t(-14.5, 108)} L{t(-14.5, 80)} H{x + 14.5 * e:.1f} L{t(14.5, 108)} L{t(20.5, 136)} C{t(20, 144)} {t(9, 145)} {t(4, 147)} Z" fill="{cor}"/>{braco(-1)}{braco(1)}{perna(-1)}{perna(1)}</g>')
+
+def L_zona_magica(x):
+    mk = x["mk"]; it = itens(x["corpo"]); e = 3.75; W, H = 800, 742; chao = 725; X0, w = 214 / e, 140
+    y = lambda cm: chao / e - cm
+    s = f'<path d="M0 {chao} H{W}" stroke="#C3CDD8" stroke-width="3"/>' + G.movel(X0, y(188), w, 188, e, pe=9, topo=6)
+    s += f'<rect x="{X0 * e}" y="{y(172) * e:.1f}" width="{w * e}" height="{43 * e:.1f}" fill="#BFEBC9"/>'
+    linhas = [(152, "conc:A:9x15*3 | wellpet-a*2 wellpet-d*2 wellpet-c wellpet-b wellpet-e // bris-shampoo bris-spray dermotrat | conc:C:7x15*2", 1.17),
+              (130.5, "conc:B:8x14*3 | banni banni3-a banni3-b // regepil*2 bris-serum*2 | conc:A:8x14*2", 1.19),
+              (106, "conc:C:11x8^2*2 | topdog-a^2 topdog-b^2 topdog-c^2 // prediderm^2 | conc:B:11x8^2", 1.16),
+              (80, "conc:A:9x16*4 conc:B:10x15*3 // conc:C:9x16*5", 1.12),
+              (52, "conc:B:12x17*5 // conc:A:11x17*5", 1.05), (18, "conc:C:16x21*4 // conc:B:15x21*4", 1.02)]
+    for cm, l, k in linhas: s += G.prateleira(X0, y(cm), w, l, e, k, tag=False, trilho=3.2)[0]
+    xr = (X0 + w + 2.4) * e
+    for cm in (170, 130):
+        s += f'<path d="M{xr:.1f} {y(cm) * e:.1f} H{xr + 26:.1f}" stroke="#0A7F23" stroke-width="3"/>'
+    s += (f'<path d="M{xr + 26:.1f} {y(170) * e:.1f} V{y(130) * e:.1f}" stroke="#0A7F23" stroke-width="3"/>')
+    s += pessoa_svg(96, chao, e) + f'<path d="M142 {y(162) * e:.1f} H{X0 * e - 12:.1f}" stroke="#10AD31" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'
+    cotas = f'<span class="zm-c" style="top:{y(170) * e / H * 100:.1f}%">1,70 m</span><span class="zm-z" style="top:{y(150) * e / H * 100:.1f}%">Zona<br>mágica</span><span class="zm-c" style="top:{y(130) * e / H * 100:.1f}%">1,30 m</span>'
+    lis = "".join(f'<li><b>{inl(t)}</b><p>{inl(d)}</p></li>' for t, d in it)
+    inner = (f'<div class="zm-q z">{h2(x["titulo"])}<p class="lead">{inl(" ".join(l.strip() for l in prosa(x["corpo"])))}</p><ul>{lis}</ul></div>'
+             f'<figure class="zm-f z">{G.svg(W, H, s, "Gôndola com a faixa de 1,30 m a 1,70 m destacada e os produtos Ourofino nessa altura")}<div class="zm-r">{cotas}</div></figure>{rodape(mk)}')
+    return pagina(x, "L-zona-magica", inner)
+
+CATS = [("Antiparasitários", "#10AD31", ["conc:A:8x15*2 | wellpet-a wellpet-d wellpet-c wellpet-b wellpet-e | conc:B:8x15*2", "banni banni3-a banni3-b | conc:C:9x13*3", "conc:B:11x7.5^2 | topdog-a^2 topdog-b^2 topdog-c^2 | conc:A:11x7.5^2"]),
+        ("Dermatológicos", "#007CC1", ["bris-shampoo bris-spray bris-serum dermotrat | conc:C:6x16*3 | conc:A:6x15*3", "conc:A:8x14*4 | regepil*2 dermotrat*2", "prediderm^2 prediderm^2 | conc:B:12x7^2*3"]),
+        ("Suplementos", "#0BA9C4", ["plenipil-snacks uree longil seren-snacks | conc:B:8x12*4", "conc:C:8x12*3 | imunees kardio | conc:A:8x12*2", "condromax ativi | conc:A:12x9 | conc:C:12x9*2"])]
+
+def L_categorizacao(x):
+    mk = x["mk"]; it = itens(x["corpo"]); e = 5.1; w = 88; gap = 4; H = 92; vao = 27
+    ks = [[1.2, 1.28, 1.06], [1.2, 1.25, 1.15], [1.32, 1.32, 1.2]]; s = ""
+    for j, (nome, cor, linhas) in enumerate(CATS):
+        x0 = 2 + j * (w + gap); s += G.movel(x0, 0, w, H, e, pe=3, topo=0)
+        s += f'<rect x="{(x0 - 1.6) * e:.1f}" y="0" width="{(w + 3.2) * e:.1f}" height="{8.6 * e:.1f}" fill="{cor}"/><text x="{(x0 + w / 2) * e:.1f}" y="{6 * e:.1f}" font-size="23" font-weight="600" text-anchor="middle" fill="#fff" {FT}>{nome}</text>'
+        for r, l in enumerate(linhas): s += G.prateleira(x0, 8.6 + (r + 1) * vao - 2.8, w, l, e, ks[j][r], trilho=3)[0]
+    W = (3 * w + 2 * gap + 4) * e
+    bs = "".join(f'<li style="--i:{i}">{icone(ic_)}<div><b>{inl(t)}</b><p>{inl(d)}</p></div></li>' for i, ((t, d), ic_) in enumerate(zip(it, ["lupa", "etiqueta", "olho"])))
+    inner = (f'<div class="cz2-q z">{h2(x["titulo"])}<p>{inl(" ".join(l.strip() for l in prosa(x["corpo"])))}</p></div><ul class="cz2-b z">{bs}</ul>'
+             f'<figure class="cz2-f z">{G.svg(W, H * e, s, "Gôndola com três categorias: antiparasitários, dermatológicos e suplementos, com os produtos Ourofino em bloco e os concorrentes em branco")}</figure>')
+    return pagina(x, "L-categorizacao", inner)
+
+def L_cat_compara(x):
+    mk = x["mk"]; bons, maus = mais_menos(x["corpo"]); e = 6.4; w = 100; H = 62; vao = 25
+    mist = ["wellpet-a conc:B:8x15 plenipil-snacks conc:A:8x14 bris-shampoo topdog-b conc:C:8x15 uree", "conc:A:9x13 banni conc:C:7x14 dermotrat wellpet-c conc:B:8x13 longil banni3-a"]
+    cat = [("Antiparasitários", "#10AD31", 46, ["conc:A:8x14 | wellpet-a wellpet-c topdog-b^2", "banni banni3-a | conc:C:8x14"]), ("Dermatológicos", "#007CC1", 25, ["bris-shampoo dermotrat | conc:B:6x15", "regepil | conc:C:7x14"]),
+           ("Suplementos", "#0BA9C4", 29, ["plenipil-snacks uree | conc:A:6.5x13", "longil | conc:B:8x13"])]
+    s1 = G.movel(1.6, 0, w, H, e, pe=3, topo=0) + f'<rect x="0" y="0" width="{(w + 3.2) * e}" height="{6.5 * e}" fill="#8A97A8"/>'
+    for r, l in enumerate(mist): s1 += G.prateleira(1.6, 6.5 + (r + 1) * vao - 1, w, l, e, 1.12, trilho=3, folga=1.4)[0]
+    s2 = G.movel(1.6, 0, w, H, e, pe=3, topo=0); cx = 1.6
+    for nome, cor, lw, linhas in cat:
+        s2 += f'<rect x="{cx * e + (2 if cx > 2 else -1.6 * e):.1f}" y="0" width="{lw * e - 2 + (1.6 * e if cx < 2 or cx > 60 else 0):.1f}" height="{6.5 * e}" fill="{cor}"/><text x="{(cx + lw / 2) * e:.1f}" y="{4.5 * e:.1f}" font-size="17" font-weight="600" text-anchor="middle" fill="#fff" {FT}>{nome}</text>'
+        for r, l in enumerate(linhas): s2 += G.prateleira(cx, 6.5 + (r + 1) * vao - 1, lw, l, e, 1.12, trilho=3)[0]
+        cx += lw
+    W = (w + 3.2) * e
+    def lado(cls, tit, sv, pts, sinal):
+        return (f'<article class="ck-c {cls}"><h3>{icone(sinal)}{tit}</h3><figure>{sv}</figure><ul>' + "".join(f"<li>{inl(p)}</li>" for p in pts) + "</ul></article>")
+    inner = (f'<div class="ck-cab z">{h2(x["titulo"])}</div><div class="ck-g z">'
+             + lado("nao", "Não categorizada", G.svg(W, H * e, s1, "Prateleiras com antiparasitários, dermatológicos, suplementos e concorrentes misturados"), maus, "errado")
+             + lado("sim", "Categorizada", G.svg(W, H * e, s2, "As mesmas embalagens separadas por categoria, com a Ourofino em bloco"), bons, "certo") + f'</div>{nota_sf(mk, "ck-pil z")}')
+    return pagina(x, "L-cat-compara", inner, "n1")
+
+def L_posicao(x):
+    mk = x["mk"]; it = itens(x["corpo"]); e = 8.2; w = 100; vao = 27; H = 8 + 3 * vao + 3
+    linhas = [("conc:A:9.5x17*2", "wellpet-a wellpet-d wellpet-c wellpet-b wellpet-e", "conc:B:9.5x17*2", 1.2), ("conc:A:9.5x16*2", "banni banni3-a banni3-b", "conc:C:9.5x16*2", 1.3), ("conc:C:15x9^2", "topdog-a^2 topdog-b^2*2 topdog-c^2", "conc:B:15x9^2", .98)]
+    s = G.movel(1.6, 0, w, H, e, pe=3, topo=0) + f'<rect x="0" y="0" width="{(w + 3.2) * e}" height="{8 * e}" fill="#10AD31"/><text x="{(1.6 + w / 2) * e}" y="{5.6 * e}" font-size="27" font-weight="600" text-anchor="middle" fill="#fff" {FT}>Antiparasitários</text>'
+    s += f'<rect x="{1.6 * e}" y="{8 * e}" width="{w * e}" height="{(vao - 2.8) * e}" fill="#D3F1DA"/>'
+    pos = []; LC = 23
+    for r, (c1, l, c2, k) in enumerate(linhas):
+        y = 8 + (r + 1) * vao - 2.8
+        s += G.prateleira(1.6, y, LC, c1, e, 1, trilho=3)[0]; sv, p = G.prateleira(1.6 + LC, y, w - 2 * LC, l, e, k, trilho=3); s += sv; pos.append([q for q in p if q["i"]["tipo"] == "prod"])
+        s += G.prateleira(1.6 + w - LC, y, LC, c2, e, 1, trilho=3)[0]
+    x1, x2 = (1.6 + LC) * e + 2, (1.6 + w - LC) * e - 2
+    s += f'<rect x="{x1:.1f}" y="{8 * e + 7:.1f}" width="{x2 - x1:.1f}" height="{3 * vao * e - 5:.1f}" rx="10" fill="none" stroke="#0A7F23" stroke-width="4" stroke-dasharray="12 8"/>'
+    W = (w + 3.2) * e
+    b2 = [q for q in pos[2] if q["i"]["sku"] == "topdog-b"][0]
+    s += G.pino(x1, 8 * e + (vao * 1.5) * e, 1, "#0A7F23", 21) + G.pino((1.6 + w / 2) * e, 8 * e + 27, 2, "#0A7F23", 21)
+    s += G.pino(pos[0][0]["x"] - 4, 8 * e + (vao - 2.8) * e - 40, 3, "#0A7F23", 21) + G.pino(b2["x"] + b2["w"] / 2, b2["y"] - 6, 4, "#0A7F23", 21)
+    lis = "".join(f'<li style="--i:{i}"><span>{i + 1}</span><div><b>{inl(t)}</b><p>{inl(d)}</p></div></li>' for i, (t, d) in enumerate(it))
+    inner = (f'<figure class="ps-f z">{G.svg(W, H * e, s, "Categoria de antiparasitários com a Ourofino em um bloco central, Produtos Foco na altura dos olhos e concorrentes em branco")}</figure>'
+             f'<div class="ps-q z">{h2(x["titulo"])}<ol>{lis}</ol></div>')
+    return pagina(x, "L-posicao", inner)
+
+def L_antes_depois(x):
+    mk = x["mk"]; e = 8.4; w = 105.7; vao = 26; H = 3 * vao + 4
+    antes = [("wellpet-a conc:A:9x15 vazio:15 wellpet-c@90 wellpet-e! wellpet-b! banni", 1.28), ("banni3-b! wellpet-d@90 uree vazio:15 banni3-a@-7 conc:B:9x13 topdog-b", 1.24), ("topdog-c plenipil-snacks conc:A:10x12 topdog-a! vazio:14 longil topdog-b^2", 1.14)]
+    depois = [("conc:A:9x15*2 | wellpet-a*2 wellpet-d*2 wellpet-c*2 wellpet-b*2 wellpet-e", 1.2), ("conc:B:9x13 | plenipil-snacks uree longil | banni banni3-a banni3-b", 1.3), ("conc:A:9x12*2 | topdog-a^2 topdog-b^2 topdog-b^2 topdog-c^2", 1.3)]
+    def lado(linhas, tag):
+        s = G.movel(1.6, 0, w, H, e, pe=4, topo=0); P = []
+        for r, (l, k) in enumerate(linhas):
+            sv, p = G.prateleira(1.6, (r + 1) * vao - 3, w, l, e, k, trilho=3.4, tag=tag, folga=.6 if tag is True else 1.6); s += sv; P.append(p)
+        return s, P
+    sa, pa = lado(antes, "parcial"); sd, pd = lado(depois, True); R1 = 19
+    meio = lambda p, dy=0: (p["x"] + p["w"] / 2, p["y"] + p["h"] * .5 + dy)
+    rail = lambda n: (n * vao - 1.3) * e
+    vz = [p for p in pa[0] if p["i"]["tipo"] == "vazio"][0]; sa += G.pino(*meio(vz), 1, "#C2392D", R1)
+    sa += G.pino(pa[1][1]["x"] + pa[1][1]["w"] / 2, pa[1][1]["y"] - 14, 2, "#C2392D", R1) + G.pino(pa[2][1]["x"] + pa[2][1]["w"] / 2, pa[2][1]["y"] - 14, 3, "#C2392D", R1) + G.pino(pa[1][1]["x"] + pa[1][1]["w"] / 2, rail(2), 4, "#C2392D", R1)
+    sd += G.pino(pd[0][-2]["x"], pd[0][-2]["y"] - 4, 1, "#0A7F23", R1) + G.pino(pd[1][-2]["x"] + pd[1][-2]["w"], pd[1][-2]["y"] - 2, 2, "#0A7F23", R1)
+    sd += G.pino(pd[2][-1]["x"], pd[2][-1]["y"] - 2, 3, "#0A7F23", R1) + G.pino(pd[2][-1]["x"] + pd[2][-1]["w"], rail(3), 4, "#0A7F23", R1)
+    W = (w + 3.2) * e
+    comp = (f'<div class="comp" data-comp><div class="comp-quadro"><div class="comp-b">{G.svg(W, H * e, sd, "Depois: gôndola abastecida, com produtos frenteados, em bloco e com etiquetas")}</div>'
+            f'<div class="comp-a">{G.svg(W, H * e, sa, "Antes: gôndola com espaços vazios, embalagens deitadas e linhas misturadas")}</div><div class="comp-linha"><span>{icone("seta")}</span></div>'
+            f'<input class="comp-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o antes e o depois"></div></div>')
+    trs = ""
+    for i, (t, d) in enumerate(itens(x["corpo"])):
+        a, b = [y.strip() for y in d.split("|")]
+        trs += f'<li style="--i:{i}"><span class="ad-n">{i + 1}</span><div><b>{inl(t)}</b><p class="ad-a">{inl(a)}</p><p class="ad-d">{inl(b)}</p></div></li>'
+    inner = (f'<div class="ad-q z">{h2(x["titulo"])}<ol>{trs}</ol>{nota_sf(mk)}</div>'
+             f'<div class="ad-r z"><span class="ad-ta">Antes</span><span class="ad-m">arraste para comparar</span><span class="ad-td">Depois</span></div><figure class="ad-f z">{comp}</figure>')
+    return pagina(x, "L-antes-depois", inner)
+
+# ------------------------------------------------------------------ MPDV
+def mp_img(nome, alt):
+    from PIL import Image
+    p = f"assets/img/mp/{nome}.webp"; w, h = Image.open(os.path.join(ROOT, p)).size
+    return f'<img src="{p}" width="{w}" height="{h}" alt="{esc(alt)}" loading="lazy" decoding="async">'
+
+def L_mpdv(x):
+    """catálogo de peças: nome, objetivo e principal aplicação; a grade muda com a quantidade de peças da página"""
+    mk = x["mk"]; ini = int(mk["inicio"][0]); ls = [l for l in x["corpo"] if "|" in l]; its = ""
+    forma = {5: "col5", 6: "gr3", 4: "gr2" if ini < 10 else "col4"}[len(ls)]
+    for i, l in enumerate(ls):
+        img, _, d = l.partition("|"); (nome, ps), = partes3([d.strip()]); obj, apl = ps[0], " · ".join(ps[1:])
+        its += (f'<li style="--i:{i}" class="mz-{img.strip()}"><figure>{mp_img(img.strip(), nome)}</figure><div><h3><span>{i + ini}</span>{inl(nome)}</h3>'
+                f'<p class="mz-o"><b>Objetivo</b>{inl(obj)}</p><p class="mz-a"><b>Principal aplicação</b>{inl(apl)}</p></div></li>')
+    inner = f'<div class="mz-cab z">{h2(x["titulo"])}</div><ul class="mz-l z">{its}</ul>'
+    return pagina(x, f"L-mpdv mz-{forma}", inner, "n1" if forma in ("gr2", "col4") else "papel")
+
+def L_mpdv_matriz(x):
+    mk = x["mk"]; ar = mk["area"]; rows = [[y.strip() for y in l.split("|")] for l in x["corpo"] if "|" in l]
+    meio = -(-len(rows) // 2); n = 1; tabs = ""
+    for bloco in (rows[:meio], rows[meio:]):
+        tr = ""
+        for nome, v in bloco:
+            cel = "".join(f'<td>{f"<i><span>sim</span></i>" if c == "1" else "<em><span>não</span></em>"}</td>' for c in v.split())
+            tr += f'<tr><th scope="row"><span>{n}</span>{inl(nome)}</th>{cel}</tr>'; n += 1
+        tabs += f'<table><thead><tr><td></td>{"".join(f"<th scope=col>{esc(a)}</th>" for a in ar)}</tr></thead><tbody>{tr}</tbody></table>'
+    inner = f'<div class="mt-cab z">{h2(x["titulo"])}<p>{inl(mk["legenda"][0])}</p></div><div class="mt-g z">{tabs}</div>{nota_sf(mk, "mt-pil z")}'
+    return pagina(x, "L-mpdv-matriz", inner)
+
+# ------------------------------------------------------------------ jornada do shopper
+def fachada_agro_svg():
+    nv = "#072047"; cor = "#072047"
+    return (f'<svg viewBox="0 0 340 200" aria-hidden="true"><path d="M20 200 V86 L170 20 L320 86 V200 Z" fill="#fff" stroke="{nv}" stroke-width="3"/><path d="M6 94 L170 22 L334 94" fill="none" stroke="{cor}" stroke-width="13" stroke-linejoin="round"/>'
+            f'<rect x="132" y="62" width="76" height="26" rx="13" fill="#10AD31"/><path d="M158 75 h24 M170 66 v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+            f'<rect x="128" y="112" width="84" height="88" fill="#E6F5FA" stroke="{nv}" stroke-width="3"/><path d="M170 112 V200 M128 112 L170 156 L212 112" fill="none" stroke="{nv}" stroke-width="3"/>'
+            f'<rect x="42" y="120" width="64" height="46" rx="4" fill="#E6F5FA" stroke="{nv}" stroke-width="3"/><rect x="234" y="120" width="64" height="46" rx="4" fill="#E6F5FA" stroke="{nv}" stroke-width="3"/>'
+            f'<rect x="52" y="136" width="16" height="28" fill="#10AD31"/><rect x="74" y="142" width="16" height="22" fill="#007CC1"/><rect x="246" y="138" width="18" height="26" fill="#20D5F2"/><rect x="270" y="142" width="16" height="22" fill="#10AD31"/>'
+            f'<path d="M36 200 q4 -24 22 -24 t22 24 Z M60 200 q4 -20 20 -20 t20 20 Z" fill="#E0B75A" stroke="{nv}" stroke-width="2.4"/><path d="M0 199 H340" stroke="#C9D1DB" stroke-width="3"/></svg>')
+
+def L_canais(x):
+    mk = x["mk"]; fs = [fachada_svg(0), fachada_svg(1), fachada_agro_svg()]; rot = ["Perfil da loja", "Exposição", "Frentes de trabalho do Trade"]
+    cs = "".join(f'<article style="--i:{j}" class="cn-{j}">{fs[j]}<h3>{inl(t)}</h3><dl>' + "".join(f'<dt>{rot[k]}</dt><dd>{inl(p)}</dd>' for k, p in enumerate(ps)) + "</dl></article>" for j, (t, ps) in enumerate(partes3(x["corpo"])))
+    inner = f'<div class="cn-cab z">{h2(x["titulo"])}<p>{inl(mk["lead"][0])}</p></div><div class="cn-g z">{cs}</div>{rodape(mk)}'
+    return pagina(x, "L-canais", inner, "n1")
+
+def L_jornada_etapas(x):
+    mk = x["mk"]; I = ["calendario", "alerta", "lupa", "conversa", "carrinho", "coracao"]; ps = partes3(x["corpo"])
+    xs = [60 + j * 257.6 for j in range(6)]; ys = [78, 40, 78, 40, 78, 40]
+    d = f"M0 90 C20 86 40 {ys[0]} {xs[0]} {ys[0]} " + " ".join(f"S{xs[j] - 110:.0f} {ys[j]} {xs[j]:.0f} {ys[j]}" for j in range(1, 6)) + " S1400 60 1408 64"
+    li = "".join(f'<li style="--i:{j}"><span class="je-b" style="top:{ys[j] - 38}px">{ic(I[j], "je-ic")}</span><h3><i>{j + 1}</i>{inl(t)}</h3><p>{inl(a)}</p><div class="je-t"><b>Apoio do Trade</b>{inl(b)}</div></li>' for j, (t, (a, b)) in enumerate(ps))
+    inner = (f'<div class="je-cab z">{h2(x["titulo"])}</div><svg class="je-p z" viewBox="0 0 1408 120" aria-hidden="true"><path d="{d}" fill="none" stroke="#10AD31" stroke-width="5" stroke-dasharray="1 13" stroke-linecap="round"/></svg>'
+             f'<ol class="je-l z">{li}</ol>{rodape(mk)}')
+    return pagina(x, "L-jornada-etapas", inner)
+
+def L_destino_descoberta(x):
+    mk = x["mk"]; it = itens(x["corpo"])
+    ic1 = ["vet", "seta", "conversa", "carrinho"]; ic2 = ["casa", "loja", "wobbler", "carrinho"]
+    def trilha(cls, t, d, passos, ics_, trade, svg_):
+        li = "".join(f'<li style="--i:{j}">{ic(ics_[j], "dz-ic")}<span>{inl(p)}</span></li>' for j, p in enumerate(passos))
+        return (f'<section class="dz-f {cls} z"><div class="dz-h"><h3>{inl(t)}</h3><p>{inl(d)}</p></div><div class="dz-v">{svg_}<ol>{li}</ol></div><p class="dz-t"><b>Oportunidade do Trade</b>{inl(trade)}</p></section>')
+    reta = '<svg viewBox="0 0 940 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 30 H936" stroke="currentColor" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round" fill="none"/></svg>'
+    curva = '<svg viewBox="0 0 940 60" preserveAspectRatio="none" aria-hidden="true"><path d="M4 52 Q60 70 117 30 Q235 -52 352 30 Q470 112 587 30 Q705 -52 822 30 Q880 70 936 40" stroke="currentColor" stroke-width="4" stroke-dasharray="1 12" stroke-linecap="round" fill="none"/></svg>'
+    inner = (f'<div class="dz-cab z">{h2(x["titulo"])}</div>' + trilha("dz-1", *it[0], mk["destino"], ic1, mk["trade"][0], reta) + trilha("dz-2", *it[1], mk["descoberta"], ic2, mk["trade"][1], curva) + rodape(mk))
+    return pagina(x, "L-destino-descoberta", inner)
+
+def L_niveis(x):
+    mk = x["mk"]; li = ""
+    for j, (t, (q, r)) in enumerate(partes3(x["corpo"])):
+        ap, ex = [y.strip() for y in r.split("|")]
+        im = {2: '<img src="assets/img/fr/topdog-a.webp" alt="" loading="lazy"><img src="assets/img/fr/topdog-b.webp" alt="" loading="lazy"><img src="assets/img/fr/topdog-c.webp" alt="" loading="lazy">', 3: '<img src="assets/img/fr/topdog-b.webp" alt="" loading="lazy">'}.get(j, ic("cao", "nv-ic") if j == 0 else ic("comprimido", "nv-ic"))
+        li += f'<li style="--i:{j}"><div class="nv-f"><span>{j + 1}</span><div><b>{inl(t)}</b><p>{inl(q)}</p></div></div><p class="nv-a">{inl(ap)}</p><div class="nv-e">{im}<span>{inl(ex)}</span></div></li>'
+    inner = (f'<div class="nv-cab z">{h2(x["titulo"])}<p>{inl(mk["lead"][0])}</p></div><div class="nv-top z" aria-hidden="true"><span>Nível de decisão</span><span>O que apoia a escolha no PDV</span><span>Exemplo</span></div><ol class="nv-l z">{li}</ol>')
+    return pagina(x, "L-niveis", inner)
+
+def L_agentes(x):
+    mk = x["mk"]; ls = [[c.strip() for c in l.strip().strip("|").split("|")] for l in x["corpo"] if l.strip().startswith("|") and not re.match(r"^\|\s*:?-", l.strip())]
+    cab, rows = ls[0][1:], ls[1:]; I = ["vet", "conversa", "pessoa"]
+    top = "".join(f'<th scope="col">{inl(c)}</th>' for c in cab); tr = ""
+    for j, r in enumerate(rows):
+        cel = ""
+        for c, v in zip(cab, r[1:]):
+            p, d = v.split(":", 1); cel += f'<td data-th="{esc(c)}"><span class="ag-p {"dec" if p.startswith("Dec") else "inf"}">{p}</span>{inl(d.strip()[0].upper() + d.strip()[1:])}</td>'
+        tr += f'<tr style="--i:{j}"><th scope="row">{ic(I[j], "ag-ic")}<span>{inl(r[0])}</span></th>{cel}</tr>'
+    inner = (f'<div class="ag-cab z">{h2(x["titulo"])}<p>{inl(mk["lead"][0])}</p></div><table class="ag-t z"><thead><tr><td></td>{top}</tr></thead><tbody>{tr}</tbody></table>{nota_sf(mk, "ag-pil z")}{rodape(mk)}')
+    return pagina(x, "L-agentes", inner, "navy")
+
+CALOR = {1: ("#D7301F", 62), 2: ("#EF6C3A", 56), 3: ("#F9A03F", 50), 4: ("#FBC96B", 46)}   # 1 = maior importância no estudo
+
+def planta_svg(canal):
+    """planta de exemplo com mapa de calor: nível de importância de 1 a 4 do estudo de jornadas; o ponto azul é de marca e informação"""
+    N, PI, MV = "#072047", "#FBFAF7", "#E1E7EE"; W, H = 520, 740
+    t = lambda x, y, s, cls="pn-r": f'<text x="{x}" y="{y}" class="{cls}" text-anchor="middle">{s}</text>'
+    r = lambda x, y, w, h, f=MV, e=N, sw=2, rx=2: f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{f}" stroke="{e}" stroke-width="{sw}"/>'
+    par = lambda d: f'<path d="{d}" fill="none" stroke="{N}" stroke-width="6" stroke-linejoin="round"/>'
+    o = ['<defs>' + "".join(f'<radialGradient id="cl{canal}{k}"><stop offset="0" stop-color="{c}" stop-opacity=".92"/><stop offset=".45" stop-color="{c}" stop-opacity=".55"/><stop offset="1" stop-color="{c}" stop-opacity="0"/></radialGradient>' for k, (c, _) in CALOR.items()) + "</defs>",
+         r(13, 13, W - 26, H - 26, PI, N, 6, 4)]
+    if canal in ("petshop", "clinica"):
+        cl = canal == "clinica"
+        if not cl:
+            o += [r(13, 13, 180, 232, "#EEF1F5", N, 4), t(103, 124, "ESTOQUE"), r(205, 20, 290, 26), t(350, 84, "FARMÁCIA"), r(240, 140, 255, 30)]
+            caixa = (13, 258, 150, 128); calor = [(365, 33, 2), (300, 155, 2), (430, 155, 2), (58, 372, 1), (150, 336, 1), (310, 600, 3), (478, 470, 4)]; azul = [(310, 368), (395, 246), (498, 220), (285, 727)]
+            gon = (284, 386, 52, 200); cam = "M352 724 V650 H395 V212 H222 V434 H110"
+        else:
+            o += [r(13, 13, 180, 96, "#EEF1F5", N, 4), t(103, 66, "ESTOQUE"), r(13, 109, 180, 196, "#E9F3FA", N, 4), t(103, 134, "CONSULTÓRIO 1"), r(290, 13, 217, 150, "#E9F3FA", N, 4), t(398, 38, "CONSULTÓRIO 2"), r(300, 176, 195, 24), t(398, 232, "FARMÁCIA"), r(250, 268, 245, 28),
+                  r(74, 176, 58, 88, "#fff"), r(368, 78, 88, 44, "#fff")]
+            caixa = (13, 318, 150, 112); calor = [(103, 222, 1), (412, 100, 1), (430, 188, 2), (385, 282, 2), (140, 410, 1), (310, 640, 3), (478, 548, 4)]; azul = [(310, 426), (398, 356), (498, 326), (60, 520), (285, 727)]
+            gon = (284, 444, 52, 180); cam = "M352 724 V682 H398 V330 H222 V466 H110"
+            o += [r(24, 470 + k * 42, 34, 34, "#fff", "#8C99A8", 2, 9) for k in range(3)] + [t(112, 526, "ESPERA")]
+        cx, cy, cw, ch = caixa; o += [r(cx, cy, cw, ch, "#fff", N, 4), t(cx + 56, cy + 32, "CAIXA"), r(cx + 8, cy + ch - 22, cw - 18, 22), r(cx + cw - 24, cy + ch - 62, 24, 62)]
+        gx, gy, gw, gh = gon; o += [r(gx, gy, gw, gh), f'<path d="M{gx + gw / 2} {gy + 14} V{gy + gh - 14}" stroke="{N}" stroke-width="2"/>']
+        o += [r(466, 300 if not cl else 380, 34, 360 if not cl else 290), r(20, 560 if not cl else 640, 26, 150 if not cl else 70)]
+        ent = (250, 130); rot_g = t(gx + gw / 2, gy + gh + 60 if not cl else gy + gh + 62, "")
+    else:
+        o += [r(13, 13, W - 26, 140, "#EEF1F5", N, 4), t(260, 90, "ESTOQUE"), r(110, 160, 180, 22), r(306, 160, 189, 22), t(352, 226, "FARMÁCIA"), r(110, 296, 340, 32), t(200, 276, "BALCÃO E CAIXA"), r(462, 236, 34, 92),
+              r(160, 410, 62, 118), r(302, 410, 62, 118), r(160, 606, 66, 56), r(302, 606, 66, 56), r(20, 470, 34, 240), r(466, 470, 34, 240), t(262, 562, "ILHAS E GÔNDOLAS")]
+        calor = [(380, 171, 1), (262, 312, 1), (478, 300, 1), (193, 634, 2), (480, 540, 3), (38, 634, 4)]; azul = [(392, 396), (262, 727)]
+        cam = "M318 724 V690 H405 V360 H110 V460"; ent = (220, 130)
+    o.append(f'<rect x="{ent[0]}" y="{H - 19}" width="{ent[1]}" height="12" fill="{PI}"/>')
+    o += [f'<circle class="pn-c" style="--i:{j}" cx="{x}" cy="{y}" r="{CALOR[k][1]}" fill="url(#cl{canal}{k})"/>' for j, (x, y, k) in enumerate(calor)]
+    o.append(f'<path d="{cam}" fill="none" stroke="{N}" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" stroke-linejoin="round"/>')
+    o.append(f'<g class="pn-a"><circle r="11" fill="{N}" stroke="#fff" stroke-width="3.5"/><animateMotion dur="11s" repeatCount="indefinite" path="{cam}" rotate="0"/></g>')
+    o += [f'<g><circle cx="{x}" cy="{y}" r="16" fill="{CALOR[k][0]}" stroke="#fff" stroke-width="3"/><text x="{x}" y="{y + 6}" class="pn-n{" esc" if k > 2 else ""}" text-anchor="middle">{k}</text></g>' for x, y, k in calor]
+    o += [f'<g transform="translate({x} {y})"><circle r="14" fill="#007CC1" stroke="#fff" stroke-width="3"/><path d="M0 -6.4 L1.9 -2 6.6 -1.6 3 1.5 4.1 6.2 0 3.7 -4.1 6.2 -3 1.5 -6.6 -1.6 -1.9 -2 Z" fill="#fff"/></g>' for x, y in azul]
+    o.append(t(ent[0] + ent[1] / 2, H + 22, "ENTRADA E VITRINE"))
+    nome = {"petshop": "pet shop", "clinica": "pet shop com clínica", "agro": "agropecuária"}[canal]
+    return f'<svg class="pn-svg" viewBox="0 0 {W} {H + 32}" role="img" aria-label="Planta de exemplo de {nome} com o percurso do consumidor e os pontos de maior conversão">{"".join(o)}</svg>'
+
+def L_planta_canal(x):
+    mk = x["mk"]; canal = mk["canal"][0].strip(); lado = {"petshop": "dir", "clinica": "esq", "agro": "dir"}[canal]
+    lis = "".join(f'<li style="--i:{i}"><b>{inl(t)}</b><p>{inl(d)}</p></li>' for i, (t, d) in enumerate(itens(x["corpo"])))
+    leg = ('<div class="pn-leg"><p><b>Conversão</b> produto e oferta</p><ul>' + "".join(f'<li><i style="background:{CALOR[k][0]}">{k}</i></li>' for k in CALOR) + '</ul><small>maior para menor importância</small>'
+           f'<p class="pn-az"><i><svg viewBox="-8 -8 16 16" width="24" height="24"><path d="M0 -6.4 L1.9 -2 6.6 -1.6 3 1.5 4.1 6.2 0 3.7 -4.1 6.2 -3 1.5 -6.6 -1.6 -1.9 -2 Z" fill="#fff"/></svg></i><span><b>Consideração</b> marca e informação</span></p><p class="pn-pe"><i></i><span><b>Percurso</b> do Responsável Pet</span></p></div>').replace("produto e oferta", "produto e promoção")
+    inner = (f'<div class="pn-q z">{h2(x["titulo"])}<p class="lead">{inl(" ".join(l.strip() for l in prosa(x["corpo"])))}</p><h3>Oportunidades de conversão</h3><ol class="pn-l">{lis}</ol>{nota_sf(mk)}</div>'
+             f'<figure class="pn-f z">{planta_svg(canal)}</figure><aside class="pn-k z">{leg}</aside>{rodape(mk)}')
+    return pagina(x, f"L-planta-canal pn-{lado} pn-{canal}", inner, "n1" if canal == "clinica" else "papel")
 
 LAYOUTS = {k[2:]: v for k, v in globals().items() if k.startswith("L_")}
 

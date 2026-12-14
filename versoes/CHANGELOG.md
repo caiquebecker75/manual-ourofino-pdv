@@ -30,6 +30,32 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-09 | v17 | `2026-12-09_v17/` | `v17` | As fotomontagens dos materiais de PDV saíram: as três galerias do cap. 4 mostram um quadro "em desenvolvimento" no lugar de cada foto, com o nome e a explicação da peça. |
 | 2026-12-14 | v18 | `2026-12-14_v18/` | `v18` | Etapa 1 v3, com os ajustes pedidos pela Ourofino em 11/12 e 14/12: ordem nova dos capítulos, Responsável Pet, sell through, Produtos Foco, Custo-benefícios e vantagens, Pílula de Trade com mais destaque, glossário, script dos dois dias com comparativo. |
 | 2026-12-14 | v19 | `2026-12-14_v19/` | `v19` | Foto oficial da mochila nas ferramentas de trabalho e nome do WellPet corrigido. |
+| 2026-12-14 | v20 | `2026-12-14_v20/` | `v20` | Etapa 2 v2, com os ajustes pedidos pela Ourofino em 14/12: capítulo novo da Jornada do Shopper, capítulo da gôndola refeito com produtos reais, categorização e relação de MPDV com 19 peças. |
+
+## v20 · o que mudou em relação à v19 (etapa 2 v2, ajustes de 14/12)
+
+Pedidos da Ourofino no e-mail de 14/12.
+
+**Organizando a gôndola (cap. 10)**
+- Capa com o cachorro centralizado, título novo e subtítulos diretos.
+- Ruptura no lugar de buraco, com definição, o parágrafo sugerido e a fonte no rodapé.
+- Quatro pontos básicos: Disponível, Limpo, Frenteado e Na validade, com produtos reais e sem texto sobre imagem.
+- FIFO com a mesma ilustração e texto educativo. Frenteamento e blocagem em quadros, com o certo e o errado. Página nova de blocagem vertical e horizontal.
+- Zona mágica com gôndola em escala, de 1,30 m a 1,70 m, produtos reais e concorrentes em embalagem branca.
+- Três páginas novas de categorização: por que categorizar, loja não categorizada e categorizada, posicionamento dentro da categoria.
+- Antes e depois refeito com produtos reais e etiquetas só com R$.
+
+**MPDV (cap. 5)**
+- Relação com 19 peças em quatro grupos, cada uma com nome, objetivo e principal aplicação. Tabela de onde aplicar cada peça.
+- Sete peças com as fotos enviadas pela Ourofino e doze ilustradas com embalagens e artes reais, até chegarem as fotos.
+
+**Jornada do Shopper (cap. 4, novo)**
+- Canais prioritários, etapas da jornada, compra de destino e de descoberta, níveis de decisão, agentes de conversão e os três mapas de calor. Sem percentual de participação.
+
+**Guia e entregas**
+- Treze capítulos: do antigo 4 em diante, todos andaram um número. "Ruptura" e "zona mágica" valem nos outros capítulos também.
+- A etapa 2 v1 fica em `apresentacao/etapa-2/v1/`. A etapa 1 v3 fica travada como foi enviada.
+- Ferramentas novas: `tools/v6/frentes.py` (frentes das embalagens), `tools/v6/gondola.py` (gôndolas em SVG) e `tools/v6/mpdv_pecas.py` (peças de MPDV).
 
 ## v19 · o que mudou em relação à v18
 

@@ -5,18 +5,18 @@ Guia interativo de execução no ponto de venda para promotores, vendedores do d
 **Link ao vivo:** https://projetos.75lab.com.br/manual-ourofino-pdv/
 
 - Cronograma das 5 etapas de aprovação: `cronograma/`
-- Apresentação de cada etapa: `apresentacao/etapa-N/` (as versões anteriores da etapa 1 ficam em `apresentacao/etapa-1/v1/` e `v2/`; a etapa 2 está travada enquanto a Ourofino revisa)
+- Apresentação de cada etapa: `apresentacao/etapa-N/` (as versões anteriores ficam em `apresentacao/etapa-1/v1/` e `v2/` e em `apresentacao/etapa-2/v1/`; a etapa 1 está travada como foi enviada)
 - App de exemplo do relatório da visita: `app-relatorio/` · modelo para preencher à mão: `downloads/modelo-relatorio-visita.pdf`
 - Histórico e versões congeladas: `versoes/CHANGELOG.md`
 
 Abre no celular e no computador. O botão **PDF** gera a versão impressa em A4 paisagem. O botão **Revisão** mostra as notas que aguardam validação da Ourofino.
 
-## O que tem dentro (versão 19, 56 páginas diagramadas como livro)
+## O que tem dentro (versão 20, 70 páginas diagramadas como livro)
 
 - Pré-capa, capa, objetivo do guia, "Como utilizar o guia" e sumário. Toda dica do guia é uma **Pílula de Trade**: a pílula grande, para fora da caixa azul.
-- Ordem pedida pela Ourofino em dezembro de 2026: 1. O que é Trade Marketing · 2. Visitando o PDV · 3. Relacionamento, postura e quem decide · 4. Materiais de PDV (MPDV) · 5. Ponto natural e ponto extra · 6. Cross merchandising e cross sell · 7. Produtos Foco · 8. Custo-benefícios e vantagens · 9. O básico da gôndola · 10. Prateleira ideal · 11. Checklist e considerações finais · 12. Teste final.
+- Ordem pedida pela Ourofino em dezembro de 2026: 1. O que é Trade Marketing · 2. Visitando o PDV · 3. Relacionamento, postura e quem decide · 4. Jornada do Shopper · 5. Materiais de PDV (MPDV) · 6. Ponto natural e ponto extra · 7. Cross merchandising e cross sell · 8. Produtos Foco · 9. Custo-benefícios e vantagens · 10. Organizando a gôndola · 11. Prateleira ideal · 12. Checklist e considerações finais · 13. Teste final.
 - Vocabulário da Ourofino: Responsável Pet, sell in, sell out, sell through, MPDV, produtos foco.
-- Galeria dos materiais de PDV, produtos foco com a frase de balcão, comparadores de antes e depois e diagramas da operação.
+- Relação de 19 peças de MPDV, gôndolas montadas com as embalagens reais, mapas de calor por canal, produtos foco com a frase de balcão, comparadores de antes e depois e diagramas da operação.
 - Checklist da visita que fica salvo no celular e teste final com dez situações de loja, uma pergunta por vez.
 - Ensaio fotográfico próprio de cães e gatos nas cores da Ourofino, fotos de loja com as embalagens reais e ícones animados.
 - Cada página tem composição própria, com cabeço, fólio, legendas e notas de fonte, como num livro.

@@ -1,5 +1,5 @@
 ---
-cap: 11
+cap: 12
 parte: Fechamento
 titulo: Fechamento
 capa: nao
@@ -20,7 +20,7 @@ tempo: 8 min
 - Dei uma volta pela loja antes de mexer
 - Pedi licença antes de entrar atrás do balcão
 - Fotografei a prateleira antes
-- Corrigi o básico: falta, limpeza, frente, FIFO e preço
+- Corrigi o básico: ruptura, limpeza, frenteamento, FIFO e preço
 - Instalei o MPDV junto do produto, na espécie certa
 - Passei uma informação do produto foco ao balconista
 - Fotografei depois, do mesmo lugar
@@ -39,7 +39,7 @@ Quando não souber uma resposta, diga que vai ver e volte com a resposta oficial
 
 === quiz | Teste final
 @layout quiz
-? A loja comprou 12 caixas de Top Dog há dois meses e ainda tem 10 na prateleira de baixo. O que está acontecendo?
+? A loja comprou 12 unidades de Top Dog há dois meses e ainda tem 10 na prateleira de baixo. O que está acontecendo?
 - [x] O produto entrou na loja, mas quase não teve sell through
 - [ ] O sell through está alto, porque a loja comprou do distribuidor
 - [ ] A loja está com ruptura de Top Dog
@@ -56,39 +56,39 @@ Quando não souber uma resposta, diga que vai ver e volte com a resposta oficial
 > Preço e desconto são do time comercial. Você leva o pedido e volta com a resposta no dia combinado. (Capítulo 3)
 ? Numa clínica com petshop, onde vai o wobbler do Top Dog?
 - [ ] Na porta do consultório, onde todo mundo passa
-- [x] Na prateleira dos vermífugos, junto das caixas, com licença do veterinário responsável
+- [x] Na prateleira dos vermífugos, junto do produto, com licença do veterinário responsável
 - [ ] No vidro da vitrine, virado para a rua
-> Material trabalha junto do produto que anuncia. Na clínica, quem autoriza é o veterinário responsável, e a porta do consultório não recebe material. (Capítulo 4)
+> Material trabalha junto do produto que anuncia. Na clínica, quem autoriza é o veterinário responsável, e a porta do consultório não recebe material. (Capítulo 5)
 ? Você tem seis frascos de Herbalvet T.A. para a gôndola e para um display novo. A gôndola comporta seis. O que faz?
 - [ ] Divide: três na gôndola e três no display
 - [x] Enche a gôndola e monta o display só se a loja tiver estoque a mais
 - [ ] Coloca os seis no display, que chama mais atenção
-> O ponto extra só existe com o ponto natural cheio. Quem vai direto à gôndola não pode encontrar buraco. (Capítulo 5)
+> O ponto extra só existe com o ponto natural cheio. Quem vai direto à gôndola não pode encontrar ruptura. (Capítulo 6)
 ? Onde você coloca material do Banni 3 fora da farmácia?
 - [x] Na área de ração de gato e de areia sanitária
 - [ ] Na área de ração de cão, que tem mais movimento
 - [ ] Na área de brinquedos, perto do caixa
-> Quem compra ração ou areia de gato tem gato em casa. Material de gato nunca vai para a área de cão. (Capítulo 6)
+> Quem compra ração ou areia de gato tem gato em casa. Material de gato nunca vai para a área de cão. (Capítulo 7)
 ? Um Responsável Pet pergunta quantos comprimidos de WellPet dar ao cão dele. O que você faz?
 - [ ] Responde pelo peso que a pessoa contou
 - [x] Mostra a faixa de peso na embalagem e encaminha a dúvida ao veterinário
 - [ ] Pede ao balconista que calcule a dose
-> Quantidade e uso para um animal específico são assunto do veterinário. Você mostra a embalagem e encaminha. (Capítulo 7)
+> Quantidade e uso para um animal específico são assunto do veterinário. Você mostra a embalagem e encaminha. (Capítulo 8)
 ? Na ficha do Banni 3, qual destas frases é a vantagem?
 - [ ] É um spot on com praziquantel, moxidectina e fipronil, feito para gatos
 - [ ] Para gato que não aceita comprimido, a proteção vai na pele
 - [x] Um produto só contra vermes redondos e chatos, pulgas, piolhos e sarna de ouvido
-> A primeira frase diz o que o produto é (característica). A segunda diz o que muda para o gato e o Responsável Pet (benefício). A vantagem é o motivo para escolher este produto. (Capítulo 8)
-? Ao repor a prateleira de Top Dog, onde ficam as caixas com a validade mais próxima?
-- [x] Na frente, para saírem primeiro
-- [ ] No fundo, para a frente ficar com as caixas novas
-- [ ] Em qualquer posição, desde que estejam de frente
-> É o FIFO: primeiro que entra, primeiro que sai. A validade mais próxima na frente evita produto vencido na prateleira. (Capítulo 9)
+> A primeira frase diz o que o produto é (característica). A segunda diz o que muda para o gato e o Responsável Pet (benefício). A vantagem é o motivo para escolher este produto. (Capítulo 9)
+? Ao repor a prateleira de Top Dog, onde ficam os produtos com a validade mais próxima?
+- [x] À frente, para saírem primeiro
+- [ ] No fundo, para a frente ficar com o novo lote
+- [ ] Em qualquer posição, desde que estejam frenteados
+> É o FIFO: primeiro que entra, primeiro que sai. A validade mais próxima na frente evita produto vencido na prateleira. (Capítulo 10)
 ? A farmácia da clínica tem uma prateleira só. Como você organiza os produtos da Ourofino?
 - [ ] Do jeito que estava, porque não dá para fazer nada
 - [ ] Copia a prateleira ideal do guia, cortando o que não couber
 - [x] Agrupa por necessidade e separa cão de gato
-> Com pouco espaço, valem as regras um e cinco. O balconista acha rápido, e ninguém leva o produto errado. (Capítulo 10)
+> Com pouco espaço, valem as regras um e cinco. O balconista acha rápido, e ninguém leva o produto errado. (Capítulo 11)
 
 === contracapa | Tá bem cuidado
 @layout contracapa
