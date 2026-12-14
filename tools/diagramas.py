@@ -18,9 +18,9 @@ def ic(nome, s=44):
 
 def caminho_produto():
     etapas = [("fabrica", "Ourofino", "fabrica o produto"), ("caminhao", "Distribuidor", "compra, estoca e entrega"),
-              ("loja", "Loja", "expõe, orienta e vende"), ("tutor", "Tutor", "leva para casa e usa no pet")]
-    setas = ["abastecimento", "sell-in", "sell-out"]
-    h = ['<div class="dg dg-caminho" role="img" aria-label="Caminho do produto da Ourofino até o tutor">']
+              ("loja", "Loja", "expõe, orienta e vende"), ("tutor", "Responsável Pet", "leva para casa e usa no pet")]
+    setas = ["abastecimento", "sell in", "sell out"]
+    h = ['<div class="dg dg-caminho" role="img" aria-label="Caminho do produto da Ourofino até o Responsável Pet">']
     for i, (icn, t, s) in enumerate(etapas):
         h.append(f'<div class="cam-no"><span class="cam-ic">{ic(icn, 46)}</span><b>{t}</b><small>{s}</small></div>')
         if i < 3:
@@ -63,7 +63,7 @@ def fifo():
         s.append('</g>')
     s.append(f'<g class="ff-sai"><path d="M66 140 h-40" stroke="{VERDE}" stroke-width="2.4" marker-end="url(#pontav)"/></g>')
     s.append(f'<g class="ff-entra"><path d="M748 140 h-40" stroke="{NAVY}" stroke-width="2" marker-end="url(#ponta)"/></g>')
-    s.append(f'<text class="ff-t1" x="20" y="270" font-size="15" fill="{VERDE}" font-weight="700" font-family="Poppins, sans-serif">← o tutor leva a da frente</text>')
+    s.append(f'<text class="ff-t1" x="20" y="270" font-size="15" fill="{VERDE}" font-weight="700" font-family="Poppins, sans-serif">← o cliente leva a da frente</text>')
     s.append(f'<text class="ff-t2" x="740" y="270" font-size="15" fill="{NAVY}" font-weight="700" text-anchor="end" font-family="Poppins, sans-serif">o lote novo entra por trás ←</text>')
     s.append(f'<defs><marker id="ponta" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{NAVY}"/></marker>'
              f'<marker id="pontav" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="{VERDE}"/></marker></defs>')
@@ -91,7 +91,7 @@ def blocagem():
 
 def cbv():
     d = [("C", "Característica", "O que o produto é ou tem.", "Comprimido palatável."),
-         ("B", "Benefício", "O que isso faz pelo pet e pelo tutor.", "O cão aceita sem briga, e o tutor dá em casa sem estresse."),
+         ("B", "Benefício", "O que isso faz pelo pet e pelo Responsável Pet.", "O cão aceita sem briga, e o Responsável Pet dá em casa sem estresse."),
          ("V", "Vantagem", "Por que escolher este.", "Até 45 dias de proteção com um comprimido.")]
     h = ['<div class="dg dg-cbv">']
     for i, (l, t, s, ex) in enumerate(d):
@@ -158,7 +158,7 @@ def planta(setas=False):
         # caminho do tutor: entra, passa pela ração e pelos corredores e chega ao balcão
         s.append(f'<defs><marker id="mt" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M0 0 L14 7 L0 14 z" fill="{NAVY}"/></marker></defs>')
         s.append(f'<path d="{rota([(100, 462), (100, 330), (172, 330), (172, 225), (318, 225), (318, 330), (470, 330), (470, 415), (512, 415)], 18)}" fill="none" stroke="{NAVY}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" marker-end="url(#mt)"/>')
-        s.append(f'<text x="182" y="352" font-size="14" font-weight="700" fill="{NAVY}" font-family="Poppins, sans-serif">caminho do tutor</text>')
+        s.append(f'<text x="182" y="352" font-size="14" font-weight="700" fill="{NAVY}" font-family="Poppins, sans-serif">caminho do Responsável Pet</text>')
     if setas:
         s.append(f'<defs><marker id="sm" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="{VERDE}"/></marker>'
                  f'<marker id="ss" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0 0 L12 6 L0 12 z" fill="{AZUL}"/></marker></defs>')
@@ -182,7 +182,7 @@ def planta(setas=False):
                  ("4", "ss", "Top Dog + Herbalvet T.A.", "vermífugo para o cão e desinfetante para o ambiente onde ele vive"),
                  ("5", "ss", "EnziClim + Herbalvet T.A.", "os dois cuidam do ambiente, lado a lado na gôndola")]
         li = "".join(f'<li><span class="n {c}">{n}</span><b>{t}</b> {d}</li>' for n, c, t, d in itens)
-        leg = ('<div class="dg-leg"><div><span class="leg-t"><i class="l-sm"></i>Cross merchandising</span><small>o material fica na área e leva o tutor até a farmácia</small></div>'
+        leg = ('<div class="dg-leg"><div><span class="leg-t"><i class="l-sm"></i>Cross merchandising</span><small>o material fica na área e leva o Responsável Pet até a farmácia</small></div>'
                '<div><span class="leg-t"><i class="l-ss"></i>Cross selling</span><small>produtos que combinam, oferecidos juntos</small></div>'
                f'<ol class="leg-lista">{li}</ol></div>')
     return ('<div class="dg dg-planta"><div class="dg-rolagem">' + "".join(s) + '</div><p class="dg-dica-rol">Arraste para o lado para ver a planta inteira.</p>' + leg + '</div>')

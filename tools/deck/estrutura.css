@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ---------- modo paisagem: palco escalado, um slide por vez */
 .paisagem body{overflow:hidden;background:var(--fundo-palco)}
-.paisagem .rolo{position:fixed;inset:0 0 64px 0;overflow:hidden}
+.paisagem .rolo{position:fixed;inset:0 0 64px 0;overflow:hidden;overflow:clip}
 .paisagem .palco{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--esc,1));transform-origin:center}
 .paisagem .slide{position:absolute;inset:0;width:1600px;height:900px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s,transform .45s cubic-bezier(.2,.7,.2,1);transform:translateX(28px)}
 .paisagem .slide.antes{transform:translateX(-28px)}

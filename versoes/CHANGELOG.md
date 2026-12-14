@@ -28,6 +28,28 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-09 | v15 | `2026-12-09_v15/` | `v15` | O guia e as apresentações só abrem deitados: no celular em pé aparece o aviso para virar o celular. A leitura na vertical saiu. |
 | 2026-12-09 | v16 | `2026-12-09_v16/` | `v16` | Etapa 2 com os materiais de PDV reais da Ourofino: nove fotos de loja montadas com as peças enviadas em 08/12, zona mágica de 1,30 m a 1,70 m do PDV Master, pet shop com clínica e sem a página do wobbler na porta do consultório. |
 | 2026-12-09 | v17 | `2026-12-09_v17/` | `v17` | As fotomontagens dos materiais de PDV saíram: as três galerias do cap. 4 mostram um quadro "em desenvolvimento" no lugar de cada foto, com o nome e a explicação da peça. |
+| 2026-12-14 | v18 | `2026-12-14_v18/` | `v18` | Etapa 1 v3, com os ajustes pedidos pela Ourofino em 11/12 e 14/12: ordem nova dos capítulos, Responsável Pet, sell through, Produtos Foco, Custo-benefícios e vantagens, Pílula de Trade com mais destaque, glossário, script dos dois dias com comparativo. |
+
+## v18 · o que mudou em relação à v17 (etapa 1 v3, ajustes de 11/12 e 14/12)
+
+Pedidos da Ourofino na reunião de 11/12, no e-mail do mesmo dia e na lista de 14/12.
+
+**No guia todo**
+- Termos: tutor virou Responsável Pet (nas falas, cliente); sell-out efetivo virou sell through; sell in e sell out sem hífen; CBV virou Custo-benefícios e vantagens; produtos heróis virou Produtos Foco; kit virou ferramentas de trabalho; material de PDV ganhou a sigla MPDV.
+- Capítulos na ordem pedida, de 1 a 12. Saíram os 10 de cada categoria (fichas guardadas em `conteudo-v6/_reserva/`) e o bloco Top 10 do relatório.
+- Pílula de Trade: pílula grande, para fora da caixa azul, texto branco. As dicas em amarelo e os "lembre-se" também viraram Pílula.
+- NEOPet saiu das páginas da etapa 1 e do app de exemplo.
+
+**Etapa 1**
+- Como utilizar o guia: textos novos de celular, treinamento, Pílula e teste final.
+- Cap. 1: abre com "transformar estratégia em ação de venda" e o desenho Marketing, Trade e Vendas. O dado de 41% foi para o cap. 5. Glossário com dez palavras. Caminho do produto com o papel do trade no giro e do promotor como elo.
+- Cap. 2: frase de abertura nova; ferramentas de trabalho (camiseta, crachá, celular, mochila e MPDV); 3 ou mais lojas no mesmo dia, com a observação das regiões; scripts de gestão e de abordagem no mesmo formato, com a entrada na loja marcada; página nova com as duas jornadas lado a lado; situações de entrada de loja com falas refeitas; coleta de informações mais ampla; sem citar aplicativo.
+- Fotos reais do PDV montado, enviadas em 14/12, no caminho do produto e no registro da visita.
+
+**Motor e entregas**
+- Link para uma página não desloca mais a tela para o lado. PDF sem blocos cinza no lugar das sombras no Mac e no iPhone.
+- A etapa 1 v2 fica em `apresentacao/etapa-1/v2/`. A etapa 2 fica travada (`congelada=True` no `etapas.py`) enquanto a Ourofino revisa.
+- As etapas do cronograma aceitam capítulos que não são vizinhos: 2 = caps. 4 e 9, 3 = caps. 3, 5 e 6, 4 = caps. 7 e 8, 5 = cap. 10 e fechamento.
 
 ## v17 · o que mudou em relação à v16 (fotos de MPDV em desenvolvimento)
 

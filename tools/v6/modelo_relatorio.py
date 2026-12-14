@@ -46,8 +46,8 @@ td{{height:20px;border:1px solid #C9D1DB}}
 <div class="op">{caixa("Check-in feito")}{caixa("Foto da fachada")}{caixa("Foto do status inicial do setor")}</div>
 <p class="nota">Foto de frente, a dois passos, sem pessoas no quadro. A foto do check-out sai do mesmo lugar.</p>
 
-<h2><i>1</i>Top 10 produtos</h2>
-<table><tr><th style="width:36%">Produto</th><th>Tem na gôndola?</th><th>Frentes</th><th style="width:30%">Observação</th></tr>{linhas(10, 4)}</table>
+<h2><i>1</i>Produtos Foco</h2>
+<table><tr><th style="width:36%">Produto</th><th>Tem na gôndola?</th><th>Frentes</th><th style="width:30%">Observação</th></tr>{linhas(7, 4)}</table>
 
 <h2><i>2</i>Materiais de PDV</h2>
 <table><tr><th style="width:34%">Material</th><th>Já estava na loja</th><th>Positivado hoje</th><th>Retirado (campanha acabou)</th></tr>{linhas(4, 4)}</table>
@@ -65,7 +65,7 @@ td{{height:20px;border:1px solid #C9D1DB}}
 <div class="grade"><div class="f">Quantas pessoas da loja</div><div class="f" style="grid-column:span 2">Produto do treinamento</div></div>
 
 <h2><i>6</i>Abordagem</h2>
-<div class="grade"><div class="f">Tutores abordados</div><div class="f">Interesse: baixo, médio ou alto</div><div class="f">Gerou venda? Quantas?</div></div>
+<div class="grade"><div class="f">Responsáveis Pet abordados</div><div class="f">Interesse: baixo, médio ou alto</div><div class="f">Gerou venda? Quantas?</div></div>
 
 <h2><i>7</i>Ponto extra e ações</h2>
 <div class="op">{caixa("Ponta de gôndola")}{caixa("Ilha")}{caixa("Balcão")}{caixa("Checkout")}{caixa("Cross")}{caixa("Nenhum")}</div>
@@ -80,7 +80,7 @@ td{{height:20px;border:1px solid #C9D1DB}}
 <div class="f">Combinado com a loja e o que fazer na próxima visita</div><div class="lin"></div>
 <h2>Avisar o supervisor</h2>
 <div class="op">{caixa("Falta repetida sem estoque")}{caixa("Produto vencido")}{caixa("Loja não deixou trabalhar")}{caixa("Outro assunto")}</div>
-<p class="rod">Guia de Execução no PDV · Ourofino · modelo genérico de relatório de visita. Os oito blocos seguem os questionários do aplicativo de visitas. Quem usa o aplicativo registra os mesmos blocos nele.</p>
+<p class="rod">Guia de Execução no PDV · Ourofino · modelo genérico de relatório de visita. Registre a visita conforme a orientação da operação.</p>
 </body></html>"""
 
 def main():

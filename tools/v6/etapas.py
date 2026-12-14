@@ -27,21 +27,21 @@ ETAPAS = [
     # "o que é trade" vira o capítulo 1 e a visita o capítulo 2. A etapa 1 foi apresentada em 04/12 (v1) e volta ajustada em 11/12 (v2).
     dict(n=1, nome="Abertura, trade e a visita", caps=["00", "01", "02"], cor="#10AD31", tinta="#072047",
          envio="2026-12-04", retorno="2026-12-04", check="2026-12-11", apresentacao=True,
-         nota_retorno="retorno dado na reunião de 04/12", situacao="v2 com os ajustes em 11/12",
-         versoes=[("v1", "2026-12-04", "apresentacao/etapa-1/v1/"), ("v2", "2026-12-11", "apresentacao/etapa-1/")],
+         nota_retorno="retorno dado nas reuniões de 04/12 e 11/12", situacao="v3 com os ajustes de 11/12 e 14/12",
+         versoes=[("v1", "2026-12-04", "apresentacao/etapa-1/v1/"), ("v2", "2026-12-11", "apresentacao/etapa-1/v2/"), ("v3", "2026-12-14", "apresentacao/etapa-1/")],
          conferir=["Se a pré-capa, a capa e o objetivo do guia estão no tom institucional da Ourofino.",
-                   "Se a ordem nova faz sentido: primeiro o que é trade, depois a visita.",
-                   "Se a definição de trade e as palavras sell-in, sell-out e sell-out efetivo estão como no treinamento PRO Trade.",
-                   "Se o kit, os dois tipos de dia e os scripts PRO Trade batem com o que o time faz hoje.",
-                   "Se o relatório da visita cobre os blocos que vocês pedem."],
+                   "Se a ordem nova dos doze capítulos, no sumário, é a que vocês pediram.",
+                   "Se a definição de Trade Marketing e as dez palavras do glossário estão como vocês usam.",
+                   "Se as ferramentas de trabalho, os dois tipos de visita e os scripts PRO Trade batem com o que o time faz hoje.",
+                   "Se as falas das situações de entrada de loja soam naturais para quem está na rota.",
+                   "Se a Pílula de Trade ficou com o destaque que vocês pediram."],
          # 08/12: chegaram os scripts PRO Trade, os questionários, as fotos dos materiais de PDV e os vídeos de treinamento
-         precisa=[("2026-12-08", "Fotos da mochila e da camiseta do kit"),
-                  ("2026-12-09", "Logo da Pílula de Trade em vetor"),
-                  ("2026-12-09", "Arte do PDV montado no lançamento de trade"),
-                  ("2026-12-09", "Lista do top 10 produtos do mês, se quiserem a lista real no app de exemplo do relatório")]),
-    dict(n=2, nome="O básico e os materiais", caps=["03", "04"], cor="#007CC1", tinta="#fff",
+         # 14/12: chegaram as fotos do PDV montado, que entraram no caminho do produto e no registro da visita
+         precisa=[("2026-12-16", "Foto da mochila e da camiseta oficiais"),
+                  ("2026-12-16", "Logo da Pílula de Trade em vetor")]),
+    dict(n=2, nome="O básico e os materiais", caps=["04", "09"], cor="#007CC1", tinta="#fff", congelada=True, situacao="em revisão na Ourofino",   # travada em 14/12: a Ourofino revisa a versão enviada em 11/12; tirar o congelada quando o retorno entrar
          envio="2026-12-11", retorno="2026-12-16", check="2027-01-12", apresentacao=True,
-         nota_retorno="antes do recesso, que vai de 18/12 a 11/01",
+         nota_retorno="antes do recesso, que vai de 18/12 a 11/01. As páginas seguem a ordem enviada em 11/12",
          versoes=[("v1", "2026-12-11", "apresentacao/etapa-2/")],
          # 09/12: fotos de loja montadas com as peças reais que a Ourofino mandou em 08/12; zona mágica do PDV Master
          conferir=["Se o básico da gôndola (os 4 itens, FIFO, frente, blocagem e a zona mágica) é o que vocês pedem na loja.",
@@ -49,22 +49,21 @@ ETAPAS = [
                    "Se o pet shop com clínica está bem retratado: onde entra material e onde não entra."],
          precisa=[("2026-12-16", "Como o time usa as molduras de Top Dog e Linha Bris"),
                   ("2026-12-16", "Fotos do stopper, do clip strip e das peças das próximas campanhas")]),
-    dict(n=3, nome="Na loja toda e as pessoas", caps=["05", "06", "07"], cor="#20D5F2", tinta="#072047",
+    dict(n=3, nome="Na loja toda e as pessoas", caps=["03", "05", "06"], cor="#20D5F2", tinta="#072047",
          envio="2027-01-12", retorno="2027-01-14", check="2027-01-15",
-         conferir=["Se a diferença entre cross merchandising e cross selling ficou clara.",
+         conferir=["Se a diferença entre cross merchandising e cross sell ficou clara.",
                    "Se os pares de cross que aparecem podem ser usados.",
                    "Se a regra do ponto extra (gôndola cheia primeiro) é a mesma de vocês.",
                    "Se o tom de relacionamento e quem decide batem com cada tipo de loja."],
          precisa=[("2027-01-12", "Pares de cross que podem e que não podem"),
                   ("2027-01-12", "Matriz de quem decide em cada tipo de loja")]),
-    dict(n=4, nome="O produto", caps=["08", "09"], cor="#072047", tinta="#fff",
+    dict(n=4, nome="O produto", caps=["07", "08"], cor="#072047", tinta="#fff",
          envio="2027-01-15", retorno="2027-01-20", check="2027-01-22",
-         conferir=["Se o CBV de cada produto usa as palavras que a Ourofino aprova.",
-                   "Se os heróis e os 10 de cada categoria são esses, e nesta ordem.",
+         conferir=["Se o custo-benefício e as vantagens de cada produto usam as palavras que a Ourofino aprova.",
+                   "Se os produtos foco são esses, e nesta ordem.",
                    "Se os medicamentos podem aparecer no material do promotor, e com que texto.",
                    "Se o que pode e o que não pode dizer cobre as dúvidas do balcão."],
-         precisa=[("2027-01-12", "Lista oficial de produtos heróis"),
-                  ("2027-01-12", "Ranking dos 10 de cada categoria no canal petshop"),
+         precisa=[("2027-01-12", "Lista oficial dos produtos foco"),
                   ("2027-01-12", "Aprovação do regulatório para os medicamentos")]),
     dict(n=5, nome="Prateleira ideal e fechamento", caps=["10", "FIM"], cor="#0A7F23", tinta="#fff",
          envio="2027-01-22", retorno="2027-01-27", check="2027-01-29",
@@ -97,7 +96,7 @@ CAMPO = ("2026-12-08", "Rota de campo da 75 LAB com o time de trade (terça 08/1
 G_INI, G_FIM = dt.date(2026, 11, 23), dt.date(2027, 3, 7)   # janela da linha do tempo (segunda a domingo)
 
 NOME_CAP = {"00": "Abertura: pré-capa, capa, objetivo, como acessar e sumário",
-            "FIM": "Fechamento: considerações, checklist, teste e contracapa"}
+            "FIM": "Checklist, considerações finais, teste final e contracapa"}
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
 MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
@@ -110,6 +109,34 @@ def limpa(h): return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h
 
 
 # ---------------------------------------------------------------- leitura do guia construído
+def faixas(slides):
+    """[(de, até)] das páginas da etapa; desde a v18 uma etapa pode juntar capítulos que não são vizinhos"""
+    out = []
+    for s in slides:
+        if out and s["pg"] == out[-1][1] + 1: out[-1][1] = s["pg"]
+        else: out.append([s["pg"], s["pg"]])
+    return out
+
+
+def pgs_txt(slides):
+    t = ["%d" % a if a == b else "%d a %d" % (a, b) for a, b in faixas(slides)]
+    return t[0] if len(t) == 1 else ", ".join(t[:-1]) + " e " + t[-1]
+
+
+def le_congelada(n):
+    """telas da apresentação que já está com a Ourofino: o cronograma mostra as páginas e os pontos dela, não os do guia novo"""
+    s = open(os.path.join(R, "apresentacao", f"etapa-{n}", "index.html"), encoding="utf-8").read()
+    corpo = s[s.index('<main class="palco">'):s.index("</main>")]
+    slides = []
+    for p in corpo.split("<section ")[1:]:
+        tag = p[:p.index(">")]; at = lambda k: (re.search(k + r'="([^"]*)"', tag) or [None, ""])[1]
+        cap_nome = html.unescape(at("data-cap-nome")); cls = at("class")
+        slides.append(dict(pg=int(at("data-pg")), html="", cls=cls, id=at("id"), cap=at("data-cap"), cap_nome=cap_nome,
+                           titulo=titulo(cls, p) or re.sub(r"^\d+\.\s*", "", cap_nome),
+                           notas=[limpa(x) for x in re.findall(r'<aside class="validar"><b>[^<]*</b>(.*?)</aside>', p, re.S)]))
+    return slides
+
+
 def le_guia():
     s = open(os.path.join(R, "index.html"), encoding="utf-8").read()
     abre = '<main class="palco">'
@@ -188,6 +215,8 @@ def monta_etapas(guia):
         e["slides"] = [s for s in guia["slides"] if s["cap"] in caps]
         if not e["slides"]: sys.exit(f"etapa {e['n']} ficou sem slides: confira ETAPAS[].caps")
         usados |= {s["pg"] for s in e["slides"]}
+        if e.get("congelada"): e["slides"] = le_congelada(e["n"])
+        e["pgs"] = pgs_txt(e["slides"])
         e["de"], e["ate"] = e["slides"][0]["pg"], e["slides"][-1]["pg"]
         grupos = []
         for s in e["slides"]:
@@ -203,7 +232,7 @@ def monta_etapas(guia):
     if fora: print("  aviso: páginas fora de qualquer etapa:", fora)
     for e in ETAPAS:
         nn = len(e["notas"])
-        print(f"  etapa {e['n']} · {e['nome']}: páginas {e['de']} a {e['ate']} ({len(e['slides'])} slides, {nn} nota{'' if nn == 1 else 's'})")
+        print(f"  etapa {e['n']} · {e['nome']}: páginas {e['pgs']} ({len(e['slides'])} slides, {nn} nota{'' if nn == 1 else 's'})")
 
 
 # ---------------------------------------------------------------- apresentação de cada etapa
@@ -420,7 +449,7 @@ def card_etapa(e, n_tot):
         acao = f'<div class="et-ac"><p class="et-espera"><i></i>A apresentação desta etapa entra aqui na {dsem(e["envio"])}, no touchpoint.</p></div>'
     return (f'<article class="et" id="etapa-{e["n"]}" style="--c:{e["cor"]};--t:{e["tinta"]}" data-envio="{e["envio"]}" data-check="{e["check"]}">'
             f'<header class="et-cab"><div class="et-num"><span>etapa</span><b>{e["n"]}</b><small>de {n_tot}</small></div>'
-            f'<div class="et-tt"><p class="et-pg">páginas {e["de"]} a {e["ate"]} · {len(e["slides"])} páginas</p><h3>{esc(e["nome"])}</h3><span class="et-sit{" on" if ap else ""}">{esc(sit)}</span></div>'
+            f'<div class="et-tt"><p class="et-pg">páginas {e["pgs"]} · {len(e["slides"])} páginas</p><h3>{esc(e["nome"])}</h3><span class="et-sit{" on" if ap else ""}">{esc(sit)}</span></div>'
             f'<ul class="ec">{caps}</ul><span class="et-agora" hidden>nesta semana</span></header>'
             f'{datas}'
             f'<div class="eg{" eg3" if prec else ""}"><section class="eb"><h4>O que conferir</h4><ul class="eo">{conf}</ul></section>'
@@ -883,7 +912,7 @@ JS_CRONO = r"""
     function texto(){
       var L=[], tit=function(pg){ var p=E.paginas.filter(function(x){return String(x.pg)===String(pg);})[0]; return p?p.titulo:""; };
       L.push("Guia de Execução no PDV · Ourofino");
-      L.push("Retorno da etapa "+n+" de "+DADOS.total+": "+E.nome+" (páginas "+E.de+" a "+E.ate+")");
+      L.push("Retorno da etapa "+n+" de "+DADOS.total+": "+E.nome+" (páginas "+E.pgs+")");
       L.push("");
       L.push("Situação: "+(st.sit||"(marque Aprovada, Aprovada com ajustes ou Refazer)"));
       var aj=st.linhas.filter(function(l){return (l.txt||"").trim();}).slice().sort(function(a,b){return (+a.pg||999)-(+b.pg||999);});
@@ -924,7 +953,7 @@ def cronograma(guia):
     total = len(guia["slides"])
     a, b = FINAIS
     dados = dict(total=n_tot, janelas=janelas(), etapas=[
-        dict(n=e["n"], nome=e["nome"], de=e["de"], ate=e["ate"],
+        dict(n=e["n"], nome=e["nome"], pgs=e["pgs"],
              paginas=[dict(pg=s["pg"], titulo=s["titulo"]) for s in e["slides"]],
              notas=[dict(pg=x["pg"], curto=(x["texto"][:70].rsplit(" ", 1)[0] + "…") if len(x["texto"]) > 70 else x["texto"]) for x in e["notas"]])
         for e in ETAPAS])
@@ -1032,7 +1061,8 @@ def main():
     print(f"guia: {len(guia['slides'])} slides · {guia['versao']}")
     monta_etapas(guia)
     for e in ETAPAS:
-        if e.get("apresentacao"): apresentacao(e, guia, len(ETAPAS))
+        if e.get("congelada"): print(f"  apresentacao/etapa-{e['n']}/: travada, {len(e['slides'])} telas sem mudança")
+        elif e.get("apresentacao"): apresentacao(e, guia, len(ETAPAS))
     cronograma(guia)
     print("  cronograma/index.html")
 

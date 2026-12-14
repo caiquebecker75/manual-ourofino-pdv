@@ -84,7 +84,7 @@
     var h = location.hash.slice(1); if (!h) return false;
     var el = d.getElementById(h); var s = el && (el.classList.contains("slide") ? el : el.closest(".slide"));
     if (!s) return false; var i = slides.indexOf(s);
-    if (de.classList.contains("paisagem")) marcar(i, "hash"); else s.scrollIntoView();
+    if (de.classList.contains("paisagem")) { marcar(i, "hash"); var r = palco.parentNode; r.scrollLeft = 0; r.scrollTop = 0; } else s.scrollIntoView();
     return true;
   }
   addEventListener("hashchange", doHash);

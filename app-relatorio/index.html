@@ -148,7 +148,7 @@ textarea{min-height:76px;resize:vertical}
     <p class="lead">Este app imita o aplicativo de visitas para você treinar. Toque em uma área e depois em uma pergunta: aqui ao lado aparece para que ela serve e quem usa a sua resposta. Nada do que você preencher sai deste aparelho.</p>
     <div class="bts">
       <a class="bt" href="../downloads/modelo-relatorio-visita.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar o relatório para preencher à mão</a>
-      <a class="bt sec" href="../#cap02-5">Voltar ao guia</a>
+      <a class="bt sec" href="../#cap02-7">Voltar ao guia</a>
     </div>
     <div class="porque" id="porque">
       <div class="pq-area" id="pq-area">Como usar</div>
@@ -192,13 +192,13 @@ const AREAS = [
      uso:'O supervisor compara a foto de entrada com a de saída e reconhece o trabalho feito.',
      dica:'De frente, a dois passos, sem pessoas no quadro. <b>Guarde o lugar</b>: a foto do check-out sai do mesmo ponto.'}
   ]},
-  {id:'top10', nome:'Top 10 produtos', ic:'estrela', resumo:'Quais dos dez principais estão na loja', perguntas:[
+  {id:'top10', nome:'Produtos Foco', ic:'estrela', resumo:'Quais estão na gôndola', perguntas:[
     {t:'Quais produtos estão na gôndola?', tipo:'presenca',
-     por:'Os dez produtos principais são os que mais vendem. Se um deles falta, o tutor não acha e leva outro.',
-     uso:'O time de trade acompanha a presença dos principais produtos de loja em loja.',
+     por:'Os produtos foco ganham mais atenção em cada visita. Se um deles falta, o Responsável Pet não acha e leva outro.',
+     uso:'O time de trade acompanha a presença dos produtos foco de loja em loja.',
      dica:'Nesta loja de exemplo a lista é ilustrativa. No aplicativo de visitas, vale a lista do mês.'},
     {t:'Quantas frentes tem cada produto?', tipo:'frentes',
-     por:'Frente é cada embalagem virada para o corredor. Mais frentes, mais o tutor enxerga o produto.',
+     por:'Frente é cada embalagem virada para o corredor. Mais frentes, mais o Responsável Pet enxerga o produto.',
      uso:'O time de trade acompanha o espaço da Ourofino na gôndola.',
      dica:'Conte só as embalagens da <b>primeira fila</b>, viradas para o corredor.'}
   ]},
@@ -215,7 +215,7 @@ const AREAS = [
   ]},
   {id:'ruptura', nome:'Ruptura', ic:'alerta', resumo:'O que falta na gôndola', perguntas:[
     {t:'Algum produto Ourofino está em falta?', tipo:'opcoes', op:['Não','Sim'],
-     por:'Produto que falta na prateleira é venda perdida: o tutor não acha e leva outro.',
+     por:'Produto que falta na prateleira é venda perdida: o Responsável Pet não acha e leva outro.',
      uso:'A falta vira pedido de reposição para a loja e alerta para o vendedor e o distribuidor.'},
     {t:'O que falta tem no estoque da loja?', tipo:'opcoes', op:['Tem, já repus','Tem, não deixaram repor','Não tem','Não falta nada'],
      por:'Separa dois problemas diferentes: produto esquecido no estoque ou produto que precisa de pedido.',
@@ -239,17 +239,17 @@ const AREAS = [
     {t:'Com quem e sobre qual produto', tipo:'texto', ph:'Ex.: dois balconistas, produto foco do mês',
      por:'O produto e a função de quem participou mostram o alcance do treinamento.', uso:'Ajuda a planejar o próximo treinamento na loja.'}
   ]},
-  {id:'abordagem', nome:'Abordagem', ic:'pessoas', resumo:'Quantos tutores, o interesse e se virou venda', perguntas:[
-    {t:'Quantos tutores você abordou?', tipo:'numero',
+  {id:'abordagem', nome:'Abordagem', ic:'pessoas', resumo:'Quantas pessoas, o interesse e se virou venda', perguntas:[
+    {t:'Quantos Responsáveis Pet você abordou?', tipo:'numero',
      por:'O número de conversas mostra o tamanho do trabalho do dia.', uso:'A Ourofino compara lojas e dias com mais movimento.'},
-    {t:'Nível de interesse dos tutores', tipo:'opcoes', op:['Baixo','Médio','Alto'],
+    {t:'Nível de interesse dos Responsáveis Pet', tipo:'opcoes', op:['Baixo','Médio','Alto'],
      por:'Mostra se a conversa chegou em quem tinha interesse.', uso:'Ajuda a escolher as melhores lojas e dias para a abordagem.'},
     {t:'A abordagem gerou venda?', tipo:'opcoes', op:['Não','Sim'],
      por:'A venda é o resultado que a abordagem busca.', uso:'O time de trade mede o retorno dos dias de abordagem.'}
   ]},
   {id:'pontoextra', nome:'Ponto extra e ações', ic:'olho', resumo:'Da Ourofino e da concorrência', perguntas:[
     {t:'Ponto extra da Ourofino na loja', tipo:'multi', op:['Ponta de gôndola','Ilha','Balcão','Checkout','Cross','Nenhum'],
-     por:'Ponto extra é o espaço fora da gôndola. Cada um aumenta a chance de o tutor ver o produto.',
+     por:'Ponto extra é o espaço fora da gôndola. Cada um aumenta a chance de o Responsável Pet ver o produto.',
      uso:'O time de trade sabe onde a Ourofino tem espaço extra e onde vale conquistar.'},
     {t:'Ação ou ponto extra de outra marca', tipo:'texto', ph:'Ex.: ilha na entrada; promotor de outra marca no sábado',
      por:'O lugar e o tipo de ação dizem mais do que só o nome da marca.', uso:'Entra no resumo da região que o supervisor recebe.',
@@ -274,7 +274,7 @@ const AREAS = [
      por:'Fecha a visita: a loja sabe que você terminou e o relatório fica completo.', uso:'O supervisor acompanha a rota do dia e ajusta o roteiro das próximas semanas.'}
   ]}
 ];
-const PRODUTOS = ['NEOPet','Top Dog','Banni','Leevre','WellPet','Plenipil','Herbalvet T.A.','EnziClim','Linha Bris','Biocanis Pro'];   // lista de exemplo, não é a lista oficial do top 10
+const PRODUTOS = ['Banni 3','WellPet','Top Dog','Leevre','WellPet','Plenipil','Herbalvet T.A.','EnziClim','Linha Bris','Biocanis Pro'];   // lista de exemplo, não é a lista oficial de produtos foco
 
 const ICS = {
   pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',

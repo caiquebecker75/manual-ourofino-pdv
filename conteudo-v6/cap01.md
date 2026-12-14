@@ -1,55 +1,57 @@
 ---
 cap: 1
 parte: O trabalho
-titulo: O que é trade marketing
-manuscrito: o que é trade
-abertura: Para a Ourofino, trade marketing é transformar a estratégia em ação de venda.
+titulo: O que é Trade Marketing
+abertura: Trade marketing é transformar a estratégia em ação de venda.
 publico: Todos
 tempo: 4 min
 ---
 
-=== porque | Por que a venda se decide na frente da prateleira
-@layout impulso
-O tutor entra na loja com uma necessidade. A marca, muitas vezes, ele escolhe ali, olhando a prateleira ou ouvindo o balconista.
-**Pulga ou carrapato** · O cachorro não para de se coçar.
-**Hora do vermífugo** · Chegou a data de repetir.
-**A ração acabou** · E o petisco foi junto.
-**Banho e higiene** · O cuidado do dia a dia.
-**Filhote novo em casa** · Tudo para começar.
-Trade marketing cuida desse momento: o produto à vista, perto do que o tutor procura, e um balconista que sabe falar dele.
-@icone pata
-@icone calendario
-@icone caixa
-@icone frasco
-@icone coracao
-@dado 41% | dos consumidores de produtos pet compram por impulso: decidem ali, sem ter planejado.
-@dado2 1 em 5 | tutores tem no balconista a maior influência na compra de vermífugo e antipulgas, segundo os veterinários.
-@fonte SBVC e Instituto QualiBest, Jornada de Compra do Consumidor Omnichannel: Pet Shops, outubro de 2024.
-@fonte Sindan, Radar Vet 2025: na visão de 805 veterinários, o dono ou balconista da loja é quem mais influencia 19% dos tutores na compra de vermífugos e antipulgas.
+=== figura | O que é Trade Marketing
+@layout trade
+@frase Trade é transformar estratégia em [ação de venda].
+Cria conexões, fortalece parcerias, impulsiona resultados e atua como alavanca comercial para um crescimento sustentável de sell out.
+**O que é** · A ligação entre o marketing e o time de vendas, dentro da loja.
+**Por que existe** · Para o produto sair da prateleira. Entrar na loja é metade do caminho: a marca cresce quando o Responsável Pet leva o produto para casa.
+**O que faz** · Cuida da exposição, do MPDV, do espaço na loja e da equipe do balcão, para o produto ser visto e comprado.
+@marketing cria a marca, a campanha e o material
+@vendas negocia com o distribuidor e com a loja
+@trade leva a estratégia para o PDV
+@icone loja
+@icone alvo
+@icone prateleira
 
 === validar
-Dados brasileiros no lugar do estudo dos Estados Unidos. O 41% vem da pesquisa da SBVC com o Instituto QualiBest sobre a compra em pet shops (2024). O 1 em 5 vem do Radar Vet 2025 do Sindan, que ouviu 805 veterinários.
+Página nova, pedida em 11/12: o conceito vem antes dos números, com o texto e o visual de marketing, trade e vendas que a Ourofino mostrou na reunião. Os dados de compra por impulso foram para o capítulo de ponto natural e ponto extra.
 
-=== figura | O caminho do produto até a casa do tutor
-@layout caminho
-A Ourofino fabrica o produto. Ele chega à loja por dois caminhos: no canal direto, a Ourofino vende para a loja; no canal indireto, vende para um distribuidor, que revende para a loja.
-A loja só compra de novo quando o produto sai da prateleira. Você é o elo entre a Ourofino e o tutor: o seu trabalho é ajudar o produto a sair. O PRO Trade é o jeito Ourofino de fazer isso em cada visita.
-@na-pratica Dez caixas de Top Dog paradas na prateleira de baixo: a loja comprou, mas não vendeu. O seu trabalho é fazer esse produto aparecer.
-
-=== cards | As palavras do trade que você vai ouvir
-@layout album
-**Sell-in** _do inglês, "vender para dentro"_ · A venda da Ourofino para o distribuidor ou direto para a loja.
-**Sell-out** _do inglês, "vender para fora"_ · A venda do distribuidor para a loja. É o produto entrando na loja.
-**Sell-out efetivo** _o giro_ · A venda da loja para o tutor, o sell-through. Giro alto: vende rápido e pede reposição.
-**Mix** _a variedade_ · Os produtos Ourofino que a loja tem para vender. Anote o que tem, o que parou de comprar e o que nunca teve.
-**Ruptura** _a falta_ · O espaço vazio onde o produto deveria estar. O tutor não acha e leva outro.
-**PDV** _ponto de venda_ · Onde o tutor compra. O trade trabalha pet shop, pet shop com clínica e agropecuária. Material de PDV é o que sinaliza o produto ali.
+=== cards | Glossário de Trade: as palavras que você vai ouvir
+@layout glossario
+**Sell In** _a primeira venda_ · A venda da Ourofino para o distribuidor ou direto para a loja.
+**Sell Out** _a segunda venda_ · A venda do distribuidor para a loja. É o produto entrando na loja.
+**Sell Through** _o giro_ · A venda da loja para o Responsável Pet. Giro alto: vende rápido e pede reposição.
+**Conversão** _a abordagem que vende_ · Quantas abordagens viram venda. De 10 conversas, 3 compras: conversão de 30%.
+**Alavancas de Trade** _as ferramentas_ · O que você usa para impulsionar o sell out: exposição, ponto extra, MPDV e abordagem.
+**PDV** _ponto de venda_ · A loja onde o Responsável Pet compra: pet shop, pet shop com clínica e agropecuária.
+**MPDV** _material de ponto de venda_ · A peça que chama a atenção para o produto no PDV: wobbler, cubo, cartaz, display.
+**Mix** _a variedade_ · Os produtos Ourofino que a loja tem para vender. Anote o que tem e o que falta.
+**Ruptura** _a falta_ · O espaço vazio onde o produto deveria estar. Quem procura não acha e leva outro.
+**FIFO** _first in, first out_ · O primeiro que entra é o primeiro que sai. A validade mais curta fica na frente.
 @icone fabrica
 @icone caminhao
 @icone carrinho
+@icone conversa
+@icone alvo
+@icone loja
+@icone wobbler
 @icone caixa
 @icone alerta
-@icone loja
+@icone calendario
 
 === validar
-Nomes das vendas alinhados ao treinamento PRO Trade de junho (vídeos enviados em 08/12): sell-in é a venda da Ourofino para o distribuidor ou o cliente direto, sell-out é a venda do distribuidor para a loja e sell-out efetivo, ou sell-through, é a venda da loja para o tutor, o giro. O card de PDV segue a segmentação do treinamento: o trade trabalha pet shop, pet shop com clínica e agropecuária; clínica e hospital ficam com o time de Demanda.
+Glossário com as palavras pedidas em 11/12: entraram MPDV, alavancas de trade, FIFO e conversão, e sell-out efetivo virou sell through. Se faltar alguma palavra do dia a dia, é só mandar.
+
+=== figura | O caminho do produto até a casa do Responsável Pet
+@layout caminho
+A Ourofino fabrica o produto. Ele chega à loja por dois caminhos: direto, com a Ourofino vendendo para a loja, ou por um distribuidor, que compra e revende.
+A loja recompra quando há giro do produto, e o trade gera esse giro. Você é o elo entre a Ourofino e o Responsável Pet: seu trabalho é alavancar as vendas dos produtos Ourofino no ponto de venda.
+@dica Produto parado não vende. Garanta boa exposição, visibilidade e execução para gerar giro e sell out.
