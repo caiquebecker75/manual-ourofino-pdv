@@ -42,7 +42,7 @@ def sera(pose, cls="sera"):
     return B.recorte("serafina-" + pose, cls, "Serafina")
 
 # ------------------------------------------------------------------ peças comuns
-VERSAO = "18"
+VERSAO = "19"
 ULT = 10   # último capítulo numerado
 FIM = 11   # fechamento (fechamento.md)
 CAPS = {}
@@ -772,7 +772,7 @@ def post_it(mk, chave="lembre", rotulo="", cls=""):
     """os post-its amarelos viraram Pílula de Trade (pedido de 11/12)"""
     return nota_sf(mk, " ".join(c for c in cls.split() if c != "post"))
 
-KIT = [("v6-kit-polo", "Camiseta"), ("v6-kit-cracha", "Crachá"), ("v6-kit-celular", "Celular"), ("v6-kit-mochila", "Mochila"), ("v6-kit-mpdv", "MPDV")]
+KIT = [("v6-kit-polo", "Camiseta"), ("v6-kit-cracha", "Crachá"), ("v6-kit-celular", "Celular"), ("v6-kit-mochila-oficial", "Mochila"), ("v6-kit-mpdv", "MPDV")]
 
 def cor_fundo(nome):
     """cor do canto da foto: o quadro do packshot fica da mesma cor do fundo da imagem"""

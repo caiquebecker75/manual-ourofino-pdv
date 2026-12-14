@@ -10,7 +10,7 @@ tempo: 12 min
 
 === fichas | Como ler as fichas
 @layout fichas_guia
-@exemplo wellpet | WellPET | Cães | heroi | Comprimido palatável de fluralaner contra pulga e carrapato. | O cão aceita como petisco, e o tutor dá sem briga. | Um comprimido protege por até 45 dias.
+@exemplo wellpet | WellPet | Cães | heroi | Comprimido palatável de fluralaner contra pulga e carrapato. | O cão aceita como petisco, e o tutor dá sem briga. | Um comprimido protege por até 45 dias.
 Cada produto ganha uma ficha com as três frases do CBV que você aprendeu no capítulo 8. Leia de cima para baixo: o que o produto é, o que muda para o pet e o tutor, e por que escolher este. Os nomes difíceis da primeira frase, como fluralaner, são as substâncias do produto. Servem para conferir a embalagem e a receita.
 As categorias seguem o site da Ourofino. Três delas têm menos de dez produtos no portfólio, e aí entram todos. Os testes de diagnóstico Conclue ficam na clínica e não aparecem aqui.
 @cat Prevenção e proteção | 6 | cap09-2
@@ -26,7 +26,7 @@ Confirmar com a Ourofino quais são os 10 de cada categoria pelo ranking de vend
 @layout fichas_grade
 @numero 6
 @lead Os antiparasitários e o vermífugo. Ficam na farmácia, com cão de um lado e gato do outro.
-wellpet | WellPET | Cães | heroi | Comprimido palatável de fluralaner contra pulga e carrapato. | O cão aceita como petisco, e o tutor dá sem briga. | Um comprimido protege por até 45 dias.
+wellpet | WellPet | Cães | heroi | Comprimido palatável de fluralaner contra pulga e carrapato. | O cão aceita como petisco, e o tutor dá sem briga. | Um comprimido protege por até 45 dias.
 banni | Banni | Cães | | Spot on de fipronil e moxidectina, aplicado entre a nuca e as escápulas. | Num flaconete só, trata pulga, carrapato e vermes intestinais. | Serve para filhote, adulto e idoso, em cinco faixas de peso.
 banni3 | Banni 3 | Gatos | heroi | Spot on com praziquantel, moxidectina e fipronil, feito para gatos. | Para gato que não aceita comprimido, a proteção vai na pele. | Um produto só contra vermes redondos e chatos, pulgas, piolhos e sarna de ouvido.
 neopet | NEOPet | Cães e gatos | | Spot on de fipronil contra pulga em cães e gatos e carrapato em cães. | Cão e gato da mesma casa usam a mesma marca. | No Combo NEOPet, 3 pipetas dão 3 meses de proteção.

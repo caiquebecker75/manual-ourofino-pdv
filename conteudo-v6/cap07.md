@@ -9,7 +9,7 @@ tempo: 4 min
 
 === produtos | Prevenção e proteção
 @layout produtos4
-P-WELLPET | **WellPET** | Cães | Comprimido palatável contra pulga e carrapato, com até 45 dias de proteção. Fica na farmácia, com os antiparasitários de cão. | "É um comprimido que o cão aceita como petisco e que protege por até 45 dias."
+P-WELLPET | **WellPet** | Cães | Comprimido palatável contra pulga e carrapato, com até 45 dias de proteção. Fica na farmácia, com os antiparasitários de cão. | "É um comprimido que o cão aceita como petisco e que protege por até 45 dias."
 P-BANNI3 | **Banni 3** | Gatos | Spot on, líquido pingado na pele da nuca, contra vermes redondos e chatos, pulgas, piolhos e sarnas. Fica na farmácia, na área de gato. | "Para gato que não aceita comprimido: aplica na nuca e junta várias proteções num produto só."
 P-TOPDOG | **Top Dog** | Cães | Vermífugo em comprimido palatável, contra vermes redondos e chatos e indicado também para giardíase. Fica com os vermífugos de cão. | "Tem sabor que o cão gosta e também é indicado para giárdia."
 P-LEEVRE | **Leevre** | Cães | Coleira que auxilia no controle de pulga e carrapato e na repelência ao mosquito transmissor da leishmaniose. Em dois tamanhos, por porte. | "Ajuda no controle de pulga e carrapato e também a repelir o mosquito da leishmaniose."

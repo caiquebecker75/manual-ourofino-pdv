@@ -23,7 +23,7 @@ tempo: 7 min
 @dica Chegue na loja sabendo o que você vai fazer ali. Cada loja pede uma coisa.
 
 === validar
-Ajustado em 11/12: "kit" virou "ferramentas de trabalho", só com o nome de cada item, e saiu o passo de abrir o relatório da última visita. A foto da mochila é provisória até recebermos a oficial.
+Ajustado em 11/12: "kit" virou "ferramentas de trabalho", só com o nome de cada item, e saiu o passo de abrir o relatório da última visita. A foto da mochila é a oficial, enviada em 14/12. Falta a foto da camiseta: a que aparece é provisória.
 
 === cards | Dois tipos de visita
 @layout dois_dias

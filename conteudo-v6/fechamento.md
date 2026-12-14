@@ -49,7 +49,7 @@ Quando não souber uma resposta, diga que vai ver e volte com a resposta oficial
 - [x] Relembra o que ficou combinado, define o objetivo daquela loja e separa o MPDV
 - [ ] Leva todo o MPDV que tiver no carro, para garantir
 > Com o objetivo definido e o material certo, você dá continuidade ao trabalho e resolve o que ficou aberto. (Capítulo 2)
-? O gerente pede um desconto maior no WellPET. O que você responde?
+? O gerente pede um desconto maior no WellPet. O que você responde?
 - [ ] Promete que consegue o desconto até a próxima visita
 - [ ] Diz que não pode fazer nada e muda de assunto
 - [x] Anota o pedido com as palavras dele e diz que leva ao supervisor
@@ -69,7 +69,7 @@ Quando não souber uma resposta, diga que vai ver e volte com a resposta oficial
 - [ ] Na área de ração de cão, que tem mais movimento
 - [ ] Na área de brinquedos, perto do caixa
 > Quem compra ração ou areia de gato tem gato em casa. Material de gato nunca vai para a área de cão. (Capítulo 6)
-? Um Responsável Pet pergunta quantos comprimidos de WellPET dar ao cão dele. O que você faz?
+? Um Responsável Pet pergunta quantos comprimidos de WellPet dar ao cão dele. O que você faz?
 - [ ] Responde pelo peso que a pessoa contou
 - [x] Mostra a faixa de peso na embalagem e encaminha a dúvida ao veterinário
 - [ ] Pede ao balconista que calcule a dose

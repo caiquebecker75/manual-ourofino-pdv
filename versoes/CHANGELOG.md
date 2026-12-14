@@ -29,6 +29,13 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-09 | v16 | `2026-12-09_v16/` | `v16` | Etapa 2 com os materiais de PDV reais da Ourofino: nove fotos de loja montadas com as peças enviadas em 08/12, zona mágica de 1,30 m a 1,70 m do PDV Master, pet shop com clínica e sem a página do wobbler na porta do consultório. |
 | 2026-12-09 | v17 | `2026-12-09_v17/` | `v17` | As fotomontagens dos materiais de PDV saíram: as três galerias do cap. 4 mostram um quadro "em desenvolvimento" no lugar de cada foto, com o nome e a explicação da peça. |
 | 2026-12-14 | v18 | `2026-12-14_v18/` | `v18` | Etapa 1 v3, com os ajustes pedidos pela Ourofino em 11/12 e 14/12: ordem nova dos capítulos, Responsável Pet, sell through, Produtos Foco, Custo-benefícios e vantagens, Pílula de Trade com mais destaque, glossário, script dos dois dias com comparativo. |
+| 2026-12-14 | v19 | `2026-12-14_v19/` | `v19` | Foto oficial da mochila nas ferramentas de trabalho e nome do WellPet corrigido. |
+
+## v19 · o que mudou em relação à v18
+
+- Ferramentas de trabalho (cap. 2): entra a foto da mochila enviada pela Ourofino em 14/12, recortada da foto original (`tools/v6/mochila.py`).
+- "WellPET" virou "WellPet", como na embalagem e no cartão oficial.
+- Chegaram os seis PDFs de características, benefícios e vantagens; entram no cap. 8 na etapa 4.
 
 ## v18 · o que mudou em relação à v17 (etapa 1 v3, ajustes de 11/12 e 14/12)
 

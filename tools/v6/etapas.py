@@ -36,8 +36,8 @@ ETAPAS = [
                    "Se as falas das situações de entrada de loja soam naturais para quem está na rota.",
                    "Se a Pílula de Trade ficou com o destaque que vocês pediram."],
          # 08/12: chegaram os scripts PRO Trade, os questionários, as fotos dos materiais de PDV e os vídeos de treinamento
-         # 14/12: chegaram as fotos do PDV montado, que entraram no caminho do produto e no registro da visita
-         precisa=[("2026-12-16", "Foto da mochila e da camiseta oficiais"),
+         # 14/12: chegaram as fotos do PDV montado, que entraram no caminho do produto e no registro da visita, e a foto da mochila
+         precisa=[("2026-12-16", "Foto oficial da camiseta"),
                   ("2026-12-16", "Logo da Pílula de Trade em vetor")]),
     dict(n=2, nome="O básico e os materiais", caps=["04", "09"], cor="#007CC1", tinta="#fff", congelada=True, situacao="em revisão na Ourofino",   # travada em 14/12: a Ourofino revisa a versão enviada em 11/12; tirar o congelada quando o retorno entrar
          envio="2026-12-11", retorno="2026-12-16", check="2027-01-12", apresentacao=True,

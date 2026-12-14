@@ -129,7 +129,7 @@ ROTULOS = {  # (âncora, título, detalhe, cor do ponto, posição do texto)
     "F-GONDOLA-ZONAS": [("olhos_meio", "Zona dos olhos", "1,20 m a 1,60 m · zona quente", "q", "esq"),
                         ("maos_meio", "Zona das mãos", "0,80 m a 1,20 m", "m", "esq"),
                         ("pes_meio", "Zona dos pés", "abaixo de 0,80 m", "p", "esq")],
-    "F-PRATELEIRA-IDEAL": [("antipulga", "Antipulgas", "WellPET e Leevre juntos", "", "acima"),
+    "F-PRATELEIRA-IDEAL": [("antipulga", "Antipulgas", "WellPet e Leevre juntos", "", "acima"),
                            ("concorrente", "Concorrente ao lado", "na mesma altura", "", "abaixo"),
                            ("vermifugo", "Vermífugos", "Top Dog por faixa de peso", "", "acima"),
                            ("suplementos", "Suplementos", "pele e pelo juntos", "", "abaixo")],

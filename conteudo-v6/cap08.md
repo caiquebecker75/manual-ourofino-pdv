@@ -18,7 +18,7 @@ Comece pelo que o produto é. Pergunte "e daí?" até chegar ao benefício, o qu
 @na-pratica Fale de produto com o balconista e deixe o caso de cada animal para o veterinário.
 
 === validar
-A sigla CBV saiu do guia e o capítulo se chama "Custo-benefícios e vantagens", como pedido em 11/12 e 14/12. Os cartões que a Ourofino mandou usam "características, benefícios e vantagens". Confirmar se os cartões também mudam de nome. Os cartões novos de cada linha entram neste capítulo na etapa 4.
+A sigla CBV saiu do guia e o capítulo se chama "Custo-benefícios e vantagens", como pedido em 11/12 e 14/12. Os cartões que a Ourofino mandou usam "características, benefícios e vantagens". Confirmar se os cartões também mudam de nome. Os cartões novos (35 produtos em seis linhas) chegaram e entram neste capítulo na etapa 4. Falta o cartão da linha de suplementos, onde está o Plenipil.
 
 === comparar | O que você pode e o que não pode dizer
 @layout baloes

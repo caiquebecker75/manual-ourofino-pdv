@@ -96,7 +96,7 @@ def cbv():
     h = ['<div class="dg dg-cbv">']
     for i, (l, t, s, ex) in enumerate(d):
         h.append(f'<div class="cbv-degrau d{i}"><span class="cbv-l">{l}</span><b>{t}</b><p>{s}</p><em>Ex.: {ex}</em></div>')
-    h.append('<p class="cbv-nota">Exemplo com WellPET, apenas ilustrativo. O argumento oficial de cada produto está no capítulo 11.</p></div>')
+    h.append('<p class="cbv-nota">Exemplo com WellPet, apenas ilustrativo. O argumento oficial de cada produto está no capítulo 11.</p></div>')
     return "".join(h)
 
 def quem_decide():
@@ -176,8 +176,8 @@ def planta(setas=False):
     s.append('</svg>')
     leg = ""
     if setas:
-        itens = [("1", "sm", "Ração de cão", "material de WellPET e de Plenipil (para pele sensível)"),
-                 ("2", "sm", "Coleiras e guias", "material de WellPET"),
+        itens = [("1", "sm", "Ração de cão", "material de WellPet e de Plenipil (para pele sensível)"),
+                 ("2", "sm", "Coleiras e guias", "material de WellPet"),
                  ("3", "sm", "Ração de gato", "material de Banni 3"),
                  ("4", "ss", "Top Dog + Herbalvet T.A.", "vermífugo para o cão e desinfetante para o ambiente onde ele vive"),
                  ("5", "ss", "EnziClim + Herbalvet T.A.", "os dois cuidam do ambiente, lado a lado na gôndola")]
