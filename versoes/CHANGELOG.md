@@ -31,6 +31,26 @@ No git, cada versão também tem uma tag (`git checkout <tag> -- .` restaura os 
 | 2026-12-14 | v18 | `2026-12-14_v18/` | `v18` | Etapa 1 v3, com os ajustes pedidos pela Ourofino em 11/12 e 14/12: ordem nova dos capítulos, Responsável Pet, sell through, Produtos Foco, Custo-benefícios e vantagens, Pílula de Trade com mais destaque, glossário, script dos dois dias com comparativo. |
 | 2026-12-14 | v19 | `2026-12-14_v19/` | `v19` | Foto oficial da mochila nas ferramentas de trabalho e nome do WellPet corrigido. |
 | 2026-12-14 | v20 | `2026-12-14_v20/` | `v20` | Etapa 2 v2, com os ajustes pedidos pela Ourofino em 14/12: capítulo novo da Jornada do Shopper, capítulo da gôndola refeito com produtos reais, categorização e relação de MPDV com 19 peças. |
+| 2026-12-16 | v21 | `2026-12-16_v21/` | `v21` | Revisão da etapa 2 contra a lista formal da Ourofino de 16/12 (a mesma de 14/12): redação mais precisa em seis trechos, fonte da zona mágica conferida e prateleira da blocagem sem estouro. |
+
+## v21 · o que mudou em relação à v20 (revisão da etapa 2, 16/12)
+
+A Ourofino reenviou em 16/12, em texto formal, a lista de ajustes do capítulo da gôndola, de MPDV e da Jornada do Shopper. Os onze tópicos já estavam atendidos na v20. Esta versão é a revisão criteriosa da redação que o texto reforça.
+
+**Organizando a gôndola (cap. 10)**
+- Na validade: "Verifique os prazos de validade e aplique o FIFO na reposição."
+- Pílula da blocagem sem "em todas as lojas", que contradizia o "conforme cada PDV".
+- Número da blocagem descrito como no estudo: +28% de chance de a marca ser notada com o dobro de frentes.
+- Zona mágica com as duas fontes no rodapé: módulo PDV Master do PRO Trade (1,30 m a 1,70 m) e Manual de Boas Práticas de Merchandising da Ourofino, 2022 (altura dos olhos de 1,60 m).
+- Nota de revisão: a sequência por faixa de peso vem do PDV Master; só a regra de frentes por giro segue para validar.
+- Prateleira "errada" da blocagem passava 1,1 cm da borda. Corrigido.
+
+**MPDV (cap. 5)**
+- Clip strip com o objetivo no mesmo formato das outras peças (verbo no infinitivo).
+- Wobbler e display de exposição com a aplicação reescrita.
+
+**Jornada do Shopper (cap. 4)**
+- Pílula dos agentes de conversão: "A equipe do balcão está presente nos três canais. Mantenha esse time treinado nos Produtos Foco."
 
 ## v20 · o que mudou em relação à v19 (etapa 2 v2, ajustes de 14/12)
 

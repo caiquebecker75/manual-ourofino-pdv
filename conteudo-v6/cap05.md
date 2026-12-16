@@ -11,7 +11,7 @@ tempo: 6 min
 === galeria | MPDV de gôndola
 @layout mpdv
 @inicio 1
-wobbler | **Wobbler** · Destacar um produto ou uma marca na gôndola, com movimento e leitura à distância. · Prateleiras, displays, pontos extras e balcão, fixado por haste flexível.
+wobbler | **Wobbler** · Destacar um produto ou uma marca na gôndola, com movimento e leitura à distância. · Prateleiras, displays, pontos extras e balcão. Fixação por haste flexível.
 stopper | **Stopper** · Sinalizar o espaço da marca ou da categoria para quem percorre o corredor. · Lateral da prateleira, pontas de gôndola e pontos extras, perpendicular à exposição.
 faixa | **Faixa de gôndola** · Delimitar o espaço da marca e comunicar identidade, linha, categoria ou informações do produto. · Frente das prateleiras, displays e balcões expositores.
 gargaleira | **Gargaleira ou tag** · Levar informação à própria embalagem, como indicação, modo de uso e diferenciais. · Gargalo de frascos e embalagens com alça, em qualquer ponto de exposição.
@@ -20,9 +20,9 @@ etiqueta | **Etiqueta de preço** · Identificar o produto e o preço de forma p
 === galeria | MPDV de exposição
 @layout mpdv
 @inicio 6
-display-chao | **Display de exposição** · Criar um ponto de exposição próprio e ampliar a presença da marca na loja. · Entrada, corredores, pontas de gôndola, pontos extras e proximidade do balcão.
+display-chao | **Display de exposição** · Criar um ponto de exposição próprio e ampliar a presença da marca na loja. · Entrada, corredores, pontas de gôndola, pontos extras e áreas próximas ao balcão.
 display-balcao | **Display de balcão** · Expor produtos ou informativos próximo ao atendimento e apoiar a recomendação da equipe. · Balcão da farmácia, recepção e checkout.
-clipstrip | **Clip strip** · Material utilizado para criar novos pontos de contato com o consumidor, favorecendo ações de cross merchandising. · Lateral de gôndolas, categorias complementares e checkout.
+clipstrip | **Clip strip** · Criar novos pontos de contato com o consumidor e favorecer ações de cross merchandising. · Lateral de gôndolas, categorias complementares e checkout.
 cubo | **Cubo** · Dar volume à exposição e reforçar a identificação da marca. · Pontos extras, ilhas, vitrines, pontas de gôndola e composição com outras peças.
 
 === galeria | MPDV de comunicação visual

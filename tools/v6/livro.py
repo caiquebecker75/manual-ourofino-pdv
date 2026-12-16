@@ -43,7 +43,7 @@ def sera(pose, cls="sera"):
     return B.recorte("serafina-" + pose, cls, "Serafina")
 
 # ------------------------------------------------------------------ peças comuns
-VERSAO = "20"
+VERSAO = "21"
 ULT = 11   # último capítulo numerado
 FIM = 12   # fechamento (fechamento.md)
 CAPS = {}
@@ -1294,7 +1294,7 @@ def L_dois_conceitos(x):
         s += mk_(28, "#C2392D", "M-6 -6 L6 6 M6 -6 L-6 6") + mk_((wa + 2) * e + 28, "#10AD31", "M-8 0 L-2 6 L8 -6")
         return G.svg(W, 236, s, rot)
     c1 = cena("banni! banni3-a! banni3-b! banni! banni3-a!", "banni banni3-a banni3-b", 1.12, 1.36, 30, "À esquerda, embalagens de lado; à direita, as mesmas embalagens com a identificação voltada para o corredor")
-    c2 = cena("wellpet-a conc:A:6x12 topdog-b wellpet-c", "wellpet-a wellpet-d wellpet-c wellpet-b wellpet-e", 1.1, 1.24, 37, "À esquerda, linhas misturadas com o concorrente; à direita, o WellPet agrupado em um único bloco")
+    c2 = cena("wellpet-a conc:A:6x12 topdog-b wellpet-c", "wellpet-a wellpet-d wellpet-c wellpet-b wellpet-e", 1.05, 1.24, 37, "À esquerda, linhas misturadas com o concorrente; à direita, o WellPet agrupado em um único bloco")
     cs = "".join(f'<article class="dc-c" style="--i:{j}"><figure>{[c1, c2][j]}</figure><div class="dc-t"><h3>{inl(t)}</h3><p>{inl(d)}</p><ul>' + "".join(f'<li>{icone("certo")}<span>{inl(b)}</span></li>' for b in pts.get(t, [])) + "</ul></div></article>"
                  for j, (t, d) in enumerate(it))
     inner = f'<div class="dc-cab z">{h2(x["titulo"])}</div><div class="dc-g z">{cs}</div>{nota_sf(mk, "dc-pil z")}'

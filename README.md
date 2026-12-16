@@ -11,7 +11,7 @@ Guia interativo de execução no ponto de venda para promotores, vendedores do d
 
 Abre no celular e no computador. O botão **PDF** gera a versão impressa em A4 paisagem. O botão **Revisão** mostra as notas que aguardam validação da Ourofino.
 
-## O que tem dentro (versão 20, 70 páginas diagramadas como livro)
+## O que tem dentro (versão 21, 70 páginas diagramadas como livro)
 
 - Pré-capa, capa, objetivo do guia, "Como utilizar o guia" e sumário. Toda dica do guia é uma **Pílula de Trade**: a pílula grande, para fora da caixa azul.
 - Ordem pedida pela Ourofino em dezembro de 2026: 1. O que é Trade Marketing · 2. Visitando o PDV · 3. Relacionamento, postura e quem decide · 4. Jornada do Shopper · 5. Materiais de PDV (MPDV) · 6. Ponto natural e ponto extra · 7. Cross merchandising e cross sell · 8. Produtos Foco · 9. Custo-benefícios e vantagens · 10. Organizando a gôndola · 11. Prateleira ideal · 12. Checklist e considerações finais · 13. Teste final.

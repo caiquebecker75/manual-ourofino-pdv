@@ -64,7 +64,7 @@ Os quatro níveis de decisão são uma organização da 75 LAB, com base no estu
 | Veterinário | Influencia: prescreve o produto, fora da loja | Influencia: prescreve durante a consulta | Influencia: prescreve o produto, fora da loja |
 | Balconista ou vendedor | Influencia: indica marcas e orienta no balcão | Influencia: atende a prescrição e apresenta opções | Influencia: apresenta as opções e pode sugerir substituição |
 | Responsável Pet | Decide: com indicação ou por descoberta na loja | Decide: tende a seguir a prescrição | Decide: apoia-se na orientação do atendente |
-@dica Treine e mantenha próximo quem está no balcão: é o agente presente nos três canais.
+@dica A equipe do balcão está presente nos três canais. Mantenha esse time treinado nos Produtos Foco.
 @fonte Estudo de jornadas de compra por canal, Ourofino, 2025.
 
 === figura | Pet Shop: percurso e pontos de conversão

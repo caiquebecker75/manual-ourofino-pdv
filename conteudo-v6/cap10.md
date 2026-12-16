@@ -27,7 +27,7 @@ Quando o Responsável Pet não encontra o produto na prateleira, pode optar por 
 **Disponível** · Garanta a presença do produto na prateleira.
 **Limpo** · Mantenha as embalagens limpas, sem poeira e sem avarias.
 **Frenteado** · Posicione as embalagens com a identificação voltada para o corredor. O frenteamento garante a visibilidade da marca.
-**Na validade** · Verifique os prazos e aplique corretamente o FIFO.
+**Na validade** · Verifique os prazos de validade e aplique o FIFO na reposição.
 @dica Confira os quatro pontos antes de instalar qualquer MPDV.
 
 === figura | FIFO: a validade mais próxima fica à frente
@@ -48,7 +48,7 @@ Fique sempre atento à validade dos produtos. Ao realizar a reposição, posicio
 + Frenteamento | O produto é identificado com facilidade
 + Blocagem | A marca ganha presença na gôndola
 + Blocagem | As apresentações ficam lado a lado e facilitam a escolha
-@dica Priorize a blocagem em todas as lojas, considerando as características e as possibilidades de execução de cada PDV.
+@dica Priorize a blocagem, de acordo com as características e as possibilidades de execução de cada PDV.
 
 === figura | Blocagem vertical e blocagem horizontal
 @layout blocagens
@@ -56,7 +56,7 @@ Fique sempre atento à validade dos produtos. Ao realizar a reposição, posicio
 **Blocagem horizontal** · Cada linha ocupa uma prateleira, de uma ponta à outra.
 @quando A loja disponibiliza várias prateleiras. A linha aparece em todas as alturas da gôndola.
 @quando O espaço é de uma ou duas prateleiras. A linha ocupa toda a largura disponível.
-@numero +28% | de percepção da marca com o dobro de frentes expostas
+@numero +28% | de chance de a marca ser notada com o dobro de frentes
 @fonte Chandon, Hutchinson, Bradlow e Young, "Does In-Store Marketing Work?", Journal of Marketing, 2009. Teste com rastreamento do olhar.
 
 === figura | Zona mágica da gôndola
@@ -65,10 +65,10 @@ A zona mágica corresponde à área da gôndola que proporciona maior visibilida
 **Altura dos olhos** · Faixa entre 1,30 m e 1,70 m do chão.
 **Posicionamento estratégico** · Priorize os Produtos Foco e as linhas de maior giro nessa faixa.
 **Demais alturas** · Mantenha a blocagem e utilize MPDV para ampliar a visibilidade da marca.
-@fonte faixa de altura do treinamento PRO Trade, módulo PDV Master, Ourofino.
+@fonte Faixa de 1,30 m a 1,70 m: treinamento PRO Trade, módulo PDV Master. Altura dos olhos de 1,60 m: Manual de Boas Práticas de Merchandising, Ourofino, 2022.
 
 === validar
-A faixa de 1,30 m a 1,70 m é a medida do treinamento PRO Trade (PDV Master) e foi mantida. Referências públicas de varejo trabalham com faixas próximas, em geral de 1,20 m a 1,60 m. Confirmar se a fonte do rodapé pode ser citada desta forma.
+Fonte conferida: a faixa de 1,30 m a 1,70 m está no módulo PDV Master do treinamento PRO Trade, e o Manual de Boas Práticas de Merchandising da Ourofino (2022, p. 17) põe a altura dos olhos em 1,60 m, dentro da faixa. Confirmar se as duas fontes podem ser citadas no rodapé desta forma.
 
 === figura | Categorização: cada categoria no seu espaço
 @layout categorizacao
@@ -98,7 +98,7 @@ Nomes e composição das categorias da ilustração (antiparasitários, dermatol
 **Frentes por giro** · Destine mais frentes às apresentações de maior giro.
 
 === validar
-O posicionamento à direita do principal concorrente ficou fora da página até a Ourofino validar a orientação. Confirmar também a regra de frentes por giro e a sequência por faixa de peso, que vem do treinamento PRO Trade.
+O posicionamento à direita do principal concorrente ficou fora da página até a Ourofino validar a orientação. Confirmar também a regra de frentes por giro. A sequência da menor para a maior faixa de peso, da esquerda para a direita, vem do módulo PDV Master do treinamento PRO Trade.
 
 === figura | Antes e depois da organização
 @layout antes_depois
